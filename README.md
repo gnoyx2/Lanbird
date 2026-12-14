@@ -39,7 +39,7 @@ The name is *LAN* plus *bird*, and the mascot is a carrier pigeon: messages go s
   <img src="docs/readme/01-status.png" alt="Carrier pigeon holding a release checklist clipboard" width="139" height="144">
 </p>
 
-**iPhone, iPad and Mac: [Lanbird is on the App Store](https://apps.apple.com/kr/app/lanbird/id6814277170)** (iPhone and iPad since 2026-11-20; Mac on the Mac App Store and as a direct [DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-macos.dmg)). Android is in Google Play closed testing.
+**iPhone, iPad and Mac: [Lanbird is on the App Store](https://apps.apple.com/kr/app/lanbird/id6814277170)** (iPhone and iPad since 2026-11-20; Mac on the Mac App Store and as a direct [DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg)). Android is in Google Play closed testing.
 
 Lanbird is a release candidate (app 1.0.4, wire protocol 8). Three-desktop real-hardware and cross-browser runs (macOS, Windows 11, Linux Mint, browser guest portal, and the web app in Chromium and Edge) and single-Mac simulator/emulator runs (iPhone and iPad simulators, Android 17 emulator, Firefox and Safari) passed with zero open failures (see [DEVICE_QA.md](DEVICE_QA.md)). Physical phone/tablet real-hardware QA has not been completed yet, and the code has not had an independent security audit. Don't rely on it where a failure could put someone at risk.
 
@@ -47,7 +47,7 @@ Lanbird is a release candidate (app 1.0.4, wire protocol 8). Three-desktop real-
 | :--- | :--- | :--- | :--- | :--- |
 | Android | 7.0 (API 24) | universal `.apk`, store `.aab` | release key required | Android 17 emulator passed on one Mac; real phone and two-device Wi-Fi not run |
 | iOS, iPadOS | 15.0 | [App Store](https://apps.apple.com/app/id6814277170) | signed by Apple (App Store) | iPhone and iPad simulators passed on one Mac; real device, camera QR and external keyboard not run |
-| macOS | 12.0 | [Mac App Store](https://apps.apple.com/kr/app/lanbird/id6814277170), [universal DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-macos.dmg) | signed by Apple (App Store); DMG is ad-hoc, not notarized | passed 3-desktop real-Wi-Fi QA (Mac, Windows 11, Linux Mint); human-only audio/Gatekeeper prompts partial |
+| macOS | 12.0 | [Mac App Store](https://apps.apple.com/kr/app/lanbird/id6814277170), [universal DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg) | signed by Apple (App Store); DMG is ad-hoc, not notarized | passed 3-desktop real-Wi-Fi QA (Mac, Windows 11, Linux Mint); human-only audio/Gatekeeper prompts partial |
 | Windows | 10, x64 | installer `.exe`, portable `.zip` | not signed | passed 3-desktop real-Wi-Fi QA on Windows 11; SAC/clean-PC/mic checks not run |
 | Linux | x64, GTK 3 | `.tar.gz` bundle (experimental) | none | passed 3-desktop real-Wi-Fi QA on Linux Mint XFCE; sudo firewall/dependency removal not run |
 | Browser guest | current browsers | page served by the host app | n/a | Windows, Linux and macOS hosts with desktop Chromium and iOS Simulator Safari passed; real phones not run |
@@ -119,19 +119,19 @@ It fits places where the internet is blocked, slow or unwanted: an internal netw
   <img src="docs/readme/04-install.png" alt="Carrier pigeon hugging an app download parcel box" width="151" height="160">
 </p>
 
-**[Open Downloads (GitHub Releases)](https://github.com/gnoyx2/Lanbird/releases)**, select a version and expand **Assets**. [v1.0.3](https://github.com/gnoyx2/Lanbird/releases/tag/v1.0.3) is the current **testing pre-release** (v1.0.2, v1.0.1, v1.0.0-rc.4 and v1.0.0-rc.1 stay listed). Automated tests, three-desktop real-hardware QA and artifact verification passed, while **real mobile-device QA is still pending**. On iPhone, iPad and Mac, you can install from the [App Store](https://apps.apple.com/kr/app/lanbird/id6814277170) (macOS also provides a direct DMG in Assets); the Google Play link will be added when it is live.
+**[Open Downloads (GitHub Releases)](https://github.com/gnoyx2/Lanbird/releases)**, select a version and expand **Assets**. [v1.0.4](https://github.com/gnoyx2/Lanbird/releases/tag/v1.0.4) is the current **testing pre-release** (v1.0.3, v1.0.2, v1.0.1, v1.0.0-rc.4 and v1.0.0-rc.1, released under the old name Intragram, stay listed). Automated tests, three-desktop real-hardware QA and artifact verification passed, while **real mobile-device QA is still pending**. On iPhone, iPad and Mac, you can install from the [App Store](https://apps.apple.com/kr/app/lanbird/id6814277170) (macOS also provides a direct DMG in Assets); the Google Play link will be added when it is live.
 
-v1.0.3 includes all desktop and web real-device QA fixes verified through 2026-11-29, including Windows legacy guest portal LF normalization, Windows Firewall inbound block notices, multi-NIC listener binding, Korean Windows Wi-Fi details, Linux 40-minute+ mDNS D-Bus stability and AT-SPI button labels, live 12/24-hour clock updates, verified reconnect merging, and clean WebRTC transfer failure handling (see [CHANGELOG.md](CHANGELOG.md)). The v1.0.3, v1.0.2, v1.0.1 and v1.0.0-rc.4 apps include the encrypted app–web connection, so they connect to the web app, and they use the same wire protocol (7) as v1.0.0-rc.1 apps. The older v1.0.0-rc.1 files predate that connection and cannot connect to the web app.
+v1.0.4 renames the app from Intragram to Lanbird and moves to wire protocol 8, so it does not connect to v1.0.3 or earlier apps: update every device and reload open browser tabs. The web app on the website also speaks protocol 8 and connects only to v1.0.4 apps; store apps connect once they are updated to 1.0.4. Apart from the rename, which also moves local data to the new name on first start, v1.0.4 has the same features and fixes as v1.0.3, which includes all desktop and web real-device QA fixes verified through 2026-11-29 (see [CHANGELOG.md](CHANGELOG.md)).
 
 | Device | File to download from Assets | Installation |
 | :--- | :--- | :--- |
-| Android | [intragram-android.apk](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-android.apk) | One APK for supported ARM and x64 devices. Open it on the phone and allow installation from that browser or file manager if prompted. |
+| Android | [lanbird-android.apk](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-android.apk) | One APK for supported ARM and x64 devices. Open it on the phone and allow installation from that browser or file manager if prompted. |
 | iPhone, iPad | [App Store](https://apps.apple.com/app/id6814277170) | Install it from the App Store. |
-| macOS | [Mac App Store](https://apps.apple.com/kr/app/lanbird/id6814277170) (or [intragram-macos.dmg](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-macos.dmg)) | Install it from the Mac App Store, or open the disk image and drag Lanbird to Applications. |
-| Windows x64 | [intragram-windows-x64-setup.exe](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-windows-x64-setup.exe) (or [intragram-windows-x64-portable.zip](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-windows-x64-portable.zip)) | Run the installer: it installs for your account without admin rights, adds a Start menu entry and is removed in *Settings › Apps*. For the ZIP, extract the entire folder, then run `lanbird.exe`; keep its DLLs and `data` folder together. |
-| Linux x64 | [intragram-linux-x64.tar.gz](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-linux-x64.tar.gz) | Extract it, then run `./lanbird`; `./install.sh` adds a launcher. |
+| macOS | [Mac App Store](https://apps.apple.com/kr/app/lanbird/id6814277170) (or [lanbird-macos.dmg](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg)) | Install it from the Mac App Store, or open the disk image and drag Lanbird to Applications. |
+| Windows x64 | [lanbird-windows-x64-setup.exe](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-windows-x64-setup.exe) (or [lanbird-windows-x64-portable.zip](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-windows-x64-portable.zip)) | Run the installer: it installs for your account without admin rights, adds a Start menu entry and is removed in *Settings › Apps*. For the ZIP, extract the entire folder, then run `lanbird.exe`; keep its DLLs and `data` folder together. |
+| Linux x64 | [lanbird-linux-x64.tar.gz](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-linux-x64.tar.gz) | Extract it, then run `./lanbird`; `./install.sh` adds a launcher. |
 
-GitHub's **Source code (zip/tar.gz)** files are source code, not installed apps. The Android APK is attached only when CI has the project's release signing key; debug-signed test APKs are never published. The [Android App Bundle](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-android.aab) is for Google Play submission. The iPhone, iPad and Mac apps are on the App Store, and macOS also provides `intragram-macos.dmg` in the release assets.
+GitHub's **Source code (zip/tar.gz)** files are source code, not installed apps. The Android APK is attached only when CI has the project's release signing key; debug-signed test APKs are never published. The [Android App Bundle](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-android.aab) is for Google Play submission. The iPhone, iPad and Mac apps are on the App Store, and macOS also provides `lanbird-macos.dmg` in the release assets.
 
 Version tags create a **draft** release. Downloads become public only after the maintainer publishes it; early releases remain marked **Pre-release** until device QA passes. Compare the SHA-256 digest shown beside each GitHub release asset with `shasum -a 256 <file>` on macOS, `sha256sum <file>` on Linux, or `Get-FileHash <file> -Algorithm SHA256` in PowerShell. Signing reports are available in the GitHub Actions run artifacts. `gh attestation verify <file> --repo gnoyx2/Lanbird` checks that the release workflow built the file.
 
@@ -427,7 +427,7 @@ Lanbird는 같은 Wi-Fi나 LAN에 있는 폰, 태블릿, 컴퓨터끼리 쓰는 
   <img src="docs/readme/01-status.png" alt="릴리스 점검표 클립보드를 안고 있는 전서구" width="139" height="144">
 </p>
 
-**iPhone·iPad·Mac: [Lanbird가 App Store에 나왔습니다](https://apps.apple.com/kr/app/lanbird/id6814277170)**(iPhone·iPad 2026-11-20 출시, Mac은 Mac App Store와 직접 내려받는 [DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-macos.dmg) 모두 제공). Android는 Google Play 비공개 테스트 중입니다.
+**iPhone·iPad·Mac: [Lanbird가 App Store에 나왔습니다](https://apps.apple.com/kr/app/lanbird/id6814277170)**(iPhone·iPad 2026-11-20 출시, Mac은 Mac App Store와 직접 내려받는 [DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg) 모두 제공). Android는 Google Play 비공개 테스트 중입니다.
 
 릴리스 후보 단계입니다(앱 1.0.4, 와이어 프로토콜 8). 데스크톱 실기기 3대(macOS, Windows 11, Linux Mint)와 교차 브라우저(게스트 포털, Chromium·Edge 웹 앱) 현장 검증 및 단일 Mac의 시뮬레이터·에뮬레이터(iPhone·iPad 시뮬레이터, Android 17 에뮬레이터, Firefox·Safari) 검증을 열린 실패 없이 통과했습니다([DEVICE_QA.md](DEVICE_QA.md)). 다만 실제 휴대폰·태블릿 실기기 점검은 아직 남아 있고 외부 보안 감사도 받지 않았습니다. 문제가 생겼을 때 누군가 위험해질 수 있는 곳에서는 쓰지 마세요.
 
@@ -435,7 +435,7 @@ Lanbird는 같은 Wi-Fi나 LAN에 있는 폰, 태블릿, 컴퓨터끼리 쓰는 
 | :--- | :--- | :--- | :--- | :--- |
 | Android | 7.0 (API 24) | 통합 `.apk`, 스토어용 `.aab` | 릴리스 키 필요 | 단일 Mac의 Android 17 에뮬레이터 통과, 실기기와 두 기기 Wi-Fi 미실시 |
 | iOS, iPadOS | 15.0 | [App Store](https://apps.apple.com/app/id6814277170) | Apple 서명(App Store) | 단일 Mac의 iPhone·iPad 시뮬레이터 통과, 실기기·카메라 QR·외장 키보드 미실시 |
-| macOS | 12.0 | [Mac App Store](https://apps.apple.com/kr/app/lanbird/id6814277170), [universal DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-macos.dmg) | Apple 서명(App Store), DMG는 ad-hoc 서명·공증 없음 | 데스크톱 3대(Mac·Windows 11·Linux Mint) 실기기 Wi-Fi 교차 검증 통과, 사용자 청취·Gatekeeper 암호 단계만 부분 |
+| macOS | 12.0 | [Mac App Store](https://apps.apple.com/kr/app/lanbird/id6814277170), [universal DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg) | Apple 서명(App Store), DMG는 ad-hoc 서명·공증 없음 | 데스크톱 3대(Mac·Windows 11·Linux Mint) 실기기 Wi-Fi 교차 검증 통과, 사용자 청취·Gatekeeper 암호 단계만 부분 |
 | Windows | 10, x64 | 설치 프로그램 `.exe`, 포터블 `.zip` | 서명 없음 | Windows 11 포함 데스크톱 3대 실기기 Wi-Fi 교차 검증 통과, SAC·클린 PC·마이크 녹음 미실시 |
 | Linux | x64, GTK 3 | `.tar.gz` 번들 (실험 단계) | 없음 | Linux Mint XFCE 포함 데스크톱 3대 실기기 Wi-Fi 교차 검증 통과, sudo 방화벽·패키지 제거 시험 미실시 |
 | 브라우저 게스트 | 최신 브라우저 | 호스트 앱이 내려주는 페이지 | 해당 없음 | Windows·Linux·macOS 호스트 및 데스크톱 Chromium·iOS 시뮬레이터 Safari 통과, 휴대폰 실기기 미실시 |
@@ -507,19 +507,19 @@ CI는 push마다 테스트와 Android 디버그 빌드를 돌리고, 네이티�
   <img src="docs/readme/04-install.png" alt="설치 패키지 상자를 안고 있는 전서구" width="151" height="160">
 </p>
 
-**[다운로드 페이지(GitHub Releases)](https://github.com/gnoyx2/Lanbird/releases)**에서 버전을 고른 뒤 **Assets**를 펼치세요. [v1.0.3](https://github.com/gnoyx2/Lanbird/releases/tag/v1.0.3)을 현재 **테스트용 프리릴리스**로 제공합니다(v1.0.2, v1.0.1, v1.0.0-rc.4, v1.0.0-rc.1도 목록에 남아 있습니다). 자동 테스트, 데스크톱 3대 실기기 교차 검증과 빌드 파일 검증은 통과했으며 **모바일 실기기 현장 QA는 진행 예정**입니다. iPhone·iPad·Mac은 [App Store](https://apps.apple.com/kr/app/lanbird/id6814277170)에서 받을 수 있으며(macOS는 Assets의 DMG로도 직접 설치 가능), Google Play 링크는 공개되면 추가합니다.
+**[다운로드 페이지(GitHub Releases)](https://github.com/gnoyx2/Lanbird/releases)**에서 버전을 고른 뒤 **Assets**를 펼치세요. [v1.0.4](https://github.com/gnoyx2/Lanbird/releases/tag/v1.0.4)를 현재 **테스트용 프리릴리스**로 제공합니다(예전 이름 Intragram으로 낸 v1.0.3, v1.0.2, v1.0.1, v1.0.0-rc.4, v1.0.0-rc.1도 목록에 남아 있습니다). 자동 테스트, 데스크톱 3대 실기기 교차 검증과 빌드 파일 검증은 통과했으며 **모바일 실기기 현장 QA는 진행 예정**입니다. iPhone·iPad·Mac은 [App Store](https://apps.apple.com/kr/app/lanbird/id6814277170)에서 받을 수 있으며(macOS는 Assets의 DMG로도 직접 설치 가능), Google Play 링크는 공개되면 추가합니다.
 
-v1.0.3에는 Windows 레거시 게스트 포털 줄바꿈 정규화, Windows 방화벽 차단 경고 배너, 다중 NIC 바인딩, 한국어 Windows Wi-Fi 상세 정보, Linux 장시간 mDNS 탐색 안정화 및 AT-SPI 버튼 라벨, 실행 중 12/24시간제 즉시 반영, 재연결 대화 병합, WebRTC 전송 중단 실패 수렴 등 2026-11-29까지 실기기에서 검증된 수정이 모두 반영되어 있습니다([CHANGELOG.md](CHANGELOG.md)). v1.0.3·v1.0.2·v1.0.1·v1.0.0-rc.4 앱에는 앱·웹 암호화 연결이 들어 있어 웹 앱과 연결할 수 있고, v1.0.0-rc.1 앱과 같은 통신 프로토콜(7)을 씁니다. 예전 v1.0.0-rc.1 파일은 그 연결이 생기기 전에 만든 것이라 웹 앱과 연결할 수 없습니다.
+v1.0.4는 앱 이름을 Intragram에서 Lanbird로 바꾸고 통신 프로토콜을 8로 올렸습니다. 그래서 v1.0.3 이하 앱과는 연결되지 않으니 모든 기기를 업데이트하고 열려 있는 브라우저 탭은 새로고침하세요. 웹사이트의 웹 앱도 프로토콜 8을 쓰므로 v1.0.4 앱과만 연결되며, 스토어 앱은 1.0.4로 업데이트된 뒤 연결됩니다. 이름 변경(첫 실행 때 로컬 데이터를 새 이름으로 옮기는 작업 포함) 외에는 v1.0.3과 기능·수정 사항이 같고, v1.0.3에는 2026-11-29까지 실기기에서 검증된 데스크톱·웹 수정이 모두 들어 있습니다([CHANGELOG.md](CHANGELOG.md)).
 
 | 기기 | Assets에서 받을 파일 | 설치 방법 |
 | :--- | :--- | :--- |
-| Android | [intragram-android.apk](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-android.apk) | 지원하는 ARM·x64 기기용 통합 APK입니다. 폰에서 파일을 열고, 요청이 뜨면 해당 브라우저나 파일 관리자의 앱 설치를 허용하세요. |
+| Android | [lanbird-android.apk](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-android.apk) | 지원하는 ARM·x64 기기용 통합 APK입니다. 폰에서 파일을 열고, 요청이 뜨면 해당 브라우저나 파일 관리자의 앱 설치를 허용하세요. |
 | iPhone, iPad | [App Store](https://apps.apple.com/app/id6814277170) | App Store에서 설치하세요. |
-| macOS | [Mac App Store](https://apps.apple.com/kr/app/lanbird/id6814277170) (또는 [intragram-macos.dmg](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-macos.dmg)) | Mac App Store에서 설치하거나, 디스크 이미지를 열고 Lanbird를 Applications 폴더로 끌어다 놓으세요. |
-| Windows x64 | [intragram-windows-x64-setup.exe](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-windows-x64-setup.exe) (또는 [intragram-windows-x64-portable.zip](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-windows-x64-portable.zip)) | 설치 파일을 실행하면 관리자 권한 없이 내 계정에 설치되고 시작 메뉴에 등록됩니다. 제거는 *설정 › 앱*에서 합니다. ZIP은 폴더 전체의 압축을 풀고 `lanbird.exe`를 실행하세요. DLL과 `data` 폴더를 함께 유지해야 합니다. |
-| Linux x64 | [intragram-linux-x64.tar.gz](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-linux-x64.tar.gz) | 압축을 풀고 `./lanbird`를 실행하세요. `./install.sh`로 앱 메뉴에 등록합니다. |
+| macOS | [Mac App Store](https://apps.apple.com/kr/app/lanbird/id6814277170) (또는 [lanbird-macos.dmg](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg)) | Mac App Store에서 설치하거나, 디스크 이미지를 열고 Lanbird를 Applications 폴더로 끌어다 놓으세요. |
+| Windows x64 | [lanbird-windows-x64-setup.exe](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-windows-x64-setup.exe) (또는 [lanbird-windows-x64-portable.zip](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-windows-x64-portable.zip)) | 설치 파일을 실행하면 관리자 권한 없이 내 계정에 설치되고 시작 메뉴에 등록됩니다. 제거는 *설정 › 앱*에서 합니다. ZIP은 폴더 전체의 압축을 풀고 `lanbird.exe`를 실행하세요. DLL과 `data` 폴더를 함께 유지해야 합니다. |
+| Linux x64 | [lanbird-linux-x64.tar.gz](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-linux-x64.tar.gz) | 압축을 풀고 `./lanbird`를 실행하세요. `./install.sh`로 앱 메뉴에 등록합니다. |
 
-GitHub의 **Source code (zip/tar.gz)**는 설치 파일이 아닌 소스 코드입니다. Android APK는 CI에 프로젝트 릴리스 서명 키가 설정된 경우에만 첨부하며, 디버그 키로 서명한 시험용 APK는 공개하지 않습니다. [Android App Bundle](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.3/intragram-android.aab)은 Google Play 제출용입니다. iPhone·iPad·Mac 앱은 App Store에서 배포하며, macOS는 릴리스 Assets에 `intragram-macos.dmg`도 함께 제공합니다.
+GitHub의 **Source code (zip/tar.gz)**는 설치 파일이 아닌 소스 코드입니다. Android APK는 CI에 프로젝트 릴리스 서명 키가 설정된 경우에만 첨부하며, 디버그 키로 서명한 시험용 APK는 공개하지 않습니다. [Android App Bundle](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-android.aab)은 Google Play 제출용입니다. iPhone·iPad·Mac 앱은 App Store에서 배포하며, macOS는 릴리스 Assets에 `lanbird-macos.dmg`도 함께 제공합니다.
 
 버전 태그를 올리면 먼저 **초안(Draft)** 릴리스가 만들어집니다. 관리자가 게시해야 사용자가 다운로드할 수 있고, 실기기 QA를 통과하기 전까지는 **Pre-release**로 표시합니다. GitHub 릴리스의 각 파일 옆에 표시된 SHA-256 값을 macOS의 `shasum -a 256 <파일>`, Linux의 `sha256sum <파일>`, Windows PowerShell의 `Get-FileHash <파일> -Algorithm SHA256` 결과와 비교하세요. 서명 보고서는 GitHub Actions 실행 산출물에서 확인할 수 있습니다. 릴리스 워크플로가 직접 만든 파일인지는 `gh attestation verify <파일> --repo gnoyx2/Lanbird`로 확인합니다.
 
