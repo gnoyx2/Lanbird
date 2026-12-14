@@ -2,13 +2,13 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
-import 'package:intragram/audit/anchor_bundle.dart';
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/audit/merkle.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/named_selectable_text.dart';
+import 'package:lanbird/audit/anchor_bundle.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/audit/merkle.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/named_selectable_text.dart';
 
 class AuditEntryTile extends StatefulWidget {
   const AuditEntryTile({

@@ -5,18 +5,18 @@
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Intragram talks only to other devices on your local Wi-Fi to exchange messages and files. Nothing is sent to the internet.</string>
+	<string>Lanbird talks only to other devices on your local Wi-Fi to exchange messages and files. Nothing is sent to the internet.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Intragram uses the camera only to scan another device's connection or security code. No photos are taken or stored.</string>
+	<string>Lanbird uses the camera only to scan another device's connection or security code. No photos are taken or stored.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Intragram uses the system photo picker, so it only receives the photos you choose to send. It never reads the rest of your library.</string>
+	<string>Lanbird uses the system photo picker, so it only receives the photos you choose to send. It never reads the rest of your library.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Intragram saves an image to your photo library only when you choose Save Image in the share sheet. It never reads your library.</string>
+	<string>Lanbird saves an image to your photo library only when you choose Save Image in the share sheet. It never reads your library.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Intragram records a voice message only while you hold the mic button, or after you tap it for hands-free recording until you send or cancel. Audio is sent to the peer and kept in memory, never saved to disk.</string>
+	<string>Lanbird records a voice message only while you hold the mic button, or after you tap it for hands-free recording until you send or cancel. Audio is sent to the peer and kept in memory, never saved to disk.</string>
 	<key>NSBonjourServices</key>
 	<array>
-		<string>_intragram._tcp</string>
+		<string>_lanbird._tcp</string>
 	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
@@ -31,7 +31,7 @@
 		<string>ko</string>
 	</array>
 	<key>CFBundleDisplayName</key>
-	<string>Intragram</string>
+	<string>Lanbird</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -39,7 +39,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Intragram</string>
+	<string>Lanbird</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -75,7 +75,7 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
-	<!-- 수신 파일이 Documents/IntraGram에 저장되므로(incoming_transfers.dart 참고),
+	<!-- 수신 파일이 Documents/Lanbird에 저장되므로(incoming_transfers.dart 참고),
 	     이 두 키가 없으면 iOS '파일' 앱에서 해당 폴더가 보이지 않아 전송받은 파일을
 	     사용자가 찾을 수 없게 됨 -->
 	<key>UIFileSharingEnabled</key>

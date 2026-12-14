@@ -4,9 +4,9 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/private_dir.dart';
-import 'package:intragram/network/web_chat_storage.dart';
-import 'package:intragram/network/web_stream_io.dart';
+import 'package:lanbird/core/private_dir.dart';
+import 'package:lanbird/network/web_chat_storage.dart';
+import 'package:lanbird/network/web_stream_io.dart';
 
 class _Picker extends FilePickerPlatform {
   _Picker(this.path);
@@ -31,14 +31,14 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory support, dir;
   setUpAll(() async {
-    support = Directory.systemTemp.createTempSync('intragram_web_folder_app_');
+    support = Directory.systemTemp.createTempSync('lanbird_web_folder_app_');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
           const MethodChannel('plugins.flutter.io/path_provider'),
           (_) async => support.path,
         );
     await privateAppDir();
-    dir = Directory.systemTemp.createTempSync('intragram_web_folder_');
+    dir = Directory.systemTemp.createTempSync('lanbird_web_folder_');
   });
   tearDownAll(() {
     support.deleteSync(recursive: true);
@@ -46,7 +46,7 @@ void main() {
   });
 
   test(
-    'WebRTC native receives ask for a folder once per run, like v7',
+    'WebRTC native receives ask for a folder once per run, like v8',
     () async {
       final picker = _Picker(dir.path);
       FilePickerPlatform.instance = picker;

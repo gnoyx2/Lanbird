@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/features/chat/voice_recorder.dart';
+import 'package:lanbird/features/chat/voice_recorder.dart';
 
 // 실제 파일·마이크 I/O 없이 메모리 바이트를 바로 돌려주는 가짜 녹음 백엔드
 class _FakeCapture implements VoiceCapture {

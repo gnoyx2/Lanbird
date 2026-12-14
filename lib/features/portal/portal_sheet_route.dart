@@ -2,7 +2,7 @@ import 'dart:ui' show DisplayFeature;
 
 import 'package:flutter/material.dart';
 
-import 'package:intragram/theme/adaptive_layout.dart';
+import 'package:lanbird/theme/adaptive_layout.dart';
 
 // 테이블탑에선 시트가 위아래 두 화면에 걸침(QR은 위, 조작은 아래). 세로 힌지는 여전히 피함
 class PortalSheetRoute extends ModalBottomSheetRoute<void> {

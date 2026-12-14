@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/network/web_peer_protocol.dart'
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/network/web_peer_protocol.dart'
     show webPeerLanes, webPeerNewId;
 
 import 'web_peer_fake.dart';

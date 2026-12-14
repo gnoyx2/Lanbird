@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:collection';
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/network/file_streamer.dart'
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/network/file_streamer.dart'
     show CancelToken, TransferCancelledException;
 
 // 동시 전송 수를 세는 세마포어: 보내기·받기·당기기가 다 여길 지나서 여러 전송이 대역폭을 서로 갉아먹지 않음.

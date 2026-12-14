@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 // Android 14 미만은 감지도 안 됨. macOS·Windows·Linux·웹은 감지하지 않음 (macOS 이유는 MainFlutterWindow.swift)
 class ScreenshotDetector {
   ScreenshotDetector({MethodChannel? channel})
-    : _channel = channel ?? const MethodChannel('intragram/screenshot') {
+    : _channel = channel ?? const MethodChannel('lanbird/screenshot') {
     _channel.setMethodCallHandler(_onCall);
   }
 

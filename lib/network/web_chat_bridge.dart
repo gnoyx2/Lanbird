@@ -5,19 +5,19 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:collection/collection.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/browser_received_files.dart';
-import 'package:intragram/core/constants.dart'
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/browser_received_files.dart';
+import 'package:lanbird/core/constants.dart'
     show
         kFrameCeilingBytes,
         kMaxFrameBytes,
         kMaxInlineMessageBytes,
         kMaxVoiceNoteBytes,
         kSpillThresholdBytes;
-import 'package:intragram/audit/evidence_entry.dart';
-import 'package:intragram/core/mobile_file_source.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/audit/evidence_entry.dart';
+import 'package:lanbird/core/mobile_file_source.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 import 'web_chat_storage.dart';
 import 'web_stream_io.dart';
 import 'protocol.dart';
@@ -37,7 +37,7 @@ part 'web_chat_control.dart';
 part 'web_chat_integrity.dart';
 part 'web_chat_invite.dart';
 
-// Live web peers share the same store and native chat widgets as v7 peers.
+// Live web peers share the same store and native chat widgets as v8 peers.
 class WebChatBridge {
   WebChatBridge({
     required this.store,

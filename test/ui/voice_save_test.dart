@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/private_dir.dart';
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/private_dir.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/store/models.dart';
 
 import '_harness.dart';
 
@@ -88,7 +88,7 @@ void main() {
   // 끝난 테스트의 zone에 묶인 채 다음 테스트가 영영 기다리지 않음
   late Directory support;
   setUpAll(() async {
-    support = Directory.systemTemp.createTempSync('intragram_voice_support_');
+    support = Directory.systemTemp.createTempSync('lanbird_voice_support_');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
           const MethodChannel('plugins.flutter.io/path_provider'),
@@ -100,7 +100,7 @@ void main() {
   setUp(() {
     picker = _FakePicker();
     FilePickerPlatform.instance = picker;
-    dir = Directory.systemTemp.createTempSync('intragram_voice_save_');
+    dir = Directory.systemTemp.createTempSync('lanbird_voice_save_');
   });
   tearDown(() {
     if (dir.existsSync()) dir.deleteSync(recursive: true);

@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/mobile_file_source.dart';
-import 'package:intragram/network/registry/outgoing_transfers.dart';
+import 'package:lanbird/core/mobile_file_source.dart';
+import 'package:lanbird/network/registry/outgoing_transfers.dart';
 
 import 'support/mobile_source_rig.dart';
 

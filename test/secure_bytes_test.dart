@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/secure_bytes.dart';
+import 'package:lanbird/core/secure_bytes.dart';
 
 void main() {
   test('alloc gives a zeroed buffer of the requested length', () {

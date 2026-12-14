@@ -79,7 +79,7 @@ extension _WebConnectionFields on _WebConnectionState {
             labelText: _s.t(
               _generated ? 'secureWeb.theirAnswer' : 'secureWeb.theirInvite',
             ),
-            hintText: 'IGW1.…',
+            hintText: 'LBW1.…',
             counterText: '',
           ),
         ),

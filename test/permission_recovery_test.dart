@@ -3,9 +3,9 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/voice_recorder.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/widgets/scanner_view.dart';
+import 'package:lanbird/features/chat/voice_recorder.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/widgets/scanner_view.dart';
 
 // 권한을 거부한 사람에게 어디서 다시 켜는지 알려 주고, 열 수 있으면 설정 화면으로 바로 보냄
 // (flutter_test의 기본 대상 플랫폼은 Android라 호스트와 상관없이 설정 열기가 있는 플랫폼으로 돎)

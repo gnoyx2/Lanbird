@@ -1,4 +1,4 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -10,23 +10,23 @@ import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/native_open.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/core/punycode.dart';
-import 'package:intragram/core/text_clip.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/motion.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/action_menu.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
-import 'package:intragram/widgets/keyboard_access.dart';
-import 'package:intragram/widgets/press_scale.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/native_open.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/core/punycode.dart';
+import 'package:lanbird/core/text_clip.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/motion.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/action_menu.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/widgets/keyboard_access.dart';
+import 'package:lanbird/widgets/press_scale.dart';
 import 'burn_countdown.dart';
 import 'transfer_tile.dart';
 

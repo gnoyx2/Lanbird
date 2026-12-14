@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/peer_auth.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/store/in_memory_store.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/peer_auth.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/store/in_memory_store.dart';
 
 import 'support/handshake_pair.dart' show conv;
 import 'support/scripted_peer.dart';
 import 'support/test_identities.dart';
 
-// 앱 피어 링크의 신원 증명(프로토콜 v7): 다이얼러 쪽: 리스너가 hello에 실은 서명이 이번 세션의 내 커밋·
+// 앱 피어 링크의 신원 증명(프로토콜 v8): 다이얼러 쪽: 리스너가 hello에 실은 서명이 이번 세션의 내 커밋·
 // 리스너 임시키·양쪽 신원키에 묶여 있어야 함. 증명되기 전엔 임시키를 공개하지도 자기 증명을 보내지도 않고 링크를 닫음
 void main() {
   late InMemoryStore store;

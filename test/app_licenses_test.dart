@@ -3,20 +3,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/app_licenses.dart';
-import 'package:intragram/features/settings/settings_screen.dart';
+import 'package:lanbird/core/app_licenses.dart';
+import 'package:lanbird/features/settings/settings_screen.dart';
 
 import 'ui/_harness.dart';
 
 void main() {
-  testWidgets('the license page lists Intragram and the LocalSend notice', (
+  testWidgets('the license page lists Lanbird and the LocalSend notice', (
     tester,
   ) async {
     registerAppLicenses();
     final entries = await tester.runAsync(
       () => LicenseRegistry.licenses.toList(),
     );
-    final ours = entries!.where((e) => e.packages.contains('Intragram'));
+    final ours = entries!.where((e) => e.packages.contains('Lanbird'));
     final text = ours.expand((e) => e.paragraphs).map((p) => p.text).join('\n');
     expect(text, contains('MIT License'));
     expect(text, contains('Apache License'));

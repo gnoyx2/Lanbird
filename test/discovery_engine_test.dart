@@ -5,16 +5,16 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/network/discovery_engine.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/network/discovery_engine.dart';
 
 BonsoirService _service({
   List<String> hostAddresses = const [],
   Map<String, String> attributes = const {},
   int port = 7890,
 }) => BonsoirService.ignoreNorms(
-  name: 'Intragram test',
+  name: 'Lanbird test',
   type: kServiceType,
   port: port,
   hostAddresses: hostAddresses,
@@ -194,7 +194,7 @@ void main() {
           async.elapse(const Duration(milliseconds: 200));
           expect(maxActive, 1);
           expect(started, hasLength(3));
-          expect(started.last.name, 'Intragram bright-lynx-8');
+          expect(started.last.name, 'Lanbird bright-lynx-8');
 
           unawaited(notifier.stop());
           async.elapse(const Duration(milliseconds: 200));

@@ -46,7 +46,7 @@ static void push(PrivacyState* state, const gchar* name, gboolean enabled) {
 // 명시된 경우만 적용함. 그 외(포털 없음, 오류, 선호 없음, 알 수 없는 값)에는
 // 앱 수준 설정을 초기화하여 XSettings/settings.ini 설정이 적용되도록 함
 static void sync_dark_preference(PrivacyState* state) {
-  const gboolean override = intragram_overrides_dark(state->portal_scheme);
+  const gboolean override = lanbird_overrides_dark(state->portal_scheme);
   state->setting_theme = TRUE;
   if (override) {
     const gboolean dark = state->portal_scheme == 1;
@@ -73,7 +73,7 @@ static void sync_settings(PrivacyState* state) {
   const gboolean contrast = state->portal_contrast == 1 ||
       (theme != nullptr && g_strrstr(theme, "HighContrast") != nullptr);
   const gboolean motion = state->portal_motion == 1 || !animate;
-  const gboolean dark = intragram_prefers_dark(state->portal_scheme, theme);
+  const gboolean dark = lanbird_prefers_dark(state->portal_scheme, theme);
   sync_dark_preference(state);
   GdkRGBA background;
   gdk_rgba_parse(&background, dark ? "#0D0F14" : "#FFFFFF");
@@ -133,7 +133,7 @@ static void read_settings_done(GObject* source, GAsyncResult* result,
                                gpointer data) {
   auto* request = static_cast<PortalRequest*>(data);
   auto* state = static_cast<PrivacyState*>(
-      g_object_get_data(G_OBJECT(request->view), "intragram-privacy"));
+      g_object_get_data(G_OBJECT(request->view), "lanbird-privacy"));
   g_autoptr(GError) error = nullptr;
   g_autoptr(GVariant) reply = g_dbus_proxy_call_finish(
       G_DBUS_PROXY(source), result, &error);
@@ -184,7 +184,7 @@ static void portal_owner_changed(GObject*, GParamSpec*, gpointer data) {
 static void portal_ready(GObject*, GAsyncResult* result, gpointer data) {
   auto* view = FL_VIEW(data);
   auto* state = static_cast<PrivacyState*>(
-      g_object_get_data(G_OBJECT(view), "intragram-privacy"));
+      g_object_get_data(G_OBJECT(view), "lanbird-privacy"));
   g_autoptr(GError) error = nullptr;
   GDBusProxy* proxy = g_dbus_proxy_new_for_bus_finish(result, &error);
   if (state != nullptr && proxy != nullptr) {
@@ -211,7 +211,7 @@ static void clipboard_get(GtkClipboard*, GtkSelectionData* selection,
                           guint info, gpointer owner) {
   auto* view = FL_VIEW(owner);
   auto* state = static_cast<PrivacyState*>(
-      g_object_get_data(G_OBJECT(view), "intragram-privacy"));
+      g_object_get_data(G_OBJECT(view), "lanbird-privacy"));
   if (state == nullptr || state->copied_text == nullptr) return;
   if (info == 1) {
     const guchar hint[] = "secret";
@@ -224,7 +224,7 @@ static void clipboard_get(GtkClipboard*, GtkSelectionData* selection,
 
 static void clipboard_clear(GtkClipboard*, gpointer owner) {
   auto* state = static_cast<PrivacyState*>(
-      g_object_get_data(G_OBJECT(owner), "intragram-privacy"));
+      g_object_get_data(G_OBJECT(owner), "lanbird-privacy"));
   if (state != nullptr) wipe_copy(state);
 }
 
@@ -354,7 +354,7 @@ static void privacy_free(gpointer data) {
   delete state;
 }
 
-void intragram_privacy_attach(FlView* view) {
+void lanbird_privacy_attach(FlView* view) {
   auto* state = new PrivacyState{};
   state->view = view;
   state->portal_scheme = -1;
@@ -364,8 +364,8 @@ void intragram_privacy_attach(FlView* view) {
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
   state->channel = fl_method_channel_new(
       fl_engine_get_binary_messenger(fl_view_get_engine(view)),
-      "intragram/privacy", FL_METHOD_CODEC(codec));
-  g_object_set_data_full(G_OBJECT(view), "intragram-privacy", state, privacy_free);
+      "lanbird/privacy", FL_METHOD_CODEC(codec));
+  g_object_set_data_full(G_OBJECT(view), "lanbird-privacy", state, privacy_free);
   fl_method_channel_set_method_call_handler(state->channel, method_call, state,
                                             nullptr);
   for (const gchar* name : {"notify::gtk-enable-animations",
@@ -374,7 +374,7 @@ void intragram_privacy_attach(FlView* view) {
     g_signal_connect(state->settings, name, G_CALLBACK(settings_changed), state);
   }
   g_signal_connect(view, "destroy", G_CALLBACK(+[](GtkWidget* widget, gpointer) {
-    g_object_set_data(G_OBJECT(widget), "intragram-privacy", nullptr);
+    g_object_set_data(G_OBJECT(widget), "lanbird-privacy", nullptr);
   }), nullptr);
   sync_settings(state);
   g_dbus_proxy_new_for_bus(G_BUS_TYPE_SESSION,

@@ -4,9 +4,9 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/identity_store.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/identity_store.dart';
+import 'package:lanbird/store/vault.dart';
 
 import 'support/vault_snapshot.dart';
 
@@ -31,7 +31,7 @@ void main() {
   test(
     'startFresh cannot replace a locked archive by enabling the vault',
     () async {
-      final dir = Directory.systemTemp.createTempSync('intragram_preserve_');
+      final dir = Directory.systemTemp.createTempSync('lanbird_preserve_');
       addTearDown(() => dir.deleteSync(recursive: true));
       final seed = Vault(resolveDir: () async => dir.path)..setPin('1357');
       await seed.save(
@@ -62,7 +62,7 @@ void main() {
   );
 
   test('a malformed existing archive stays behind the PIN gate', () async {
-    final dir = Directory.systemTemp.createTempSync('intragram_corrupt_');
+    final dir = Directory.systemTemp.createTempSync('lanbird_corrupt_');
     addTearDown(() => dir.deleteSync(recursive: true));
     File('${dir.path}/vault.json').writeAsStringSync('{invalid');
     final vault = Vault(resolveDir: () async => dir.path);
@@ -70,7 +70,7 @@ void main() {
   });
 
   test('startFresh never writes or deletes the old identity file', () async {
-    final dir = Directory.systemTemp.createTempSync('intragram_identity_gate_');
+    final dir = Directory.systemTemp.createTempSync('lanbird_identity_gate_');
     addTearDown(() => dir.deleteSync(recursive: true));
     final seed = Vault(resolveDir: () async => dir.path)..setPin('1357');
     await seed.save(
@@ -101,7 +101,7 @@ void main() {
   });
 
   test('panic still erases an archive preserved by startFresh', () async {
-    final dir = Directory.systemTemp.createTempSync('intragram_panic_vault_');
+    final dir = Directory.systemTemp.createTempSync('lanbird_panic_vault_');
     addTearDown(() => dir.deleteSync(recursive: true));
     final seed = Vault(resolveDir: () async => dir.path)..setPin('1357');
     await seed.save(

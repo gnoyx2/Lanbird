@@ -4,17 +4,17 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/features/home/home_screen.dart';
-import 'package:intragram/features/search/search_screen.dart';
-import 'package:intragram/features/settings/settings_screen.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/store/vault.dart';
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/empty_state.dart';
-import 'package:intragram/widgets/empty_state_art.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/features/home/home_screen.dart';
+import 'package:lanbird/features/search/search_screen.dart';
+import 'package:lanbird/features/settings/settings_screen.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/store/vault.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/empty_state.dart';
+import 'package:lanbird/widgets/empty_state_art.dart';
 
 import '_harness.dart';
 
@@ -98,7 +98,7 @@ void main() {
         final h = Harness();
         addTearDown(h.dispose);
         h.store.upsertConversation(conv('c1', secure: true, verified: true));
-        final dir = Directory.systemTemp.createTempSync('intragram_aesthetic');
+        final dir = Directory.systemTemp.createTempSync('lanbird_aesthetic');
         addTearDown(() => dir.deleteSync(recursive: true));
         const boundaryKey = ValueKey('audit-frame');
         await tester.pumpWidget(

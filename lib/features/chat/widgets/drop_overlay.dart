@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 // IgnorePointer로 감싸 드롭 이벤트를 소비하지 않고 하위 DropTarget으로 전달함. 외형은 웹 포털의 드래그 강조 스타일과 통일함
 class DropOverlay extends StatelessWidget {

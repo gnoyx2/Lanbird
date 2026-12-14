@@ -2,19 +2,19 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 import 'package:stream_channel/stream_channel.dart';
 
 import '../web_peer_fake.dart';
 import 'handshake_pair.dart' show conv;
 
-// 진짜 LinkRegistry 하나: v7 링크는 인메모리 채널, WebRTC는 가짜 연결 (자동 초대가 두 길을 다 씀)
+// 진짜 LinkRegistry 하나: v8 링크는 인메모리 채널, WebRTC는 가짜 연결 (자동 초대가 두 길을 다 씀)
 class InviteSide {
   InviteSide._(this.identity, this.host, String fingerprint) {
     registry = LinkRegistry(
@@ -64,7 +64,7 @@ class InviteSide {
   Iterable<Conversation> get webRooms =>
       store.conversations.where((c) => registry.isWebConversation(c.id));
 
-  // 이 쪽이 other에게 v7 링크를 검. 양쪽 1:1 대화 id를 돌려줌
+  // 이 쪽이 other에게 v8 링크를 검. 양쪽 1:1 대화 id를 돌려줌
   Future<({String mine, String theirs})> dial(InviteSide other) async {
     final wire = StreamChannelController<dynamic>();
     final before = other.store.conversations.map((c) => c.id).toSet();

@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/core/windows_clipboard.dart';
-import 'package:intragram/features/chat/chat_room_screen.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/core/windows_clipboard.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
 
 import '_harness.dart';
 
@@ -43,7 +43,7 @@ Future<List<int>> _decode(WidgetTester tester, Uint8List bmp) async {
 }
 
 void main() {
-  const privacy = MethodChannel('intragram/privacy');
+  const privacy = MethodChannel('lanbird/privacy');
   const pasteboard = MethodChannel('pasteboard');
 
   testWidgets('a clipboard DIB becomes a BMP the image codec reads', (

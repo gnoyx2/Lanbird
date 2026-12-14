@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:intragram/network/peer_auth.dart'
+import 'package:lanbird/network/peer_auth.dart'
     show isSmallOrderKey, verifyAuth;
 
 final Random _rng = Random.secure();

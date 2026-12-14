@@ -4,14 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/identity_store.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/app_theme.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/identity_store.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/app_theme.dart';
 
 Conversation conv(
   String id, {
@@ -67,7 +67,7 @@ Future<void> pumpUntil(WidgetTester tester, bool Function() done) async {
 
 // 패닉이 클립보드를 비움: 응답 없는 진짜 채널에 막히지 않게 호출만 기록함
 void mockPrivacyChannel(List<String> calls) {
-  const channel = MethodChannel('intragram/privacy');
+  const channel = MethodChannel('lanbird/privacy');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(channel, (call) async {

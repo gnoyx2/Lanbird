@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/link_registry.dart';
+import 'package:lanbird/network/link_registry.dart';
 
-// IP 직결이 왜 실패했는지 가려서 안내함: 응답 없음, 거부, 경로 없음, Intragram 아님
+// IP 직결이 왜 실패했는지 가려서 안내함: 응답 없음, 거부, 경로 없음, Lanbird 아님
 void main() {
   SocketException os(int code) =>
       SocketException('connect', osError: OSError('x', code));
@@ -32,14 +32,14 @@ void main() {
     }
   });
 
-  test('an answer that is not a WebSocket upgrade is not Intragram', () {
+  test('an answer that is not a WebSocket upgrade is not Lanbird', () {
     expect(
       classifyDialError(const WebSocketException('not upgraded')),
-      PeerUnreachableReason.notIntragram,
+      PeerUnreachableReason.notLanbird,
     );
     expect(
       classifyDialError(const HttpException('bad response')),
-      PeerUnreachableReason.notIntragram,
+      PeerUnreachableReason.notLanbird,
     );
   });
 

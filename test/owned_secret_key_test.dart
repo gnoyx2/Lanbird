@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/secure_bytes.dart';
-import 'package:intragram/network/crypto_engine.dart';
+import 'package:lanbird/core/secure_bytes.dart';
+import 'package:lanbird/network/crypto_engine.dart';
 
 void main() {
   test('an owned key zeroes its buffer on destroy', () {

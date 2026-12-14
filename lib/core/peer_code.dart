@@ -1,11 +1,11 @@
-import 'package:intragram/core/network_guard.dart';
+import 'package:lanbird/core/network_guard.dart';
 
-// 앱끼리 잇는 QR: 기기 코드(intragram://<host>:<port>/<peerId>)와 포털 주소(http://<host>:<port>#t=…&p=<peerId>).
+// 앱끼리 잇는 QR: 기기 코드(lanbird://<host>:<port>/<peerId>)와 포털 주소(http://<host>:<port>#t=…&p=<peerId>).
 // peerId가 있으면 그 신원을 증명한 상대하고만 붙게 expectedPeerId로 넘김 (화면을 직접 찍는 거라 중간에서 못 바꿈)
 typedef PeerCode = ({String host, int port, String? peerId});
 
 // 폰 카메라 앱이 포털로 열지 않게 http 말고 앱 전용 스킴을 씀
-const String kDeviceCodeScheme = 'intragram';
+const String kDeviceCodeScheme = 'lanbird';
 
 // 신원 공개키 SHA-256 앞 16바이트의 hex (peerIdOfKey)
 final RegExp _peerIdPattern = RegExp(r'^[0-9a-f]{32}$');

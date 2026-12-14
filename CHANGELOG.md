@@ -4,6 +4,31 @@ Versions follow the app version in `pubspec.yaml`. The wire protocol version
 (`kProtocolVersion` in `lib/core/constants.dart`) is listed because apps on
 different protocol versions refuse to talk to each other.
 
+## 1.0.4 (app `1.0.4+16`)
+
+Protocol 8: 1.0.4 does not talk to 1.0.3 or earlier. Update every device and
+reload open browser tabs.
+
+- Renamed the app to Lanbird (*LAN* plus *bird*, after the carrier-pigeon
+  mascot); it was called Intragram up to 1.0.3. The new name is used
+  everywhere: app, window and menu titles, notifications, the installers, the
+  web pages, the source code and the strings the protocol is built on (the
+  mDNS service type, the device code scheme, the `LBW1.` app-web codes and the
+  labels for signatures and key derivation). Audit bundles exported by 1.0.3
+  or earlier no longer verify.
+- The Android package name and the Apple bundle ID stay
+  `com.yonghun0310.intragram`, so store updates install over the old app.
+- Local data moves to the new name on first start: the vault, the device
+  identity and the remembered download folders, the received-files folder on
+  phones, and the vaults kept in a browser.
+- macOS: the app bundle is now `Lanbird.app`. Windows: the program is
+  `lanbird.exe`; a new install goes to `%LOCALAPPDATA%\Programs\Lanbird`, and an
+  update stays in the folder it was installed in and removes the old shortcuts
+  and program. Linux: the program is `lanbird`, and `install.sh` replaces the
+  old menu icon.
+- The website is now `https://gnoyx2.github.io/Lanbird/` and the repository
+  `https://github.com/gnoyx2/Lanbird`.
+
 ## 1.0.3 (app `1.0.3+14`)
 
 Protocol 7, unchanged: 1.0.3, 1.0.2, 1.0.1 and 1.0.0 talk to each other. Found
@@ -25,7 +50,7 @@ Wi-Fi on 2026-11-28 and 2026-11-29.
   listens on the private addresses of the other physical adapters.
 - Added (Windows): a warning on the home screen when Windows Firewall blocks
   incoming connections on the current network (the firewall prompt was
-  cancelled, or Intragram was allowed only on public networks and the network
+  cancelled, or Lanbird was allowed only on public networks and the network
   is now private), with a button that opens the firewall settings.
 - Fixed (Windows, Korean): the Wi-Fi details window left channel, speed and
   security blank. The netsh output was read in the wrong code page and the
@@ -97,10 +122,10 @@ cross-platform runs on one Mac (macOS app, iPhone and iPad simulators, Android
   to screen captures saved by other apps. The window is still marked as not
   shareable.
 - Changed (Windows): renamed the portable archive from
-  `intragram-windows-x64.zip` to `intragram-windows-x64-portable.zip` so it is
-  clearly distinguished from `intragram-windows-x64-setup.exe`, and added
+  `lanbird-windows-x64.zip` to `lanbird-windows-x64-portable.zip` so it is
+  clearly distinguished from `lanbird-windows-x64-setup.exe`, and added
   branded Welcome, Installation Options, Installing and Finish screens to the
-  Windows installer (`windows/installer/intragram.iss`).
+  Windows installer (`windows/installer/lanbird.iss`).
 
 ## 1.0.1 (app `1.0.1+12`)
 
@@ -151,9 +176,9 @@ Added after `v1.0.0-rc.1` (app `1.0.0+11`; the v7 wire protocol is unchanged):
   other browsers. Web only; the native `1.0.0+11` builds are unchanged.
 - Fixed (web): iPhone browsers drew Flutter's web back arrow (←) on pushed
   screens; they now show the iOS chevron the iPhone app uses.
-- Added (Windows): an installer, `intragram-windows-x64-setup.exe` (Inno Setup,
-  `windows/installer/intragram.iss`), next to the portable zip. It installs for
-  the current user without admin rights into `%LOCALAPPDATA%\Programs\Intragram`,
+- Added (Windows): an installer, `lanbird-windows-x64-setup.exe` (Inno Setup,
+  `windows/installer/lanbird.iss`), next to the portable zip. It installs for
+  the current user without admin rights into `%LOCALAPPDATA%\Programs\Lanbird`,
   adds a Start menu entry (desktop icon optional), shows Korean or English to
   match Windows and is removed in Settings > Apps. Removal keeps the app's
   settings and saved conversations in its AppData folders; erase saved data in
@@ -199,12 +224,12 @@ Added after `v1.0.0-rc.1` (app `1.0.0+11`; the v7 wire protocol is unchanged):
   in **Unlimited** mode render without stalling the browser paragraph shaper.
 
 - Web app (preview, beta): the same Flutter app runs in a browser
-  (`lib/main_web.dart`) at https://gnoyx2.github.io/Intragram/web/, deployed by
+  (`lib/main_web.dart`) at https://gnoyx2.github.io/Lanbird/web/, deployed by
   the new `pages` workflow. It shares the home, chat, search, settings, PIN
   vault, audit and organization screens with the installed app. Checked by
   automated Chromium and Firefox runs on one computer only; Safari, phone
   browsers and two-device Wi-Fi are not run yet.
-- Encrypted app–web connection: browsers and apps exchange `IGW1.` invitation
+- Encrypted app–web connection: browsers and apps exchange `LBW1.` invitation
   and response codes and talk over one WebRTC data channel (SCTP over DTLS, no
   signaling, STUN or TURN server), with a six-digit security code per link.
   1:1 chats, rooms of up to 32 members relayed by the host, text up to the

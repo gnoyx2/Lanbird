@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/home/widgets/discovery_refresh_row.dart';
-import 'package:intragram/network/discovery_engine.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/features/home/widgets/discovery_refresh_row.dart';
+import 'package:lanbird/network/discovery_engine.dart';
+import 'package:lanbird/store/models.dart';
 
 class _SpyDiscovery extends DiscoveryController {
   int refreshCalls = 0;

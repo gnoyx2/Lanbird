@@ -16,7 +16,7 @@ const server = createServer(async (req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`, url = origin + '/web/lite.html?lang=ko';
-const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-experience-'));
+const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-experience-'));
 await mkdir(output, { recursive: true });
 let browser;
 try {
@@ -27,10 +27,10 @@ try {
   for (const page of [a, b, c, d]) { page.on('pageerror', e => errors.push(e.message)); page.on('request', req => requests.push(req.url())); await page.goto(url); }
   const join = async (host, guest, add) => {
     await host.locator(add ? '#add-person' : '#create-offer').click();
-    await host.waitForFunction(() => document.getElementById('local-code').value.startsWith('IGW1.'));
+    await host.waitForFunction(() => document.getElementById('local-code').value.startsWith('LBW1.'));
     const offer = await host.locator('#local-code').inputValue();
     await guest.locator('#mode-join').click(); await guest.locator('#invite-code').fill(offer); await guest.locator('#accept-offer').click();
-    await guest.waitForFunction(() => document.getElementById('local-code').value.startsWith('IGW1.'));
+    await guest.waitForFunction(() => document.getElementById('local-code').value.startsWith('LBW1.'));
     await host.locator('#answer-code').fill(await guest.locator('#local-code').inputValue()); await host.locator('#accept-answer').click();
     await Promise.all([host.locator('#chat:visible').waitFor(), guest.locator('#chat:visible').waitFor()]);
   };
@@ -67,7 +67,7 @@ try {
   await c.getByRole('button', { name: '받기', exact: true }).click();
   const download = c.waitForEvent('download'); await c.getByRole('link', { name: '파일 저장', exact: true }).click();
   assert.deepEqual(await readFile(await (await download).path()), payload); assert.equal(await b.getByText('selected.txt', { exact: true }).count(), 0);
-  await a.locator('#add-person').click(); await a.waitForFunction(() => document.getElementById('local-code').value.startsWith('IGW1.')); await a.locator('#cancel-invite').click(); await a.locator('#chat:visible').waitFor(); await a.getByText('첫 대화 보존', { exact: true }).waitFor();
+  await a.locator('#add-person').click(); await a.waitForFunction(() => document.getElementById('local-code').value.startsWith('LBW1.')); await a.locator('#cancel-invite').click(); await a.locator('#chat:visible').waitFor(); await a.getByText('첫 대화 보존', { exact: true }).waitFor();
   await c.locator('#vault-open').click(); await c.locator('#vault-password').fill('private password 123'); await c.locator('#vault-duress').fill('decoy password 123');
   await c.locator('[data-vault-action="vaultSave"]').click(); await c.getByText('대화를 암호화해 보관했습니다.', { exact: true }).waitFor();
   await c.locator('#vault-password').fill('wrong password'); await c.locator('[data-vault-action="vaultUnlock"]').click(); await c.getByText('비밀번호가 다르거나 백업이 손상되었습니다.', { exact: true }).waitFor();
@@ -81,7 +81,7 @@ try {
   await d.locator('#vault-open').click(); await d.locator('#vault-password').fill('private password 123');
   await d.locator('[data-vault-action="vaultSave"]').click(); await d.getByText('대화를 암호화해 보관했습니다.', { exact: true }).waitFor();
   const vaultRecord = page => page.evaluate(() => new Promise((resolve, reject) => {
-    const request = indexedDB.open('intragram-web-vault', 1);
+    const request = indexedDB.open('lanbird-web-vault', 1);
     request.onsuccess = () => { const db = request.result, read = db.transaction('vault').objectStore('vault').get('chat'); read.onsuccess = () => { resolve(read.result); db.close(); }; read.onerror = () => reject(read.error); };
   }));
   const savedRecord = await vaultRecord(d);
@@ -142,7 +142,7 @@ try {
   const oldIdentity = await sibling.locator('#evidence-identity').innerText(); await sibling.locator('.evidence-dialog').getByRole('button', { name: '닫기', exact: true }).click();
   await d.locator('#settings-open').click(); await d.locator('#panic-all').click(); await d.locator('#panic-confirm').click();
   await d.waitForFunction(() => document.getElementById('connection-status').dataset.state === 'idle');
-  await d.waitForFunction(() => new Promise(resolve => { const open = indexedDB.open('intragram-web-vault', 1); open.onsuccess = () => { const db = open.result, read = db.transaction('vault').objectStore('vault').get('chat'); read.onsuccess = () => { resolve(!read.result); db.close(); }; }; }));
+  await d.waitForFunction(() => new Promise(resolve => { const open = indexedDB.open('lanbird-web-vault', 1); open.onsuccess = () => { const db = open.result, read = db.transaction('vault').objectStore('vault').get('chat'); read.onsuccess = () => { resolve(!read.result); db.close(); }; }; }));
   await sibling.locator('#global-vault').click(); await sibling.locator('#vault-password').fill('private password 123'); await sibling.locator('[data-vault-action="vaultUnlock"]').click();
   await sibling.getByText('이 브라우저에 보관한 대화가 없습니다.', { exact: true }).waitFor(); assert.equal(await vaultRecord(d), undefined);
   await sibling.locator('.vault-dialog').getByRole('button', { name: '닫기', exact: true }).click(); await sibling.locator('#global-evidence').click();

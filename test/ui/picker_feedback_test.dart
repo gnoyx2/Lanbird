@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/registry/incoming_path_resolver.dart';
-import 'package:intragram/network/web_peer_protocol.dart';
-import 'package:intragram/widgets/picker_feedback.dart';
+import 'package:lanbird/network/registry/incoming_path_resolver.dart';
+import 'package:lanbird/network/web_peer_protocol.dart';
+import 'package:lanbird/widgets/picker_feedback.dart';
 
 void main() {
   testWidgets('a missing file dialog says why instead of doing nothing', (

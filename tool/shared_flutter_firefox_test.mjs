@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const { chromium, firefox } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const firefoxPath = process.env.FIREFOX_PATH || '/Applications/Firefox.app/Contents/MacOS/firefox';
 const root = path.resolve(process.env.SHARED_WEB_BUILD_DIR || fileURLToPath(new URL('../build/web/', import.meta.url)));
-const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-firefox-qa-'));
+const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-firefox-qa-'));
 await mkdir(output, { recursive: true });
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
 const server = createServer(async (req, res) => {
@@ -43,7 +43,7 @@ async function readCode(page) {
   await codeField(page).focus();
   await page.waitForTimeout(300);
   const value = await page.evaluate(() => document.activeElement?.value ?? '');
-  assert.ok(value.startsWith('IGW1.'), 'connection code field');
+  assert.ok(value.startsWith('LBW1.'), 'connection code field');
   return value;
 }
 async function open(kind, name) {
@@ -61,7 +61,7 @@ async function open(kind, name) {
   await page.goto(origin + '/?lang=en');
   await page.locator('flt-semantics-placeholder').waitFor({ state: 'attached' });
   await page.locator('flt-semantics-placeholder').evaluate(el => el.click());
-  await page.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await page.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   await page.locator('#app-loading').waitFor({ state: 'detached' });
   return page;
 }

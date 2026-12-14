@@ -1,7 +1,7 @@
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/web_chat_bridge.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/store/in_memory_store.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/web_chat_bridge.dart';
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/store/in_memory_store.dart';
 import '../web_peer_fake.dart';
 
 class WebChatRig {

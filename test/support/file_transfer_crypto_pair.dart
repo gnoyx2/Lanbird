@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/file_transfer_crypto.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/file_transfer_crypto.dart';
 
 const testTransferId = 't1';
 const testAttemptId = 'a1';

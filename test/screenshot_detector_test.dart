@@ -1,12 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/screenshot_detector.dart';
+import 'package:lanbird/core/screenshot_detector.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('intragram/screenshot');
+  const channel = MethodChannel('lanbird/screenshot');
 
   Future<void> fireFromPlatform(String method) {
     return TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

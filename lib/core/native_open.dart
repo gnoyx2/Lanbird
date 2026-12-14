@@ -162,7 +162,7 @@ final class NativeOpen {
     }
   }
 
-  static const _privacy = MethodChannel('intragram/privacy');
+  static const _privacy = MethodChannel('lanbird/privacy');
 
   static Future<bool> _revealFile(String path) async {
     try {

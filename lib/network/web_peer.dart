@@ -6,8 +6,8 @@ import 'dart:typed_data';
 import 'package:cryptography/cryptography.dart';
 import 'package:cryptography/dart.dart' show DartHashSink, DartSha256;
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:intragram/core/constants.dart' show kFrameCeilingBytes;
-import 'package:intragram/core/path_safety.dart' show safeBasename;
+import 'package:lanbird/core/constants.dart' show kFrameCeilingBytes;
+import 'package:lanbird/core/path_safety.dart' show safeBasename;
 
 import 'web_peer_protocol.dart';
 import 'web_stream_io.dart'
@@ -86,7 +86,7 @@ class WebPeerSession {
   int peerLanes = 1;
   final _seen = <String>{};
   final _parts = <String, _PartBuffer>{};
-  // 다중 파트로 모을 상한. 받는 쪽 긴 메시지 설정을 따름 (v7: inline·spill 2 MiB 프레임,
+  // 다중 파트로 모을 상한. 받는 쪽 긴 메시지 설정을 따름 (v8: inline·spill 2 MiB 프레임,
   // unlimited는 64 MiB 글에 JSON 이스케이프 몫을 더한 webPeerMaxReassembledBytes)
   int Function() maxReassembledBytes = () => webPeerMaxReassembledBytes;
   // 다중 파트 메시지는 링크마다 하나씩 차례로 보냄

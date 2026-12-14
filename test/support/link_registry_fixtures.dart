@@ -1,5 +1,5 @@
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'test_identities.dart';
 

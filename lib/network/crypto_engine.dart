@@ -5,12 +5,12 @@ import 'package:cryptography/cryptography.dart';
 import 'package:cryptography/dart.dart' show DartSha256;
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/core/secure_bytes.dart';
-import 'package:intragram/network/sas_generator.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/core/secure_bytes.dart';
+import 'package:lanbird/network/sas_generator.dart';
 
-export 'package:intragram/network/sas_generator.dart';
+export 'package:lanbird/network/sas_generator.dart';
 
 part 'crypto_engine/handshake.dart';
 part 'crypto_engine/message_records.dart';

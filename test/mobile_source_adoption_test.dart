@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/mobile_file_source.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/mobile_file_source.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/fake_file_source_channel.dart';
 import 'support/in_memory_store_fixtures.dart';

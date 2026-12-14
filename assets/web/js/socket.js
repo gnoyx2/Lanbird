@@ -51,11 +51,11 @@ var RECONNECT_BASE_MS = 1000;
 var RECONNECT_MAX_MS = 15000;
 
 // lib/core/constants.dart의 kProtocolVersion과 같이 올려야 함
-var PROTOCOL_VERSION = "7";
+var PROTOCOL_VERSION = "8";
 
 // QR·URL 조각(#t=...)의 포털 토큰은 한 번 읽고 주소창에서 지움 (브라우저 기록에도 안 남게).
 // 새로고침·탭 복원에도 다시 들어오게 이 탭의 sessionStorage에만 둠 (탭을 닫으면 사라짐). 호스트가 안 받아 주면(포털 끔, 새 코드) 지움
-var TOKEN_KEY = "intragram-entry";
+var TOKEN_KEY = "lanbird-entry";
 function rememberToken(value) {
   try {
     if (value) sessionStorage.setItem(TOKEN_KEY, value);

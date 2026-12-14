@@ -3,7 +3,7 @@ import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/os_privacy.dart';
+import 'package:lanbird/core/os_privacy.dart';
 
 // 복사본 만료: 모바일은 내용을 안 읽고 native 소유 확인(clearIfOwn)만 부르고,
 // Android 백그라운드처럼 확인이 막히면(null) 앱 복귀 때 다시 확인함. native가 없는
@@ -13,7 +13,7 @@ class _PendingDecode extends ImageStreamCompleter {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const privacy = MethodChannel('intragram/privacy');
+  const privacy = MethodChannel('lanbird/privacy');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   tearDown(() {

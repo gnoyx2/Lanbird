@@ -1,18 +1,18 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/network_guard.dart' show SecurityException;
-import 'package:intragram/features/chat/audit_proof_sheet.dart';
-import 'package:intragram/features/home/connect_failure.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/network_guard.dart' show SecurityException;
+import 'package:lanbird/features/chat/audit_proof_sheet.dart';
+import 'package:lanbird/features/home/connect_failure.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
 import 'org_credential_badge.dart';
 
 part 'chat_app_bar/overflow_menu.dart';
@@ -168,7 +168,7 @@ class UnverifiedBanner extends StatelessWidget {
 class RoomRelayBanner extends StatelessWidget {
   const RoomRelayBanner({super.key, this.encryptedLinks = false});
 
-  // WebRTC 방은 멤버↔호스트 링크가 파일까지 DTLS라 v7 방의 평문 파일 문구를 쓰지 않음
+  // WebRTC 방은 멤버↔호스트 링크가 파일까지 DTLS라 v8 방의 평문 파일 문구를 쓰지 않음
   final bool encryptedLinks;
 
   @override

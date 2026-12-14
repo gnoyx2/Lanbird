@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/qr_image.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/registry/incoming_path_resolver.dart';
-import 'package:intragram/network/web_peer_protocol.dart';
+import 'package:lanbird/core/qr_image.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/registry/incoming_path_resolver.dart';
+import 'package:lanbird/network/web_peer_protocol.dart';
 
 // 파일·폴더 대화상자를 못 띄웠을 때 원인을 안내함 (대부분 Linux에 xdg-desktop-portal 백엔드가 없는 경우임)
 void showPickerUnavailable(BuildContext context) {

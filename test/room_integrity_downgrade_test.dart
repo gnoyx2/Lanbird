@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/protocol.dart';
-import 'package:intragram/network/room_integrity.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/protocol.dart';
+import 'package:lanbird/network/room_integrity.dart';
 import 'support/member_room_rig.dart';
 import 'support/test_identities.dart';
 

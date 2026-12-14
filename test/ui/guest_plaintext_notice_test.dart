@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/widgets/chat_app_bar.dart';
-import 'package:intragram/features/home/widgets/conversation_tile.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/features/chat/widgets/chat_app_bar.dart';
+import 'package:lanbird/features/home/widgets/conversation_tile.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/store/models.dart';
 
 import '_harness.dart';
 
@@ -57,7 +57,7 @@ void main() {
     expect(find.text(en.t('convTile.webGuestRoom')), findsOneWidget);
   });
 
-  // v7 방 파일은 LAN 평문이지만 WebRTC 방은 링크마다 DTLS라 같은 문구를 쓰면 안 됨
+  // v8 방 파일은 LAN 평문이지만 WebRTC 방은 링크마다 DTLS라 같은 문구를 쓰면 안 됨
   testWidgets('a WebRTC room banner keeps the host warning only', (
     tester,
   ) async {

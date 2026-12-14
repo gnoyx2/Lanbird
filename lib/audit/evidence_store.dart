@@ -4,17 +4,17 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show ChangeNotifier;
 
-import 'package:intragram/audit/anchor_receipt.dart';
-import 'package:intragram/audit/attestation.dart';
-import 'package:intragram/audit/batch.dart';
-import 'package:intragram/audit/evidence_entry.dart';
-import 'package:intragram/audit/merkle.dart';
-import 'package:intragram/core/app_identity.dart';
+import 'package:lanbird/audit/anchor_receipt.dart';
+import 'package:lanbird/audit/attestation.dart';
+import 'package:lanbird/audit/batch.dart';
+import 'package:lanbird/audit/evidence_entry.dart';
+import 'package:lanbird/audit/merkle.dart';
+import 'package:lanbird/core/app_identity.dart';
 
-export 'package:intragram/audit/anchor_receipt.dart';
-export 'package:intragram/audit/attestation.dart';
-export 'package:intragram/audit/batch.dart';
-export 'package:intragram/audit/evidence_entry.dart';
+export 'package:lanbird/audit/anchor_receipt.dart';
+export 'package:lanbird/audit/attestation.dart';
+export 'package:lanbird/audit/batch.dart';
+export 'package:lanbird/audit/evidence_entry.dart';
 
 part 'evidence_store/anchors.dart';
 

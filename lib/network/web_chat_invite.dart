@@ -65,7 +65,7 @@ extension WebChatInvitations on WebChatBridge {
     }
   }
 
-  // 차단한 신원의 WebRTC 링크를 모든 방에서 끊음 (v7 대화에서 차단해도 따로 열린 WebRTC 방에 남지 않음)
+  // 차단한 신원의 WebRTC 링크를 모든 방에서 끊음 (v8 대화에서 차단해도 따로 열린 WebRTC 방에 남지 않음)
   Future<void> closePeer(String peerId) => Future.wait([
     for (final room in rooms.values)
       for (final peer in room.peers.values.toList())

@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/features/chat/voice_recorder.dart';
+import 'package:lanbird/features/chat/voice_recorder.dart';
 
 void main() {
   group('encodePcm16WavForTesting', () {

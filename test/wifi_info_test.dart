@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/wifi_info.dart';
+import 'package:lanbird/core/wifi_info.dart';
 
 // `netsh wlan show interfaces` 출력. 라벨은 Windows 표시 언어를 따라 바뀜
 const _english = '''

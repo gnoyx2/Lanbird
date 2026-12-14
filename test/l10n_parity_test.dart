@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/settings/privacy_screen.dart';
-import 'package:intragram/l10n/strings.dart';
+import 'package:lanbird/features/settings/privacy_screen.dart';
+import 'package:lanbird/l10n/strings.dart';
 
 // 번역 테이블은 손으로 맞춰서, 키를 하나 빠뜨리면 한국어 화면에 영어가 조용히 섞임(S.t가 영어로 폴백).
 // 두 테이블의 키·자리표시자가 같고, 모든 키를 코드가 쓰고, 코드가 부르는 키는 다 있는지 고정함

@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:collection/collection.dart';
 
-import 'package:intragram/audit/content_commitment.dart';
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/core/secure_bytes.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/network/room_integrity.dart';
+import 'package:lanbird/audit/content_commitment.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/core/secure_bytes.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/network/room_integrity.dart';
 
 import 'models.dart';
 import 'vault.dart';

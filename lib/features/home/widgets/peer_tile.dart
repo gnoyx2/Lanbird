@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/action_menu.dart';
-import 'package:intragram/widgets/keyboard_access.dart';
-import 'package:intragram/widgets/peer_avatar.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/action_menu.dart';
+import 'package:lanbird/widgets/keyboard_access.dart';
+import 'package:lanbird/widgets/peer_avatar.dart';
 
 // 탭하면 연결하고 대화를 엶. 길게 누르거나 우클릭하면 메뉴 (클립보드 보내기, 방에 넣기)
 class PeerTile extends StatelessWidget {

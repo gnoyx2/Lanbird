@@ -1,5 +1,5 @@
-# Intragram DMG 창 배치 (dmgbuild 1.6.7 설정 파일). release.yml이
-#   dmgbuild -s macos/packaging/dmg_settings.py -D app=<Intragram.app> -D background=<tiff> Intragram <out.dmg>
+# Lanbird DMG 창 배치 (dmgbuild 1.6.7 설정 파일). release.yml이
+#   dmgbuild -s macos/packaging/dmg_settings.py -D app=<Lanbird.app> -D background=<tiff> Lanbird <out.dmg>
 # 로 부름. Finder를 조작하지 않고 .DS_Store를 직접 써서 CI에서도 같은 창이 나옴.
 # 아이콘 중심 좌표는 dmg-background.png의 빈 자리(앱 180,200 · Applications 480,200)와 맞아야 함
 import os.path

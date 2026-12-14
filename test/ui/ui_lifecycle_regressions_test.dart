@@ -3,9 +3,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/features/chat/voice_recorder.dart';
-import 'package:intragram/features/chat/widgets/message_list.dart';
-import 'package:intragram/features/chat/widgets/typing_dots.dart';
+import 'package:lanbird/features/chat/voice_recorder.dart';
+import 'package:lanbird/features/chat/widgets/message_list.dart';
+import 'package:lanbird/features/chat/widgets/typing_dots.dart';
 
 class DelayedCapture implements VoiceCapture {
   final stopped = Completer<Uint8List?>();

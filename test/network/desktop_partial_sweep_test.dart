@@ -4,11 +4,11 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/registry/incoming_session_files.dart';
+import 'package:lanbird/network/registry/incoming_session_files.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const privacy = MethodChannel('intragram/privacy');
+  const privacy = MethodChannel('lanbird/privacy');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -26,15 +26,15 @@ void main() {
             settingsFile: settings,
           );
           await File(
-            '${dir.path}/.intragram-owned.part',
+            '${dir.path}/.lanbird-owned.part',
           ).writeAsString('partial');
           keep.add(await File('${dir.path}/user.part').writeAsString('user'));
           keep.add(
-            await Directory('${dir.path}/.intragram-folder.part').create(),
+            await Directory('${dir.path}/.lanbird-folder.part').create(),
           );
           keep.add(
             await Link(
-              '${dir.path}/.intragram-link.part',
+              '${dir.path}/.lanbird-link.part',
             ).create(keep.first.path),
           );
         }
@@ -65,7 +65,7 @@ void main() {
       await settings.writeAsBytes([0xff]);
       await IncomingSessionFiles.restoreDirectories(settingsFile: settings);
       expect(await IncomingSessionFiles.sweepOrphanPartials(), 0);
-      await File('${root.path}/.intragram-left.part').writeAsString('partial');
+      await File('${root.path}/.lanbird-left.part').writeAsString('partial');
       for (final bad in [
         {root.path: 1},
         {'relative/path': null},
@@ -85,7 +85,7 @@ void main() {
     final settings = File('${root.path}/settings.json');
     try {
       await settings.writeAsString(jsonEncode([root.path]));
-      await File('${root.path}/.intragram-old.part').writeAsString('partial');
+      await File('${root.path}/.lanbird-old.part').writeAsString('partial');
       await IncomingSessionFiles.restoreDirectories(settingsFile: settings);
       expect(await IncomingSessionFiles.sweepOrphanPartials(), 1);
     } finally {
@@ -118,7 +118,7 @@ void main() {
           settingsFile: settings,
         );
         await picked.rename(moved);
-        await File('$moved/.intragram-owned.part').writeAsString('partial');
+        await File('$moved/.lanbird-owned.part').writeAsString('partial');
         IncomingSessionFiles.forget();
         await IncomingSessionFiles.restoreDirectories(settingsFile: settings);
         expect(await IncomingSessionFiles.sweepOrphanPartials(), 1);

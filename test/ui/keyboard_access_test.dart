@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/features/chat/widgets/message_list.dart';
-import 'package:intragram/features/home/widgets/conversation_tile.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/widgets/keyboard_access.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/features/chat/widgets/message_list.dart';
+import 'package:lanbird/features/home/widgets/conversation_tile.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/widgets/keyboard_access.dart';
 
 import '_harness.dart';
 

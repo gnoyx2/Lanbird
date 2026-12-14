@@ -34,12 +34,12 @@ class MainFlutterWindow: NSWindow {
 
     RegisterGeneratedPlugins(registry: flutterViewController)
 
-    // macOS는 스크린샷을 감지하지 않음 (intragram/screenshot 채널 없음). 샌드박스 앱은 기본 저장 위치인 바탕화면의
+    // macOS는 스크린샷을 감지하지 않음 (lanbird/screenshot 채널 없음). 샌드박스 앱은 기본 저장 위치인 바탕화면의
     // Spotlight 결과를 못 받아 Cmd+Shift+3을 놓치고, 컴퓨터 전체 kMDItemIsScreenCapture 질의는 다른 앱이 저장한
     // 화면 캡처 파일까지 잡아 상대에게 틀린 알림을 보냄. 창은 sharingType = .none으로만 보호함
     voicePlayer = VoicePlayer(messenger: flutterViewController.engine.binaryMessenger)
     privacyChannel = FlutterMethodChannel(
-      name: "intragram/privacy",
+      name: "lanbird/privacy",
       binaryMessenger: flutterViewController.engine.binaryMessenger
     )
     privacyChannel?.setMethodCallHandler(MainFlutterWindow.handlePrivacy)
@@ -48,7 +48,7 @@ class MainFlutterWindow: NSWindow {
       name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil
     )
     menuChannel = FlutterMethodChannel(
-      name: "intragram/menu",
+      name: "lanbird/menu",
       binaryMessenger: flutterViewController.engine.binaryMessenger
     )
 

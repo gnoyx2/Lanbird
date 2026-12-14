@@ -5,8 +5,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/store/models.dart';
 
 import '_harness.dart';
 
@@ -54,7 +54,7 @@ void main() {
   testWidgets('a completed image transfer renders a thumbnail', (tester) async {
     final h = Harness();
     addTearDown(h.dispose);
-    final dir = Directory.systemTemp.createTempSync('intragram_thumb');
+    final dir = Directory.systemTemp.createTempSync('lanbird_thumb');
     addTearDown(() => dir.deleteSync(recursive: true));
     final img = File('${dir.path}/photo.png')..writeAsBytesSync(tinyPng);
 

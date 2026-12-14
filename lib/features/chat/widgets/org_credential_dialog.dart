@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
-import 'package:intragram/widgets/named_selectable_text.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/widgets/named_selectable_text.dart';
 import 'org_credential_badge.dart' show orgStatusLabel;
 
 Future<void> showOrgCredentialDialog(

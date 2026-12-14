@@ -39,21 +39,21 @@ static void my_application_activate(GApplication* application) {
     wm_name = gdk_x11_screen_get_window_manager_name(screen);
   }
 #endif
-  const gboolean use_header_bar = intragram_uses_header_bar(
+  const gboolean use_header_bar = lanbird_uses_header_bar(
       g_getenv("XDG_CURRENT_DESKTOP"), wayland, wm_name);
   if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
     gtk_widget_show(GTK_WIDGET(header_bar));
-    gtk_header_bar_set_title(header_bar, "Intragram");
+    gtk_header_bar_set_title(header_bar, "Lanbird");
     gtk_header_bar_set_show_close_button(header_bar, TRUE);
     gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
   } else {
-    gtk_window_set_title(window, "Intragram");
+    gtk_window_set_title(window, "Lanbird");
   }
 
   // com.yonghun0310.intragram.desktop의 Icon= 값과 같은 이름이라 install.sh가
-  // ~/.local/share/icons/hicolor/<크기>/apps/intragram.png로 깐 아이콘과 이어짐
-  gtk_window_set_icon_name(window, "intragram");
+  // ~/.local/share/icons/hicolor/<크기>/apps/lanbird.png로 깐 아이콘과 이어짐
+  gtk_window_set_icon_name(window, "lanbird");
 
   gtk_window_set_default_size(window, 1100, 760);
   // 최소 420x560 논리 픽셀: 두 줄 채팅 앱바 제목과 오른쪽 액션, 오프라인 배너, 말풍선 3개, 입력창이
@@ -68,7 +68,7 @@ static void my_application_activate(GApplication* application) {
       project, self->dart_entrypoint_arguments);
 
   FlView* view = fl_view_new(project);
-  intragram_privacy_attach(view);
+  lanbird_privacy_attach(view);
   gtk_widget_show(GTK_WIDGET(view));
   gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(view));
 

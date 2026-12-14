@@ -1,6 +1,6 @@
 # WebRTC Third-Party Component Notices
 
-Native builds of Intragram link prebuilt WebRTC binaries declared by
+Native builds of Lanbird link prebuilt WebRTC binaries declared by
 `flutter_webrtc` 1.6.3:
 
 - Android, iOS and macOS: `WebRTC-SDK 150.7871.04`

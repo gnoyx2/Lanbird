@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
+import 'package:lanbird/core/app_identity.dart';
 
 void main() {
   test('rename changes alias in place, peerId and platform untouched', () {

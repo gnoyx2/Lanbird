@@ -9,8 +9,8 @@ Duration webJoinDeadline = const Duration(seconds: 30);
 // 계속 일으킬 수 없음. 초대한 쪽에는 평소와 같은 거절이 감. 테스트만 줄여 씀
 Duration webInviteCooldown = const Duration(seconds: 60);
 
-// 앱 → 앱 WebRTC 자동 초대의 링크 쪽: 증명된 v7 링크가 IGW1 초대·응답 코드를 대신 나름.
-// 브라우저는 TCP를 못 열어 v7 방에 못 들어오니, 브라우저가 있는 WebRTC 방으로 근처 앱을 코드 입력 없이 데려오는 길임
+// 앱 → 앱 WebRTC 자동 초대의 링크 쪽: 증명된 v8 링크가 LBW1 초대·응답 코드를 대신 나름.
+// 브라우저는 TCP를 못 열어 v8 방에 못 들어오니, 브라우저가 있는 WebRTC 방으로 근처 앱을 코드 입력 없이 데려오는 길임
 mixin _LinkRegistryWebSignals on _LinkRegistryState {
   // 보낸 초대 id → (보낸 링크, 응답). 응답은 초대를 보낸 그 링크에서 온 것만 받음
   final Map<String, (PeerLink, Completer<String?>)> _webAnswers = {};
@@ -162,7 +162,7 @@ mixin _LinkRegistryWebInvite
   // 내가 호스트인 WebRTC 방인지 (앱을 자동으로 초대할 수 있는 방)
   bool hostsWebRoom(String conversationId) => _web.hosts(conversationId);
 
-  // 근처 앱을 내 WebRTC 방에 넣음: 증명된 v7 링크(없으면 다이얼)로 코드를 대신 교환함
+  // 근처 앱을 내 WebRTC 방에 넣음: 증명된 v8 링크(없으면 다이얼)로 코드를 대신 교환함
   Future<void> inviteAppToWebRoom(String roomId, PeerDevice peer) async {
     final member = _roomLinks.lastWhereOrNull(
       (l) => !l.isClosed && l.isSecure && l.remotePeerId == peer.peerId,
@@ -200,7 +200,7 @@ mixin _LinkRegistryWebInvite
     }
   }
 
-  // v7 대화(내 방이면 멤버 전원, 1:1이면 그 상대)의 앱들을 WebRTC 방으로 초대함. 받지 않은 상대 수를 돌려줌
+  // v8 대화(내 방이면 멤버 전원, 1:1이면 그 상대)의 앱들을 WebRTC 방으로 초대함. 받지 않은 상대 수를 돌려줌
   Future<int> inviteConversationToWebRoom(String from, String roomId) async {
     final hub = _isRoomHub(from);
     final links = hub ? _memberLinks(from) : [?_links[from]];
@@ -216,7 +216,7 @@ mixin _LinkRegistryWebInvite
     return failed;
   }
 
-  // WebRTC 방에서 고른 근처 앱은 v7 방을 따로 만들지 않고 이 방으로 초대함
+  // WebRTC 방에서 고른 근처 앱은 v8 방을 따로 만들지 않고 이 방으로 초대함
   @override
   Future<void> addPeersToRoom(
     String fromConversationId,

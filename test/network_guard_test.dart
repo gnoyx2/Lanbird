@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/network_guard.dart';
+import 'package:lanbird/core/network_guard.dart';
 
 void main() {
   group('isRfc1918', () {

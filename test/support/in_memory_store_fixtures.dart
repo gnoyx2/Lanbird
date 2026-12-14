@@ -1,4 +1,4 @@
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/store/models.dart';
 
 Conversation conversation(String id) => Conversation(
   id: id,

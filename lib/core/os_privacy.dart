@@ -13,7 +13,7 @@ part 'os_privacy_accessibility.dart';
 
 // 클립보드·디코드 이미지·접근성은 같은 네이티브 채널로 처리함.
 abstract final class OsPrivacy {
-  static const MethodChannel _channel = MethodChannel('intragram/privacy');
+  static const MethodChannel _channel = MethodChannel('lanbird/privacy');
   static const Duration clipboardLifetime = Duration(seconds: 60);
   static final reduceTransparency = _PrivacyAccessibility.reduceTransparency;
   static final reduceMotion = _PrivacyAccessibility.reduceMotion;

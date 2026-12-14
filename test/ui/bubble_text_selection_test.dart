@@ -5,17 +5,17 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_commands.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/features/chat/message_bubble.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/app_commands.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/features/chat/message_bubble.dart';
+import 'package:lanbird/store/models.dart';
 
 import '_harness.dart';
 
 // 데스크톱은 말풍선 글 일부를 마우스로 골라 복사함. 복사는 통째 복사와 같은 OsPrivacy 길(클립보드 기록·
 // 클라우드 제외)로 가고 화면에만 넣은 단어 결합 문자는 빠짐. 고른 글이 없으면 우클릭은 말풍선 메뉴
 void main() {
-  const privacy = MethodChannel('intragram/privacy');
+  const privacy = MethodChannel('lanbird/privacy');
   const text = 'hello 보낼게요 world';
 
   Widget bubble(String id, String body) => MessageBubble(
@@ -198,7 +198,7 @@ void main() {
 
         Future<void> invokeMenuCopy() async {
           await messenger.handlePlatformMessage(
-            'intragram/menu',
+            'lanbird/menu',
             const StandardMethodCodec().encodeMethodCall(
               const MethodCall('copy'),
             ),

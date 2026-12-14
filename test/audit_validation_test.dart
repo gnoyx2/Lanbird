@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/audit/anchor_bundle.dart';
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/audit/merkle.dart';
+import 'package:lanbird/audit/anchor_bundle.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/audit/merkle.dart';
 
 import 'support/test_identities.dart';
 

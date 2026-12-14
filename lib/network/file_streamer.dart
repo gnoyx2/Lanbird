@@ -6,14 +6,14 @@ import 'dart:typed_data';
 import 'package:cryptography/dart.dart' show DartSha256;
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/core/secure_bytes.dart' show SecureBytes;
-import 'package:intragram/network/file_chunks.dart';
-import 'package:intragram/network/file_transfer_crypto.dart';
-import 'package:intragram/network/transfer_rate_meter.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/core/secure_bytes.dart' show SecureBytes;
+import 'package:lanbird/network/file_chunks.dart';
+import 'package:lanbird/network/file_transfer_crypto.dart';
+import 'package:lanbird/network/transfer_rate_meter.dart';
 
-export 'package:intragram/network/transfer_rate_meter.dart';
+export 'package:lanbird/network/transfer_rate_meter.dart';
 
 part 'file_streamer_outbound.dart';
 part 'file_streamer_memory.dart';

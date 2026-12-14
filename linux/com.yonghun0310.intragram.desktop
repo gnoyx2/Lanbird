@@ -1,13 +1,13 @@
 [Desktop Entry]
 Type=Application
-Name=Intragram
-Name[ko]=인트라그램
+Name=Lanbird
+Name[ko]=랜버드
 GenericName=Local Network Messenger
 GenericName[ko]=로컬 네트워크 메신저
 Comment=Peer-to-peer chat and file transfer on your local network
 Comment[ko]=같은 네트워크 안에서 기기끼리 대화하고 파일을 주고받아요
-Exec=intragram
-Icon=intragram
+Exec=lanbird
+Icon=lanbird
 Terminal=false
 Categories=Network;Chat;InstantMessaging;
 Keywords=chat;messenger;lan;p2p;offline;local;

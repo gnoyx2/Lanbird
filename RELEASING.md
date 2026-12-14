@@ -1,4 +1,4 @@
-# Releasing Intragram
+# Releasing Lanbird
 
 Maintainer notes for cutting a release. Signing material never goes in the
 repository: `*.jks`, `*.keystore`, `key.properties`, `*.p12`, `*.p8`, `*.pfx`,
@@ -10,7 +10,7 @@ HEAD `c5b247b` plus the current desktop/web work and Apple CI toolchain update.
 Only selected project files are exported into the separate public history;
 development Git history, local build state and signing material are excluded.
 The current version is `1.0.0+9`: the shared Flutter web app and the encrypted
-app–web connection (IGW1 over WebRTC) were added after `v1.0.0-rc.1`; the v7
+app–web connection (LBW1 over WebRTC) were added after `v1.0.0-rc.1`; the v7
 wire protocol is unchanged.
 
 ## 1. Gates (run on the exact commit you will build)
@@ -126,14 +126,14 @@ signature.
 Create the upload key once and back it up somewhere off the build machine:
 
 ```bash
-keytool -genkeypair -v -storetype PKCS12 -keystore /absolute/path/intragram-upload.jks \
+keytool -genkeypair -v -storetype PKCS12 -keystore /absolute/path/lanbird-upload.jks \
   -alias upload -keyalg RSA -keysize 2048 -validity 10000
 ```
 
 `android/key.properties` (Java properties: avoid backslashes in values):
 
 ```
-storeFile=/absolute/path/intragram-upload.jks
+storeFile=/absolute/path/lanbird-upload.jks
 storePassword=<password>
 keyAlias=upload
 keyPassword=<password>
@@ -166,8 +166,8 @@ a partial secret configuration fails the build. With all four absent, only a
 clearly named debug-signed test APK is kept as a workflow artifact, never as a
 public release asset.
 
-The workflow names the universal APK `intragram-android.apk` and the bundle
-`intragram.aab`. Users install the APK without choosing a CPU architecture;
+The workflow names the universal APK `lanbird-android.apk` and the bundle
+`lanbird.aab`. Users install the APK without choosing a CPU architecture;
 upload the AAB to Google Play. Keep the signing key stable so APK updates can
 replace previous releases. See [Flutter's Android release guide](https://docs.flutter.dev/deployment/android).
 
@@ -214,7 +214,7 @@ Neither command proves App Store signing or notarized distribution.
   and, when distribution signing/export succeeds, the store IPA under
   `build/ios/ipa/`. An archive alone is not a successful IPA export; verify the
   export result before an upload with Xcode Organizer or Transporter. The
-  workflow's `intragram-ios-unsigned.ipa` is for re-signing, not for submission
+  workflow's `lanbird-ios-unsigned.ipa` is for re-signing, not for submission
   to App Store Connect. See [Flutter's iOS release guide](https://docs.flutter.dev/deployment/ios). The app runs its own standard
   encryption (X25519, ChaCha20-Poly1305 from the Dart `cryptography` package,
   not Apple's OS crypto). `Info.plist` currently sets
@@ -235,9 +235,9 @@ Neither command proves App Store signing or notarized distribution.
   then notarization and stapling:
 
   ```bash
-  xcrun notarytool submit Intragram.zip --keychain-profile <profile> --wait
-  xcrun stapler staple Intragram.app
-  spctl --assess --type execute --verbose Intragram.app   # expect: accepted, source=Notarized Developer ID
+  xcrun notarytool submit Lanbird.zip --keychain-profile <profile> --wait
+  xcrun stapler staple Lanbird.app
+  spctl --assess --type execute --verbose Lanbird.app   # expect: accepted, source=Notarized Developer ID
   ```
 
 Without those, users must approve the app by hand: on macOS 15 and later
@@ -283,14 +283,14 @@ Both must be built on their own OS. A macOS compile says nothing about them.
   `flutter build windows --release`, then ship the whole
   `build\windows\x64\runner\Release` folder (exe, DLLs, `data`). CI also copies
   the VC++ runtime DLLs next to the exe. Without a code-signing certificate
-  SmartScreen warns; to sign: `signtool sign /fd SHA256 /tr <timestamp-url> /td SHA256 /a intragram.exe`.
-  CI packs the same folder twice: `intragram-windows-x64-portable.zip` (portable
-  zip) and `intragram-windows-x64-setup.exe`, built by Inno Setup 6.6+ from
-  `windows/installer/intragram.iss` (per-user install, no admin rights, removed
+  SmartScreen warns; to sign: `signtool sign /fd SHA256 /tr <timestamp-url> /td SHA256 /a lanbird.exe`.
+  CI packs the same folder twice: `lanbird-windows-x64-portable.zip` (portable
+  zip) and `lanbird-windows-x64-setup.exe`, built by Inno Setup 6.6+ from
+  `windows/installer/lanbird.iss` (per-user install, no admin rights, removed
   in Settings > Apps). Never change its `AppId`: installed copies would stop
   updating and a second copy would appear. The `Test installer` step installs
   it silently on the runner, launches the installed app and uninstalls it.
-  When signing, sign `intragram.exe` before packing and the setup exe after.
+  When signing, sign `lanbird.exe` before packing and the setup exe after.
 - **Linux** (x64): build needs `clang cmake ninja-build pkg-config libgtk-3-dev`.
   Users need PulseAudio tools (`parecord`/`pacat`) or PipeWire tools
   (`pw-record`/`pw-play`, then `pw-cat` fallback) for voice messages; with
@@ -323,19 +323,19 @@ file picking and call-interruption checks in DEVICE_QA.
   vulnerability reporting is the only private route and no e-mail address is
   published. `SECURITY.md`, `PRIVACY.md` and the in-app privacy text say so.
 - [ ] **GitHub reports when publishing.** Private vulnerability reporting is
-  enabled on `gnoyx2/Intragram`
-  (`GET /repos/gnoyx2/Intragram/private-vulnerability-reporting` returned
+  enabled on `gnoyx2/Lanbird`
+  (`GET /repos/gnoyx2/Lanbird/private-vulnerability-reporting` returned
   `enabled: true` on 2026-11-14). Still to do by the maintainer: confirm the
   Report a vulnerability button and the notification settings, and verify
   receipt of a harmless test report. Do not use the private CI mirror as the
   public reporting destination.
 
 Repository settings: enable Issues and confirm that the issue chooser directs
-reporters to the security policy. The publication repository is `gnoyx2/Intragram`. The chooser uses its HTTPS policy
-URL, `https://github.com/gnoyx2/Intragram/security/policy`; GitHub does not
+reporters to the security policy. The publication repository is `gnoyx2/Lanbird`. The chooser uses its HTTPS policy
+URL, `https://github.com/gnoyx2/Lanbird/security/policy`; GitHub does not
 support mailto contact-link URLs. Verify the rendered chooser after publication.
 Then enable private vulnerability reporting and verify that
-`GET /repos/gnoyx2/Intragram/private-vulnerability-reporting` returns `enabled: true`
+`GET /repos/gnoyx2/Lanbird/private-vulnerability-reporting` returns `enabled: true`
 ([GitHub setup](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)).
 Keep Linux labeled unreviewed until its `DEVICE_QA.md` checks pass; do
 not call any platform supported before that QA. `DEVICE_QA.md` section 9 sets
@@ -373,7 +373,7 @@ For `v1.0.0-rc.1` (2026-10-27) and `v1.0.0-rc.4` (2026-11-18) only, the maintain
   `flutter_webrtc` or its native WebRTC milestone is upgraded. The web app
   bundles no WebRTC code and is not affected.
 - [ ] **Store listing support contact.** Decided on 2026-11-14: the support
-  URL is `https://github.com/gnoyx2/Intragram/issues`. Enter it in the App
+  URL is `https://github.com/gnoyx2/Lanbird/issues`. Enter it in the App
   Store and Play listings before submission. Play Console also asks for a
   developer e-mail address; the maintainer enters that in the console and it is
   not kept in this repository.
@@ -397,7 +397,7 @@ For `v1.0.0-rc.1` (2026-10-27) and `v1.0.0-rc.4` (2026-11-18) only, the maintain
    page's **Assets** contains the expected installer files; the automatically
    added **Source code** archives are not apps.
 4. The README's download link points to
-   `https://github.com/gnoyx2/Intragram/releases`, which also lists pre-releases.
+   `https://github.com/gnoyx2/Lanbird/releases`, which also lists pre-releases.
    Update its availability note after publishing the first binary release.
    Do not use `/releases/latest/download/...` while only pre-releases exist.
    Add App Store, Google Play and TestFlight links only after those destinations
@@ -407,7 +407,7 @@ For `v1.0.0-rc.1` (2026-10-27) and `v1.0.0-rc.4` (2026-11-18) only, the maintain
 ## 7. Web app (GitHub Pages)
 
 The public web app is the shared Flutter app built from `lib/main_web.dart`. It
-is served from `https://gnoyx2.github.io/Intragram/web/`, which redirects to
+is served from `https://gnoyx2.github.io/Lanbird/web/`, which redirects to
 `/web/app/`. It stays labeled **preview (beta)** in the README and on the
 landing page until the web rows of `DEVICE_QA.md` pass on real devices.
 
@@ -415,19 +415,19 @@ landing page until the web rows of `DEVICE_QA.md` pass on real devices.
   Actions** (`build_type: workflow`). `docs/web/app/` is generated and
   git-ignored, so the branch source (`main` `/docs`) would publish a `/web/`
   page that redirects to a missing app. Check with
-  `gh api repos/gnoyx2/Intragram/pages --jq .build_type`; switch with
-  `gh api -X PUT repos/gnoyx2/Intragram/pages -f build_type=workflow` before the
+  `gh api repos/gnoyx2/Lanbird/pages --jq .build_type`; switch with
+  `gh api -X PUT repos/gnoyx2/Lanbird/pages -f build_type=workflow` before the
   first push that contains `.github/workflows/pages.yml`.
 - **Workflow.** `pages.yml` runs on pushes to `main` that touch the app, the
   site or their build files, and by hand. It runs `tool/build_web_app.sh
   "/<repository name>/web/app/"` and deploys `docs/` with the generated app. A
   pull request only builds. The `github-pages` environment must allow `main`.
 - **Base path.** The base path is the repository name with its exact letter
-  case (`/Intragram/web/app/`). A renamed repository or a custom domain changes
+  case (`/Lanbird/web/app/`). A renamed repository or a custom domain changes
   it; the workflow reads the name from `GITHUB_REPOSITORY`, and a custom domain
   needs the argument of `tool/build_web_app.sh` changed to `/web/app/`.
 - **Check after a deployment.** Wait for the `pages` run to finish, then run
-  `WEB_BASE_URL=https://gnoyx2.github.io/Intragram/ node tool/live_web_smoke_test.mjs`
+  `WEB_BASE_URL=https://gnoyx2.github.io/Lanbird/ node tool/live_web_smoke_test.mjs`
   (two browser contexts connect over the public page; needs `PLAYWRIGHT_MODULE`
   and `CHROME_PATH`). Browsers may reuse the previous files for up to ten
   minutes (`Cache-Control: max-age=600`); there is no service worker.
@@ -435,12 +435,12 @@ landing page until the web rows of `DEVICE_QA.md` pass on real devices.
   workflow redeploys the previous app. `main` rejects force pushes. To take the
   web app offline quickly without a new commit, set the Pages source back to
   the branch and ask for a branch build: `gh api -X PUT
-  repos/gnoyx2/Intragram/pages -f build_type=legacy -f 'source[branch]=main'
+  repos/gnoyx2/Lanbird/pages -f build_type=legacy -f 'source[branch]=main'
   -f 'source[path]=/docs'`, then `gh api -X POST
-  repos/gnoyx2/Intragram/pages/builds`. The branch has no `docs/web/app/`, so
+  repos/gnoyx2/Lanbird/pages/builds`. The branch has no `docs/web/app/`, so
   the landing page stays up and `/web/app/` returns 404 until the source is set
   to GitHub Actions again and the `pages` workflow is run by hand.
 - **Local check before pushing.** `BUILD_OUTPUT_DIR=build/web-pages
-  tool/build_web_app.sh /Intragram/web/app/` then
-  `WEB_PACKAGE_PREFIX=/Intragram node tool/web_package_browser_test.mjs`;
+  tool/build_web_app.sh /Lanbird/web/app/` then
+  `WEB_PACKAGE_PREFIX=/Lanbird node tool/web_package_browser_test.mjs`;
   rebuild with `/web/app/` afterwards for the local preview.

@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 // 1초마다 갱신되며 0에서 멈춤. 실제 소각은 store 타이머가 기준이므로
 // 이 위젯은 그 시점을 앞당기거나 늦추지 않음

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/sas_generator.dart';
+import 'package:lanbird/network/sas_generator.dart';
 
 // digitsFromBytes의 내부 거부 임계값과 같은 공식: % 1000000으로 감쌀
 // 값이 이 문턱 이상이면 레인이 버려짐 (구현부 _kRejectThreshold와 동일)

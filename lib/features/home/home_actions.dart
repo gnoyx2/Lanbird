@@ -5,26 +5,26 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/core/peer_code.dart';
-import 'package:intragram/core/target_platform.dart';
-import 'package:intragram/features/chat/open_chat.dart';
-import 'package:intragram/features/connect/scan_screen.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/action_menu.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/core/peer_code.dart';
+import 'package:lanbird/core/target_platform.dart';
+import 'package:lanbird/features/chat/open_chat.dart';
+import 'package:lanbird/features/connect/scan_screen.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/action_menu.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
 import 'connect_failure.dart';
 import 'widgets/manual_connect_dialog.dart';
-import 'package:intragram/widgets/picker_feedback.dart';
-import 'package:intragram/features/portal/web_connection_dialog.dart';
-import 'package:intragram/features/portal/web_invite_scan_screen.dart';
-import 'package:intragram/widgets/web_camera.dart';
+import 'package:lanbird/widgets/picker_feedback.dart';
+import 'package:lanbird/features/portal/web_connection_dialog.dart';
+import 'package:lanbird/features/portal/web_invite_scan_screen.dart';
+import 'package:lanbird/widgets/web_camera.dart';
 
-export 'package:intragram/features/chat/open_chat.dart' show openChat;
+export 'package:lanbird/features/chat/open_chat.dart' show openChat;
 export 'home_panic_action.dart';
 
 Future<void> connectAndOpenPeer(

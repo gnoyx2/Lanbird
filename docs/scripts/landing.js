@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Intragram Landing Page — Language, Theme & Navigation Script
+   Lanbird Landing Page — Language, Theme & Navigation Script
    Zero External Dependencies · Zero Cookies · Zero Web Storage
    ========================================================================== */
 (function () {
   'use strict';
 
   const TITLES = {
-    ko: 'Intragram: 서버도 계정도 없는 로컬 네트워크 메신저',
-    en: 'Intragram: Local-Network Messenger Without Servers',
+    ko: 'Lanbird: 서버도 계정도 없는 로컬 네트워크 메신저',
+    en: 'Lanbird: Local-Network Messenger Without Servers',
   };
 
   const liveRegion = document.getElementById('live-status');

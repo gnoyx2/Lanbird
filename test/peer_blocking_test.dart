@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/store/vault.dart';
 
 import 'support/handshake_pair.dart' show conv;
 import 'support/link_registry_fixtures.dart' show identity;

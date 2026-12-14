@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/features/chat/message_bubble.dart';
-import 'package:intragram/features/settings/pin_gate_screen.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/app.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/features/chat/message_bubble.dart';
+import 'package:lanbird/features/settings/pin_gate_screen.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 import '../support/contrast.dart';
 import '_harness.dart';
@@ -87,7 +87,7 @@ void main() {
     mockPrivacyChannel([]);
     await tester.pumpWidget(
       h.wrap(
-        const IntragramApp(),
+        const LanbirdApp(),
         overrides: [
           vaultAccessProvider.overrideWith(_LockedAccess.new),
           notificationBridgeProvider.overrideWith((ref) {}),
@@ -104,7 +104,7 @@ void main() {
     );
     await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .handlePlatformMessage(
-          'intragram/privacy',
+          'lanbird/privacy',
           const StandardMethodCodec().encodeMethodCall(
             const MethodCall('onReduceTransparencyChanged', true),
           ),

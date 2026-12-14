@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/widgets/share_origin.dart';
+import 'package:lanbird/widgets/share_origin.dart';
 
 void main() {
   testWidgets('the share popover anchors on the pressed button', (

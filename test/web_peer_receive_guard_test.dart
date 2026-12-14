@@ -3,12 +3,12 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:intragram/core/constants.dart'
+import 'package:lanbird/core/constants.dart'
     show kFrameCeilingBytes, kMaxFrameBytes;
-import 'package:intragram/core/path_safety.dart' show safeBasename;
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/network/web_peer_protocol.dart';
-import 'package:intragram/network/web_stream_io.dart';
+import 'package:lanbird/core/path_safety.dart' show safeBasename;
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/network/web_peer_protocol.dart';
+import 'package:lanbird/network/web_stream_io.dart';
 
 import 'web_peer_fake.dart';
 
@@ -123,8 +123,8 @@ void main() {
     await webPeerUntil(() => texts.contains('still connected'));
   });
 
-  // v7 제안과 같이 서식 문자(RLO 등)로 확장자를 위장한 이름을 정제함
-  test('offered file names are cleaned like native v7 offers', () async {
+  // v8 제안과 같이 서식 문자(RLO 등)로 확장자를 위장한 이름을 정제함
+  test('offered file names are cleaned like native v8 offers', () async {
     const spoofed = 'invoice\u202Efdp.exe';
     await left.offerBytes(spoofed, Uint8List(4));
     await webPeerUntil(() => received.isNotEmpty);

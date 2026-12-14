@@ -1,11 +1,10 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:intragram/audit/merkle.dart';
-import 'package:intragram/audit/signing.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/protocol.dart'
-    show wireBytes, wireId, wireInt;
+import 'package:lanbird/audit/merkle.dart';
+import 'package:lanbird/audit/signing.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/protocol.dart' show wireBytes, wireId, wireInt;
 
 const roomAuthorKeys = <String>{
   'roomIntegrityId',
@@ -26,7 +25,7 @@ String roomPayloadCommitment(
   sha256Bytes(
     utf8.encode(
       jsonEncode([
-        'intragram/room-payload/v2',
+        'lanbird/room-payload/v2',
         salt,
         wire['id'],
         wire['text'],
@@ -67,7 +66,7 @@ final class RoomAuthorEvent {
 
   Uint8List get signedBytes => utf8.encode(
     jsonEncode([
-      'intragram/room-author/v2',
+      'lanbird/room-author/v2',
       roomId,
       hostPeerId,
       peerId,

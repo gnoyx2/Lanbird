@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/core/target_platform.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/picker_feedback.dart';
-import 'package:intragram/widgets/scanner_view.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/core/target_platform.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/picker_feedback.dart';
+import 'package:lanbird/widgets/scanner_view.dart';
 
-// 폰 브라우저의 초대 코드 스캔 (앱의 기기 코드 스캔 자리). IGW1 코드가 아닌 QR은 무시하고 계속 스캔함.
+// 폰 브라우저의 초대 코드 스캔 (앱의 기기 코드 스캔 자리). LBW1 코드가 아닌 QR은 무시하고 계속 스캔함.
 // 카메라를 못 쓰는 경우를 위해 이미지에서 읽기도 같은 화면에 둠
 class WebInviteScanScreen extends StatefulWidget {
   const WebInviteScanScreen({super.key});
@@ -19,7 +19,7 @@ class WebInviteScanScreen extends StatefulWidget {
 class _WebInviteScanScreenState extends State<WebInviteScanScreen> {
   bool _onCode(String raw) {
     final code = raw.trim();
-    if (!code.startsWith('IGW1.') || !mounted) return false;
+    if (!code.startsWith('LBW1.') || !mounted) return false;
     AppHaptics.mediumImpact();
     Navigator.of(context).pop(code);
     return true;

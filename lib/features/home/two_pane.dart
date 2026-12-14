@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/features/chat/open_chat.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/widgets/empty_state.dart';
-import 'package:intragram/widgets/empty_state_art.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/features/chat/open_chat.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/widgets/empty_state.dart';
+import 'package:lanbird/widgets/empty_state_art.dart';
 
 const _emptyKey = ValueKey<String>('pane-empty');
 

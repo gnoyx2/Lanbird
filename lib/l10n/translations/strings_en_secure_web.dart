@@ -52,7 +52,7 @@ const Map<String, String> kStringsEnSecureWeb = {
   "secureWeb.legacyBody":
       "Compatibility HTTP portal. Use the button above for an encrypted connection.",
   "secureWeb.body":
-      "Open Intragram Web and exchange invitation and response codes. WebRTC encrypts messages and files without an external connection server.",
+      "Open Lanbird Web and exchange invitation and response codes. WebRTC encrypts messages and files without an external connection server.",
   "secureWeb.create": "Create a connection",
   "secureWeb.join": "Join with a code",
   "secureWeb.makeInvite": "Create invitation code",
@@ -66,7 +66,7 @@ const Map<String, String> kStringsEnSecureWeb = {
   "secureWeb.copyCode": "Copy code",
   "secureWeb.copied": "Connection code copied.",
   "secureWeb.error.invalid-code":
-      "Enter a valid complete IGW1 invitation or response code.",
+      "Enter a valid complete LBW1 invitation or response code.",
   "secureWeb.error.session-in-use": "End the current connection and try again.",
   "secureWeb.error.session-closed": "Connection ended. Exchange new codes.",
   "secureWeb.error.connection-failed": "Connection failed. Check your network.",

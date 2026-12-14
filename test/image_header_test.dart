@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/image_header.dart';
+import 'package:lanbird/core/image_header.dart';
 
 void main() {
   test('probes PNG, GIF, JPEG, WebP, and BMP dimensions without decoding', () {

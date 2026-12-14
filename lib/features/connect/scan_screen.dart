@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/core/peer_code.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/scanner_view.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/core/peer_code.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/scanner_view.dart';
 
 // 모바일만. parsePeerCode가 WAN·호스트명·형식이 틀린 코드를 걸러서 계속 스캔하고, 첫 유효 코드에서 PeerCode를 들고 pop함
 class ScanScreen extends StatefulWidget {

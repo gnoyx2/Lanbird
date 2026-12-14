@@ -27,8 +27,8 @@ ThemeData buildComponentThemes(
     colorScheme: scheme,
     scaffoldBackgroundColor: scheme.surface,
     textTheme: AppType.scale.apply(
-      fontFamily: 'IntragramSans',
-      fontFamilyFallback: const ['IntragramEmoji', 'Roboto'],
+      fontFamily: 'LanbirdSans',
+      fontFamilyFallback: const ['LanbirdEmoji', 'Roboto'],
       bodyColor: scheme.onSurface,
       displayColor: scheme.onSurface,
     ),

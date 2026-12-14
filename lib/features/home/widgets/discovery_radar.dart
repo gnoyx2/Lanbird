@@ -2,12 +2,12 @@ import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/app_settings.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/empty_state_art.dart';
-import 'package:intragram/widgets/illustration.dart';
+import 'package:lanbird/core/app_settings.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/empty_state_art.dart';
+import 'package:lanbird/widgets/illustration.dart';
 
 // '이 네트워크에서' 섹션이 빈 이유. 이유마다 문구·일러스트·보조 액션이 다름
 enum DiscoveryEmptyReason {

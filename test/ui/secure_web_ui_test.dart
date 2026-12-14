@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/features/chat/chat_input.dart';
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/features/portal/web_connection_dialog.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/features/chat/chat_input.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/features/portal/web_connection_dialog.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
 
 import '../support/secure_web_ui_peer.dart';
 import '_harness.dart';
@@ -73,10 +73,10 @@ void main() {
       final local = tester.widget<TextField>(
         find.byKey(const Key('shared-web-local-code')),
       );
-      expect(local.controller!.text, 'IGW1.test-invitation');
+      expect(local.controller!.text, 'LBW1.test-invitation');
       await tester.enterText(
         find.byKey(const Key('shared-web-remote-code')),
-        'IGW1.response',
+        'LBW1.response',
       );
       await tester.tap(find.widgetWithText(FilledButton, 'Connect'));
       await tester.pumpAndSettle();
@@ -166,7 +166,7 @@ void main() {
     // Back/barrier/lock can dismiss a dialog while ICE gathering is pending.
     Navigator.of(context).pop();
     await tester.pumpAndSettle();
-    offer.complete('IGW1.late-invitation');
+    offer.complete('LBW1.late-invitation');
     await tester.pumpAndSettle();
     expect(pending.closeCount, 1);
     expect(active.closeCount, 0);

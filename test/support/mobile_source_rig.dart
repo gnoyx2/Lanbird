@@ -2,15 +2,15 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/mobile_file_source.dart';
-import 'package:intragram/network/registry/outgoing_transfers.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/mobile_file_source.dart';
+import 'package:lanbird/network/registry/outgoing_transfers.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'fake_file_source_channel.dart';
 import 'transfer_rig.dart';
 
 // mobile_source_*_test.dart가 공유하는 리그: 그룹 방(pull) 멤버
-// 둘을 실제 서버/링크로 이어 놓고 가짜 intragram/file_source 채널로
+// 둘을 실제 서버/링크로 이어 놓고 가짜 lanbird/file_source 채널로
 // 방에 네이티브 소스를 제안/수신/취소해 봄
 class MobileSourceRig {
   MobileSourceRig._(this.fake, this.rig, this.roomId);

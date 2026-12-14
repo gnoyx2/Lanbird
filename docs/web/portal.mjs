@@ -3,8 +3,8 @@ export function parsePortalUrl(input) {
   const fail = () => { throw Object.assign(new Error('invalid-portal'), { code: 'invalid-portal' }); };
   if (typeof input !== 'string' || input.length > 2048) return fail();
   let raw = input.trim();
-  if (raw.startsWith('IGA1.')) {
-    if (!/^IGA1\.[A-Za-z0-9_-]+$/.test(raw)) return fail();
+  if (raw.startsWith('LBA1.')) {
+    if (!/^LBA1\.[A-Za-z0-9_-]+$/.test(raw)) return fail();
     try { raw = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(raw.slice(5).replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0))); }
     catch { return fail(); }
   }

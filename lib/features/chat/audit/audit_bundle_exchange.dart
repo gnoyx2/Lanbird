@@ -1,15 +1,15 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
-import 'package:intragram/audit/anchor_bundle.dart';
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/named_selectable_text.dart';
+import 'package:lanbird/audit/anchor_bundle.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/named_selectable_text.dart';
 
 // 오프라인 앵커 교환: 요청 기기가 번들을 내보내고, 다른 기기가 그 루트에 증인 서명하고, 요청 기기는 따로 확인한
 // 증인 peerId와 함께 그 영수증을 들여옴 (네트워크로 안 보냄)

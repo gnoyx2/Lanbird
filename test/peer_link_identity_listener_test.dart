@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/peer_auth.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/store/in_memory_store.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/peer_auth.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/store/in_memory_store.dart';
 
 import 'support/handshake_pair.dart' show conv;
 import 'support/scripted_peer.dart';
 import 'support/test_identities.dart';
 
-// 앱 피어 링크의 신원 증명(프로토콜 v7): 리스너 쪽: 다이얼러가 hello로 밝힌 peerId를 실제로 가진 쪽임이
+// 앱 피어 링크의 신원 증명(프로토콜 v8): 리스너 쪽: 다이얼러가 hello로 밝힌 peerId를 실제로 가진 쪽임이
 // 증명되기 전엔 그 peerId를 링크·store·registry 어디에도 반영하지 않고, 위조된 증명은 링크를 닫음
 // 다이얼러는 hello에 임시키 커밋만 싣고, 공개한 임시키가 커밋과 다르면 거절함
 void main() {

@@ -94,7 +94,7 @@ function testEntryAcceptance() {
   const storage = memoryStorage();
   const timers = [];
   const ctx = makeContext({ hash: '#t=abc', storage, timers });
-  assert.equal(storage.getItem('intragram-entry'), 'abc', 'the entry code is kept for this tab');
+  assert.equal(storage.getItem('lanbird-entry'), 'abc', 'the entry code is kept for this tab');
   const opens = [];
   ctx.connect(() => {}, (re) => opens.push(re), () => {});
   const ws = ctx.instances[0];
@@ -125,11 +125,11 @@ function testEntryAcceptance() {
   assert.equal(timers.length, 0, 'a refused entry code is not retried');
   assert.equal(vm.runInContext('statusEl.textContent', ctx), vm.runInContext('t("rejected")', ctx));
   assert.ok(ctx.systemLines.includes(vm.runInContext('t("rejected")', ctx)));
-  assert.equal(storage.getItem('intragram-entry'), null);
+  assert.equal(storage.getItem('lanbird-entry'), null);
 
   // 새로고침(주소에 #t= 없음): 이 탭에 둔 코드로 다시 들어감
   const reloadStorage = memoryStorage();
-  reloadStorage.setItem('intragram-entry', 'kept');
+  reloadStorage.setItem('lanbird-entry', 'kept');
   const reloaded = makeContext({ storage: reloadStorage });
   assert.equal(vm.runInContext('TOKEN', reloaded), 'kept');
 
@@ -147,7 +147,7 @@ function testEntryAcceptance() {
   assert.deepEqual(fullOpens, [], 'a full room is not an accepted guest');
   assert.equal(vm.runInContext('statusEl.textContent', full), vm.runInContext('t("roomFull")', full));
   assert.ok(full.systemLines.includes(vm.runInContext('t("roomFull")', full)));
-  assert.equal(fullStorage.getItem('intragram-entry'), 'abc');
+  assert.equal(fullStorage.getItem('lanbird-entry'), 'abc');
 }
 
 function testConnectAndUrls() {

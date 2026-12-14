@@ -17,9 +17,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/file_streamer.dart';
-import 'package:intragram/network/file_transfer_crypto.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/file_streamer.dart';
+import 'package:lanbird/network/file_transfer_crypto.dart';
 
 import 'support/file_transfer_crypto_pair.dart';
 
@@ -136,7 +136,7 @@ void main() {
 
   group('large unencrypted transfer — FileStreamer.receive to real disk', () {
     late Directory dir;
-    setUp(() => dir = Directory.systemTemp.createTempSync('intragram_large'));
+    setUp(() => dir = Directory.systemTemp.createTempSync('lanbird_large'));
     tearDown(() => dir.deleteSync(recursive: true));
 
     for (final sizeMiB in _testSizesMiB) {

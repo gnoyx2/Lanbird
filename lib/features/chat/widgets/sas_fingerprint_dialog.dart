@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:intragram/widgets/picker_feedback.dart';
+import 'package:lanbird/widgets/picker_feedback.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/core/sas_qr.dart';
-import 'package:intragram/core/target_platform.dart';
-import 'package:intragram/features/chat/widgets/sas_scan_screen.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
-import 'package:intragram/widgets/web_camera.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/core/sas_qr.dart';
+import 'package:lanbird/core/target_platform.dart';
+import 'package:lanbird/features/chat/widgets/sas_scan_screen.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/widgets/web_camera.dart';
 
 // null은 '나중에' (아무것도 안 바뀜)
 enum SasOutcome { matched, mismatched }

@@ -4,10 +4,10 @@ import 'dart:typed_data';
 
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/peer_auth.dart';
-import 'package:intragram/network/protocol.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/peer_auth.dart';
+import 'package:lanbird/network/protocol.dart';
 
 // 진짜 링크의 반대편에서 와이어 프레임을 직접 조립해 주고받는 피어: hello/auth를 직접 만들어 넣고 링크가 보낸
 // 프레임을 모아 둠. 신원 증명의 정상 경로와 위조 경로(남의 peerId 사칭·다른 세션 서명 재생·역할/상대

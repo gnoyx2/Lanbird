@@ -6,14 +6,14 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/audit/content_commitment.dart';
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/core/identity_store.dart';
-import 'package:intragram/features/home/panic_sequence.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/audit/content_commitment.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/core/identity_store.dart';
+import 'package:lanbird/features/home/panic_sequence.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/in_memory_store_fixtures.dart';
 import 'support/panic_fakes.dart';
@@ -196,7 +196,7 @@ void main() {
   test('a panic wipe ends with empty evidence without waiting on any '
       'signature', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    final dir = Directory.systemTemp.createTempSync('intragram_evidence_');
+    final dir = Directory.systemTemp.createTempSync('lanbird_evidence_');
     addTearDown(() => dir.deleteSync(recursive: true));
     final steps = PanicSteps()..completeAll();
     final store = _store();

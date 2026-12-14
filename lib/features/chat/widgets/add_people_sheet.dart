@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/discovery_engine.dart';
-import 'package:intragram/network/web_peer.dart' show WebPeerProblem;
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/empty_state.dart';
-import 'package:intragram/widgets/empty_state_art.dart';
-import 'package:intragram/features/portal/web_connection_dialog.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/discovery_engine.dart';
+import 'package:lanbird/network/web_peer.dart' show WebPeerProblem;
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/empty_state.dart';
+import 'package:lanbird/widgets/empty_state_art.dart';
+import 'package:lanbird/features/portal/web_connection_dialog.dart';
 
 // 자동 초대 실패 이유별 안내 문구 키
 String autoInviteError(Object error) => switch (error) {
@@ -87,7 +87,7 @@ class _AddPeopleSheetState extends ConsumerState<_AddPeopleSheet> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: AppSpacing.md),
-          // 브라우저는 WebRTC 방에만 들어옴: 이 방이 WebRTC면 여기에, v7 대화면 새 방을 만들고 앱 상대를 그 방으로 초대함
+          // 브라우저는 WebRTC 방에만 들어옴: 이 방이 WebRTC면 여기에, v8 대화면 새 방을 만들고 앱 상대를 그 방으로 초대함
           OutlinedButton.icon(
             icon: const Icon(Icons.add_link),
             label: Text(s.t('secureWeb.open')),
@@ -142,7 +142,7 @@ class _AddPeopleSheetState extends ConsumerState<_AddPeopleSheet> {
                       widget.conversationId,
                       chosen,
                     );
-                    // WebRTC 방의 자동 초대는 상대가 안 받을 수 있어서 이유를 알림 (v7 방 초대는 예전 그대로)
+                    // WebRTC 방의 자동 초대는 상대가 안 받을 수 있어서 이유를 알림 (v8 방 초대는 예전 그대로)
                     if (web) {
                       final messenger = ScaffoldMessenger.of(context);
                       unawaited(

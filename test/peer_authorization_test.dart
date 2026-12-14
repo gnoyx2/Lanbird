@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/handshake_pair.dart';
 import 'support/peer_auth_rig.dart';

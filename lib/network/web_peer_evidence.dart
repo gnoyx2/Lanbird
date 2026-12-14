@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:intragram/audit/anchor_bundle.dart';
-import 'package:intragram/audit/content_commitment.dart';
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/network/protocol.dart' show wireBytes, wireId;
-import 'package:intragram/network/web_peer_protocol.dart';
+import 'package:lanbird/audit/anchor_bundle.dart';
+import 'package:lanbird/audit/content_commitment.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/network/protocol.dart' show wireBytes, wireId;
+import 'package:lanbird/network/web_peer_protocol.dart';
 
 part 'web_peer_evidence_org.dart';
 part 'web_peer_evidence_receive.dart';
@@ -74,7 +74,7 @@ class WebPeerEvidence {
     final generation = _generation;
     final pk = publicKey;
     final signature = await identity.sign(
-      utf8.encode(jsonEncode(['intragram/web-identity/v1', _binding, pk])),
+      utf8.encode(jsonEncode(['lanbird/web-identity/v1', _binding, pk])),
     );
     if (generation != _generation || _binding != sessionBinding) return;
     await sendControl({
@@ -132,7 +132,7 @@ class WebPeerEvidence {
   Future<void> recordBurn(String id, String text) => _issue(
     AttestationKind.burnTriggered,
     id,
-    saltedCommitment('intragram/web-burn/v1', [id, text]),
+    saltedCommitment('lanbird/web-burn/v1', [id, text]),
     'burn/web-memory',
     'triggered',
   );

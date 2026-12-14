@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/safe_image_decode.dart';
+import 'package:lanbird/core/safe_image_decode.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

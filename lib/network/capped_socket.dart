@@ -5,8 +5,8 @@ import 'dart:typed_data';
 
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/store/models.dart';
 
 // 첫 메시지(hello·web_hello)는 몇 KB라 넉넉히 64 KiB
 const int kHandshakeWireBytes = 64 * 1024;

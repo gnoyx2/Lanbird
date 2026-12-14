@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/features/home/widgets/home_sections.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/server_controller.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/features/home/widgets/home_sections.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/server_controller.dart';
 
 // 사설 주소가 없는 망(공인 IPv4를 주는 캠퍼스·회사 Wi-Fi, CGNAT 핫스팟)은 "Wi-Fi 없음"과 다르게
 // 안내함: 붙어 있는데도 못 쓰는 이유와 폰 핫스팟 우회

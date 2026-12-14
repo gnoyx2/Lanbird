@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/link_registry.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/link_registry.dart';
 
 import 'scripted_peer.dart';
 

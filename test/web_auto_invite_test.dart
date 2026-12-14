@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/web_chat_bridge.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/web_chat_bridge.dart';
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 import 'package:stream_channel/stream_channel.dart';
 
 import 'support/handshake_pair.dart' show conv;
@@ -32,7 +32,7 @@ void main() {
   });
 
   test('a nearby app that dialled the host joins the web room by itself: no '
-      'v7 room appears and text flows over WebRTC', () async {
+      'v8 room appears and text flows over WebRTC', () async {
     final host = await InviteSide.create('192.168.1.10', 'AA');
     final app = await InviteSide.create('192.168.1.20', 'BB');
     await app.dial(host);
@@ -69,7 +69,7 @@ void main() {
   });
 
   test('an app the host dialled refuses until both confirmed the security '
-      'code, like a v7 room invite', () async {
+      'code, like a v8 room invite', () async {
     final host = await InviteSide.create('192.168.1.10', 'AA');
     final app = await InviteSide.create('192.168.1.20', 'BB');
     final link = await host.dial(app);
@@ -94,7 +94,7 @@ void main() {
     await pairWebRtc(host, 2, app);
     await adding;
     expect(app.webRooms, hasLength(1));
-    // 새 WebRTC 링크의 보안 코드는 따로 확인함 (v7 확인을 이어받지 않음)
+    // 새 WebRTC 링크의 보안 코드는 따로 확인함 (v8 확인을 이어받지 않음)
     expect(app.webRooms.single.verified, isFalse);
   });
 
@@ -205,7 +205,7 @@ void main() {
     expect(host.sessions[1].state, 'closed');
   });
 
-  test('a v7 room moves to a web room: every member is invited and the host '
+  test('a v8 room moves to a web room: every member is invited and the host '
       'relays between them', () async {
     final host = await InviteSide.create('192.168.1.10', 'AA');
     final a = await InviteSide.create('192.168.1.11', 'BB');
@@ -227,7 +227,7 @@ void main() {
     await a.registry.sendText(roomA, 'from a');
     await inviteUntil(() => _texts(b, roomB).contains('from a'));
     expect(_texts(host, room), contains('from a'));
-    // 예전 v7 방과 기록은 그대로 남음
+    // 예전 v8 방과 기록은 그대로 남음
     expect(host.registry.appRoomId, v7Room);
     expect(host.store.conversation(v7Room)!.online, isTrue);
   });

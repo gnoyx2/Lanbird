@@ -65,28 +65,28 @@ for pair in mdpi:24 hdpi:36 xhdpi:48 xxhdpi:72 xxxhdpi:96; do
   density=${pair%%:*}; size=${pair##*:}
   mkdir -p "android/app/src/main/res/drawable-$density"
   sips -z "$size" "$size" "$NOTIFICATION" \
-    --out "android/app/src/main/res/drawable-$density/ic_stat_intragram.png" >/dev/null
+    --out "android/app/src/main/res/drawable-$density/ic_stat_lanbird.png" >/dev/null
 done
 
 echo "== Linux hicolor icons (512 master from macOS plate, 48~256 scaled, 16~32 small mark) =="
 # GNOME 앱 아이콘 격자의 판 비율(약 81%)이 macOS 템플릿과 같아서 macOS 마스터를 씀
 mkdir -p linux/icons/hicolor/512x512/apps
-sips -z 512 512 "$MASTER_MACOS" --out "linux/icons/hicolor/512x512/apps/intragram.png" >/dev/null
+sips -z 512 512 "$MASTER_MACOS" --out "linux/icons/hicolor/512x512/apps/lanbird.png" >/dev/null
 for size in 16 24 32; do
   mkdir -p "linux/icons/hicolor/${size}x${size}/apps"
-  cp "build/icon_master/small_$size.png" "linux/icons/hicolor/${size}x${size}/apps/intragram.png"
+  cp "build/icon_master/small_$size.png" "linux/icons/hicolor/${size}x${size}/apps/lanbird.png"
 done
 for size in 48 64 128 256; do
   mkdir -p "linux/icons/hicolor/${size}x${size}/apps"
-  sips -z "$size" "$size" linux/icons/hicolor/512x512/apps/intragram.png \
-    --out "linux/icons/hicolor/${size}x${size}/apps/intragram.png" >/dev/null
+  sips -z "$size" "$size" linux/icons/hicolor/512x512/apps/lanbird.png \
+    --out "linux/icons/hicolor/${size}x${size}/apps/lanbird.png" >/dev/null
 done
 
 echo "== Web app icons =="
 mkdir -p web/icons
 cp android/app/src/main/res/mipmap-hdpi/ic_launcher.png web/favicon.png
 cp android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png web/icons/Icon-192.png
-cp linux/icons/hicolor/512x512/apps/intragram.png web/icons/Icon-512.png
+cp linux/icons/hicolor/512x512/apps/lanbird.png web/icons/Icon-512.png
 
 echo "== iOS·macOS Icon Composer layer =="
 # Xcode가 AppIcon.icon 하나로 모든 버전의 아이콘을 만듦: 26 이상은 기본·다크·모노(투명·틴트),

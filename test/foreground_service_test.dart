@@ -2,12 +2,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/foreground_service.dart';
+import 'package:lanbird/core/foreground_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('intragram/foreground');
+  const channel = MethodChannel('lanbird/foreground');
   late List<String> calls;
 
   setUp(() {

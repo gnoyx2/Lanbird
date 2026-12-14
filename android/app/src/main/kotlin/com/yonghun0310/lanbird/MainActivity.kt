@@ -1,4 +1,4 @@
-package com.yonghun0310.intragram
+package com.yonghun0310.lanbird
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -20,16 +20,16 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 // MethodChannel 다섯 개를 붙임
-//  - intragram/screenshot: Android 14(API 34)+에서만 registerScreenCaptureCallback으로 스크린샷을 감지함
+//  - lanbird/screenshot: Android 14(API 34)+에서만 registerScreenCaptureCallback으로 스크린샷을 감지함
 //    (DETECT_SCREEN_CAPTURE 권한). 그 밑은 아무 일도 안 하고, iOS와 달리 막지는 못하고 알리기만 함
-//  - intragram/foreground: ConnectionService를 켜고 꺼서 백그라운드에서도 피어 링크를 살려 둠 (설정에서 옵트인)
-//  - intragram/privacy: 로컬 네트워크 권한 확인·요청, 민감 표시 클립보드 복사·비우기·종류 조회, 앱 설정 화면 열기
-//  - intragram/file_source: 고른 문서·사진의 바이트를 메모리에서 넘김
-//  - intragram/voice: 받은 음성을 메모리에서 재생 (VoicePlayerChannel)
+//  - lanbird/foreground: ConnectionService를 켜고 꺼서 백그라운드에서도 피어 링크를 살려 둠 (설정에서 옵트인)
+//  - lanbird/privacy: 로컬 네트워크 권한 확인·요청, 민감 표시 클립보드 복사·비우기·종류 조회, 앱 설정 화면 열기
+//  - lanbird/file_source: 고른 문서·사진의 바이트를 메모리에서 넘김
+//  - lanbird/voice: 받은 음성을 메모리에서 재생 (VoicePlayerChannel)
 // FLAG_SECURE는 늘 켬 (최근 앱 썸네일·스크린샷·화면 녹화에 대화가 안 남게, 끄는 설정 없음). 최근 앱 스냅샷 끄기(API 33+)도 따로 켬
 class MainActivity : FlutterActivity() {
     private companion object {
-        const val SENSITIVE_CLIP_LABEL = "Intragram"
+        const val SENSITIVE_CLIP_LABEL = "Lanbird"
         const val LOCAL_NETWORK_PERMISSION = "android.permission.ACCESS_LOCAL_NETWORK"
         const val LOCAL_NETWORK_REQUEST = 37017
     }
@@ -60,7 +60,7 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
-        MethodChannel(messenger, "intragram/privacy").setMethodCallHandler { call, result ->
+        MethodChannel(messenger, "lanbird/privacy").setMethodCallHandler { call, result ->
             when (call.method) {
                 "checkLocalNetworkPermission" -> result.success(localNetworkGranted())
                 "requestLocalNetworkPermission" -> {
@@ -114,10 +114,10 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
-        screenshotChannel = MethodChannel(messenger, "intragram/screenshot")
+        screenshotChannel = MethodChannel(messenger, "lanbird/screenshot")
         memoryFileSource = MemoryFileSource(this, messenger)
         voicePlayer = VoicePlayerChannel(messenger)
-        val channel = MethodChannel(messenger, "intragram/foreground")
+        val channel = MethodChannel(messenger, "lanbird/foreground")
         foregroundChannel = channel
         // 서비스가 스스로 멈추면(FGS 누적 시간 제한, Android 15+) Dart에 알림: 백그라운드 연결 유지가 실제론 안 도는데
         // 켜진 것처럼 보이면 안 됨

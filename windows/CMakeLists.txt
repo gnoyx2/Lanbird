@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.14)
-project(intragram LANGUAGES CXX)
+project(lanbird LANGUAGES CXX)
 
-set(BINARY_NAME "intragram")
+set(BINARY_NAME "lanbird")
 
 # 새 CMake의 경고를 피하려고 최신 동작을 명시적으로 켬
 cmake_policy(VERSION 3.14...3.25)

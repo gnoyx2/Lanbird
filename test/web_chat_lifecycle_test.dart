@@ -3,10 +3,10 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/web_chat_bridge.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/web_chat_bridge.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/secure_web_ui_peer.dart';
 import 'support/web_chat_rig.dart';

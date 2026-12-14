@@ -5,16 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/display_regions.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/features/home/home_screen.dart';
-import 'package:intragram/features/home/widgets/conversation_tile.dart';
-import 'package:intragram/features/settings/pin_gate_screen.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/theme/adaptive_layout.dart';
+import 'package:lanbird/app.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/display_regions.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/features/home/home_screen.dart';
+import 'package:lanbird/features/home/widgets/conversation_tile.dart';
+import 'package:lanbird/features/settings/pin_gate_screen.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/theme/adaptive_layout.dart';
 
 import '_harness.dart';
 
@@ -136,7 +136,7 @@ void main() {
       mockPrivacyChannel([]);
       await tester.pumpWidget(
         h.wrap(
-          const IntragramApp(),
+          const LanbirdApp(),
           overrides: [
             vaultAccessProvider.overrideWith(_LockedAccess.new),
             notificationBridgeProvider.overrideWith((ref) {}),
@@ -154,7 +154,7 @@ void main() {
           .instance
           .defaultBinaryMessenger
           .handlePlatformMessage(
-            'intragram/privacy',
+            'lanbird/privacy',
             const StandardMethodCodec().encodeMethodCall(
               MethodCall('onDisplayRegions', arguments),
             ),

@@ -1,17 +1,17 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intragram/theme/adaptive_layout.dart';
+import 'package:lanbird/theme/adaptive_layout.dart';
 
-import 'package:intragram/features/home/home_actions.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/features/home/widgets/home_sections.dart'
+import 'package:lanbird/features/home/home_actions.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/features/home/widgets/home_sections.dart'
     show serverProblemText;
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/illustration.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/illustration.dart';
 
 import 'portal_qr.dart';
 import 'portal_sheet_route.dart';

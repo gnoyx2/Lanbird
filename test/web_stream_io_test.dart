@@ -3,9 +3,9 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/browser_received_files.dart';
-import 'package:intragram/network/registry/incoming_session_files.dart';
-import 'package:intragram/network/web_stream_io.dart';
+import 'package:lanbird/core/browser_received_files.dart';
+import 'package:lanbird/network/registry/incoming_session_files.dart';
+import 'package:lanbird/network/web_stream_io.dart';
 import 'package:path/path.dart' as p;
 import 'package:share_plus/share_plus.dart' show XFile;
 
@@ -46,7 +46,7 @@ void main() {
   Future<String?> chooseDir(String _) async => tempDir.path;
 
   setUp(() async {
-    tempDir = await Directory.systemTemp.createTemp('intragram_web_stream_io_');
+    tempDir = await Directory.systemTemp.createTemp('lanbird_web_stream_io_');
   });
 
   tearDown(() async {

@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/web_chat_bridge.dart';
-import 'package:intragram/network/web_peer.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/web_chat_bridge.dart';
+import 'package:lanbird/network/web_peer.dart';
 
 import 'support/web_chat_rig.dart';
 import 'support/web_invite_rig.dart';
@@ -20,8 +20,8 @@ void main() {
     webJoinDeadline = const Duration(seconds: 30);
   });
 
-  test('the host of a v7 room refuses a WebRTC invite from a member it '
-      'neither dialled nor verified, like a v7 room_join', () async {
+  test('the host of a v8 room refuses a WebRTC invite from a member it '
+      'neither dialled nor verified, like a v8 room_join', () async {
     final host = await InviteSide.create('192.168.1.10', 'AA');
     final a = await InviteSide.create('192.168.1.11', 'BB');
     final b = await InviteSide.create('192.168.1.12', 'CC');
@@ -31,7 +31,7 @@ void main() {
     final v7Room = host.registry.appRoomId!;
     await inviteUntil(() => host.store.conversation(v7Room)!.memberCount == 3);
 
-    // 멤버 a가 자기 WebRTC 방으로 v7 호스트를 끌어들이려 함
+    // 멤버 a가 자기 WebRTC 방으로 v8 호스트를 끌어들이려 함
     a.registry.debugDial = (_) => throw StateError('no dial in this test');
     final room = (await a.registry.createWebInvitation()).conversationId;
     await expectLater(

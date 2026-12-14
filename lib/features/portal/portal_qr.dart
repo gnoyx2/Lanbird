@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/peer_code.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/peer_code.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 class PortalQr extends ConsumerWidget {
   const PortalQr({required this.url, super.key});

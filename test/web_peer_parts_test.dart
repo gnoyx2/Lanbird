@@ -3,18 +3,18 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:intragram/core/constants.dart'
+import 'package:lanbird/core/constants.dart'
     show kMaxFrameBytes, kMaxInlineMessageBytes, kSpillThresholdBytes;
-import 'package:intragram/network/room_integrity.dart';
-import 'package:intragram/network/web_chat_bridge.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/network/web_peer_protocol.dart'
+import 'package:lanbird/network/room_integrity.dart';
+import 'package:lanbird/network/web_chat_bridge.dart';
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/network/web_peer_protocol.dart'
     show
         WebPeerProblem,
         webPeerMakeStreamChunk,
         webPeerParseFrame,
         webPeerParseStreamChunk;
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/web_chat_rig.dart';
 import 'web_peer_fake.dart';
@@ -154,7 +154,7 @@ void main() {
         ),
       );
 
-      // unlimited mode on both ends: > 1 MiB text arrives inline. Like native v7, a receiver
+      // unlimited mode on both ends: > 1 MiB text arrives inline. Like native v8, a receiver
       // still in inline mode refuses a frame above 2 MiB at its first part instead of buffering it.
       host.store.largeMessageMode = LargeMessageMode.unlimited;
       first.store.largeMessageMode = LargeMessageMode.unlimited;

@@ -11,7 +11,7 @@ let step = 'start';
 const print = console.log;
 console.log = (...args) => { step = String(args[0]).slice(0, 80); print(...args); };
 const root = path.resolve(process.env.SHARED_WEB_BUILD_DIR || fileURLToPath(new URL('../build/web/', import.meta.url)));
-const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-shared-flutter-'));
+const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-shared-flutter-'));
 await mkdir(output, { recursive: true });
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.ttf': 'font/ttf' };
 const server = createServer(async (req, res) => {
@@ -46,7 +46,7 @@ try {
     await page.goto(origin + '/?lang=en');
     await page.locator('flt-semantics-placeholder').waitFor();
     await page.locator('flt-semantics-placeholder').evaluate(element => element.click());
-    await page.getByRole('heading', { name: /^Intragram/ }).waitFor();
+    await page.getByRole('heading', { name: /^Lanbird/ }).waitFor();
     await page.locator('#app-loading').waitFor({ state: 'detached' });
   }
   const [a, b, c] = pages;
@@ -55,7 +55,7 @@ try {
   const play = page => page.getByRole('button', { name: /^Play(?: Play)?$/ });
   const pause = page => page.getByRole('button', { name: /^Pause(?: Pause)?$/ });
   const fill = async (page, field, value) => { await field.focus(); await page.waitForTimeout(150); await page.keyboard.press('ControlOrMeta+A'); await page.keyboard.insertText(value); await page.waitForTimeout(100); };
-  const code = async page => { await button(page, 'Copy code').click(); const value = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(value.startsWith('IGW1.')); return value; };
+  const code = async page => { await button(page, 'Copy code').click(); const value = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(value.startsWith('LBW1.')); return value; };
   const join = async (host, guest, add = false) => {
     await host.bringToFront();
     if (add) { await button(host, 'More').last().click(); await host.getByRole('menuitem', { name: 'Add people', exact: true }).click(); await button(host, 'Add').waitFor(); await button(host, 'Encrypted app–web connection').last().click(); }
@@ -64,7 +64,7 @@ try {
     const hostCode = host.getByRole('textbox', { name: 'Your connection code', exact: true });
     await hostCode.waitFor();
     const offer = await code(host);
-    assert.ok(offer.startsWith('IGW1.'));
+    assert.ok(offer.startsWith('LBW1.'));
     await guest.bringToFront();
     await button(guest, 'Encrypted app–web connection').first().click();
     await button(guest, 'Join with a code').click();
@@ -74,7 +74,7 @@ try {
     await guestCode.waitFor();
     const answer = await code(guest);
     assert.notEqual(answer, offer);
-    assert.ok(answer.startsWith('IGW1.'));
+    assert.ok(answer.startsWith('LBW1.'));
     await button(guest, 'Open conversation').click();
     await host.bringToFront();
     await fill(host, host.getByRole('textbox', { name: 'Their response code', exact: true }), answer);
@@ -198,7 +198,7 @@ try {
   await a.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
   assert.equal(await a.evaluate(async () => (await navigator.permissions.query({ name: 'microphone' })).state), 'denied');
   await button(a, 'Tap to record hands-free, or hold to record while pressed').click();
-  await a.getByText(/Microphone access is off for Intragram/).waitFor();
+  await a.getByText(/Microphone access is off for Lanbird/).waitFor();
   assert.equal(await button(a, 'Recording. Double tap to send.').count(), 0);
   await dump(a, 'voice-permission-denied');
   await a.context().grantPermissions(['microphone', 'clipboard-read', 'clipboard-write'], { origin });
@@ -211,10 +211,10 @@ try {
   // Flutter maps that to a non-resumed lifecycle exactly like native desktop.
   const focusSession = await a.context().newCDPSession(a);
   await focusSession.send('Emulation.setFocusEmulationEnabled', { enabled: false });
-  await a.evaluate(() => { window.__igBlur = false; window.addEventListener('blur', () => { window.__igBlur = true; }, { once: true }); });
+  await a.evaluate(() => { window.__lbBlur = false; window.addEventListener('blur', () => { window.__lbBlur = true; }, { once: true }); });
   const background = await a.context().newPage();
   await background.bringToFront();
-  await a.waitForFunction(() => window.__igBlur === true && !document.hasFocus());
+  await a.waitForFunction(() => window.__lbBlur === true && !document.hasFocus());
   await a.waitForTimeout(300);
   await a.bringToFront(); await background.close();
   await focusSession.send('Emulation.setFocusEmulationEnabled', { enabled: true });
@@ -289,7 +289,7 @@ try {
   await b.getByRole('button', { name: /^PIN-protect the saved file/ }).waitFor();
   await dump(b, 'settings');
   const records = page => page.evaluate(() => new Promise((resolve, reject) => {
-    const open = indexedDB.open('intragram-native-vault-v1', 1);
+    const open = indexedDB.open('lanbird-native-vault-v1', 1);
     open.onsuccess = () => { const db = open.result; const request = db.transaction('files').objectStore('files').getAll(); request.onsuccess = () => { resolve(request.result); db.close(); }; request.onerror = () => reject(request.error); };
     open.onerror = () => reject(open.error);
   }));
@@ -311,7 +311,7 @@ try {
   assert.deepEqual(await records(b), saved);
   await fill(b, b.getByLabel('PIN', { exact: true }), 'vault789');
   await button(b, 'Unlock').click();
-  await b.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await b.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   await button(b, 'Search messages').click();
   // An autofocused field also has Flutter's hidden editing input with the same placeholder.
   await fill(b, b.locator('[data-semantics-role="text-field"][aria-label="Search messages"]'), 'Private conversation kept in the native vault');

@@ -56,8 +56,8 @@ bool _sameBytes(List<int> a, List<int> b) {
   return diff == 0;
 }
 
-const String kDemoIssuerId = 'intragram-demo-issuer';
-const String kDemoIssuerName = 'Intragram Demo Issuer';
+const String kDemoIssuerId = 'lanbird-demo-issuer';
+const String kDemoIssuerName = 'Lanbird Demo Issuer';
 const String kDemoPolicy = 'org-policy/2026-10';
 const String kDemoSnapshot = '2026-10-24';
 
@@ -67,7 +67,7 @@ Future<({AppIdentity issuer, TrustBundle bundle})>? _demo;
 Future<({AppIdentity issuer, TrustBundle bundle})> _demoIssuer() =>
     _demo ??= () async {
       final seed = const DartSha256()
-          .hashSync(utf8.encode('intragram/demo-org-issuer/v1'))
+          .hashSync(utf8.encode('lanbird/demo-org-issuer/v1'))
           .bytes;
       final pair = await Ed25519().newKeyPairFromSeed(seed);
       final key = Uint8List.fromList((await pair.extractPublicKey()).bytes);
@@ -79,7 +79,7 @@ Future<({AppIdentity issuer, TrustBundle bundle})> _demoIssuer() =>
           platform: 'issuer',
         ),
         bundle: TrustBundle(
-          id: 'intragram-demo-bundle',
+          id: 'lanbird-demo-bundle',
           snapshot: kDemoSnapshot,
           issuers: [
             TrustedIssuer(

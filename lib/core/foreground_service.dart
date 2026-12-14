@@ -11,7 +11,7 @@ class ForegroundService {
   ForegroundService({
     MethodChannel? channel,
     @visibleForTesting bool? isAndroid,
-  }) : _channel = channel ?? const MethodChannel('intragram/foreground'),
+  }) : _channel = channel ?? const MethodChannel('lanbird/foreground'),
        _isAndroid = isAndroid ?? (!kIsWeb && Platform.isAndroid) {
     _channel.setMethodCallHandler(_handleCall);
   }

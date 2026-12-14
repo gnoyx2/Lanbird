@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/audit/anchor_bundle.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/audit/content_commitment.dart';
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/features/chat/audit/audit_bundle_exchange.dart';
-import 'package:intragram/features/chat/audit/audit_entry_tile.dart';
-import 'package:intragram/features/chat/audit/transfer_evidence_badges.dart';
-import 'package:intragram/features/chat/audit_proof_sheet.dart';
+import 'package:lanbird/audit/anchor_bundle.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/audit/content_commitment.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/features/chat/audit/audit_bundle_exchange.dart';
+import 'package:lanbird/features/chat/audit/audit_entry_tile.dart';
+import 'package:lanbird/features/chat/audit/transfer_evidence_badges.dart';
+import 'package:lanbird/features/chat/audit_proof_sheet.dart';
 
 import '../support/test_identities.dart';
 
@@ -89,7 +89,7 @@ void main() {
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       String? copied;
       messenger.setMockMethodCallHandler(
-        const MethodChannel('intragram/privacy'),
+        const MethodChannel('lanbird/privacy'),
         (call) async {
           if (call.method == 'copySensitive') copied = call.arguments as String;
           return null;
@@ -98,7 +98,7 @@ void main() {
       addTearDown(() async {
         await OsPrivacy.clearClipboard();
         messenger.setMockMethodCallHandler(
-          const MethodChannel('intragram/privacy'),
+          const MethodChannel('lanbird/privacy'),
           null,
         );
       });
@@ -132,7 +132,7 @@ void main() {
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
-        const MethodChannel('intragram/privacy'),
+        const MethodChannel('lanbird/privacy'),
         (call) async {
           if (call.method == 'copySensitive') {
             clipboard = call.arguments as String;
@@ -143,7 +143,7 @@ void main() {
       addTearDown(() async {
         await OsPrivacy.clearClipboard();
         messenger.setMockMethodCallHandler(
-          const MethodChannel('intragram/privacy'),
+          const MethodChannel('lanbird/privacy'),
           null,
         );
       });

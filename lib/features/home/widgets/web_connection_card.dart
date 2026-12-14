@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:intragram/features/portal/web_connection_dialog.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/features/portal/web_connection_dialog.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
 import 'home_sections.dart';
 
 class WebConnectionCard extends StatelessWidget {

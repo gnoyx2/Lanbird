@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.13)
 project(runner LANGUAGES CXX)
 
-set(BINARY_NAME "intragram")
+set(BINARY_NAME "lanbird")
 # GTK 앱 ID (https://wiki.gnome.org/HowDoI/ChooseApplicationID)
 set(APPLICATION_ID "com.yonghun0310.intragram")
 
@@ -111,7 +111,7 @@ install(FILES "${PROJECT_SOURCE_DIR}/${APPLICATION_ID}.desktop"
   COMPONENT Runtime)
 foreach(ICON_SIZE 16 24 32 48 64 128 256 512)
   install(FILES
-    "${PROJECT_SOURCE_DIR}/icons/hicolor/${ICON_SIZE}x${ICON_SIZE}/apps/intragram.png"
+    "${PROJECT_SOURCE_DIR}/icons/hicolor/${ICON_SIZE}x${ICON_SIZE}/apps/lanbird.png"
     DESTINATION
     "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/${ICON_SIZE}x${ICON_SIZE}/apps"
     COMPONENT Runtime)

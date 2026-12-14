@@ -9,8 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const root = path.resolve(process.env.SHARED_WEB_BUILD_DIR || fileURLToPath(new URL('../build/web/', import.meta.url)));
-const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-extended-qa-'));
-const tempFilesDir = await mkdtemp(path.join(tmpdir(), 'intragram-300mb-'));
+const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-extended-qa-'));
+const tempFilesDir = await mkdtemp(path.join(tmpdir(), 'lanbird-300mb-'));
 await mkdir(output, { recursive: true });
 
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
@@ -74,14 +74,14 @@ try {
     await page.goto(origin + '/?lang=en');
     await page.locator('flt-semantics-placeholder').waitFor();
     await page.locator('flt-semantics-placeholder').evaluate(el => el.click());
-    await page.getByRole('heading', { name: /^Intragram/ }).waitFor();
+    await page.getByRole('heading', { name: /^Lanbird/ }).waitFor();
     await page.locator('#app-loading').waitFor({ state: 'detached' });
   }
   const [a, b, c] = pages;
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const button = (page, name) => page.getByRole('button', { name: new RegExp(`^${esc(name)}(?: ${esc(name)})?$`) });
   const fill = async (page, field, value) => { await field.focus(); await page.waitForTimeout(150); await page.keyboard.press('ControlOrMeta+A'); await page.keyboard.insertText(value); await page.waitForTimeout(100); };
-  const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('IGW1.')); return v; };
+  const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('LBW1.')); return v; };
   const join = async (host, guest, add = false) => {
     await host.bringToFront();
     if (add) { await button(host, 'More').last().click(); await host.getByRole('menuitem', { name: 'Add people', exact: true }).click(); await button(host, 'Add').waitFor(); await button(host, 'Encrypted app–web connection').last().click(); }
@@ -270,7 +270,7 @@ try {
   await a.getByRole('group', { name: /Merkle batch 1/ }).waitFor();
   await button(a, 'Copy JSON audit bundle').click();
   const bundleJson = await a.evaluate(() => navigator.clipboard.readText());
-  assert.ok(bundleJson.includes('intragram-audit-anchor-bundle/v1'));
+  assert.ok(bundleJson.includes('lanbird-audit-anchor-bundle/v1'));
   await button(a, 'Export / verify external anchor bundle').click();
   await fill(a, a.getByLabel('Paste audit bundle or witness receipt JSON', { exact: true }), bundleJson);
   await button(a, 'Verify audit bundle').click();
@@ -333,7 +333,7 @@ try {
   await b.getByText('Locked vault', { exact: true }).waitFor();
   await fill(b, b.getByLabel('PIN', { exact: true }), 'decoypin2');
   await button(b, 'Unlock').click();
-  await b.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await b.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   await button(b, 'Search messages').click();
   await fill(b, b.getByLabel('Search messages', { exact: true }), 'Top secret vault message');
   await b.getByText(/No matches/).first().waitFor();
@@ -346,19 +346,19 @@ try {
   await b.getByText('Locked vault', { exact: true }).waitFor();
   await fill(b, b.getByLabel('PIN', { exact: true }), 'realpin1');
   await button(b, 'Unlock').click();
-  await b.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await b.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   await button(b, 'Search messages').click();
   await fill(b, b.getByLabel('Search messages', { exact: true }), 'Top secret vault message');
   await b.getByRole('button', { name: /Top secret vault message/ }).waitFor();
   await button(b, 'Back').click();
-  await b.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await b.getByRole('heading', { name: /^Lanbird/ }).waitFor();
 
   // Trigger Panic wipe -> rotates Ed25519 key, clears memory, vault, and OPFS temp files!
   await button(b, 'More').first().click();
   await b.getByRole('menuitem', { name: 'Panic wipe', exact: true }).click();
   await button(b, 'Wipe').click();
   const readVaultData = () => b.evaluate(() => new Promise((resolve, reject) => {
-    const open = indexedDB.open('intragram-native-vault-v1', 1);
+    const open = indexedDB.open('lanbird-native-vault-v1', 1);
     open.onsuccess = () => { const db = open.result; const req = db.transaction('files').objectStore('files').getAll(); req.onsuccess = () => { resolve(req.result.map(raw => JSON.parse(raw).data).filter(v => v !== null)); db.close(); }; req.onerror = () => reject(req.error); };
     open.onerror = () => reject(open.error);
   }));
@@ -375,7 +375,7 @@ try {
   const opfsRemaining = await b.evaluate(async () => {
     const root = await navigator.storage.getDirectory();
     try {
-      const dir = await root.getDirectoryHandle('intragram-recv-tmp');
+      const dir = await root.getDirectoryHandle('lanbird-recv-tmp');
       const names = [];
       for await (const [name] of dir.entries()) names.push(name);
       return names;

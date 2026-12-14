@@ -6,7 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 // 거부한 권한을 다시 켤 OS 설정 화면
 enum SettingsPane { microphone, camera, localNetwork }
 
-const MethodChannel _privacy = MethodChannel('intragram/privacy');
+const MethodChannel _privacy = MethodChannel('lanbird/privacy');
 
 // 못 열면 호출부는 경로 문구만 보여 줌
 bool canOpenSettings(SettingsPane pane) =>

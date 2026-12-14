@@ -3,13 +3,13 @@ import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
 
-import 'package:intragram/audit/batch.dart';
-import 'package:intragram/audit/merkle.dart';
-import 'package:intragram/audit/signing.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/protocol.dart' show wireBytes, wireInt;
+import 'package:lanbird/audit/batch.dart';
+import 'package:lanbird/audit/merkle.dart';
+import 'package:lanbird/audit/signing.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/protocol.dart' show wireBytes, wireInt;
 
-const String kAnchorDomain = 'intragram/anchor-receipt/v1';
+const String kAnchorDomain = 'lanbird/anchor-receipt/v1';
 const int _kMaxWireInt = 9007199254740991;
 
 // 다른 기기(증인)가 '이 배치 루트를 이 시각에 봤다'고 서명한 외부 앵커. 증인도 같은 번호에 다른 루트가 오면 상충을 앎

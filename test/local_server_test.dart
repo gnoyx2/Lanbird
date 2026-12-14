@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/local_server.dart';
-import 'package:intragram/store/in_memory_store.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/local_server.dart';
+import 'package:lanbird/store/in_memory_store.dart';
 
 void main() {
   // 바인딩이 서빙용 웹 클라이언트의 rootBundle은 주지만 모든 실제
@@ -78,7 +78,7 @@ void main() {
     final resp = await (await client.getUrl(url('/health'))).close();
     expect(resp.statusCode, 200);
     final body = jsonDecode(await resp.transform(utf8.decoder).join());
-    expect(body['app'], 'Intragram');
+    expect(body['app'], 'Lanbird');
     expect(body['alias'], 'srv-host-42');
   });
 
@@ -93,7 +93,7 @@ void main() {
     expect(resp.statusCode, 200);
     expect(resp.headers.contentType?.mimeType, 'text/html');
     final body = await resp.transform(utf8.decoder).join();
-    expect(body, contains('Intragram'));
+    expect(body, contains('Lanbird'));
     expect(body, contains('/ws'));
   });
 

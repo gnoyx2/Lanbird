@@ -10,12 +10,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const modulePath = process.env.PLAYWRIGHT_MODULE || 'playwright';
 const { chromium } = await import(path.isAbsolute(modulePath) ? pathToFileURL(modulePath).href : modulePath);
 const root = fileURLToPath(new URL('../docs/', import.meta.url));
-const out = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-web-qa-'));
+const out = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-web-qa-'));
 await mkdir(out, { recursive: true });
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = createServer(async (request, response) => {
   try {
-    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname).replace(/^\/Intragram\//, '/');
+    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname).replace(/^\/Lanbird\//, '/');
     const file = path.resolve(root, '.' + pathname + (pathname.endsWith('/') ? 'index.html' : ''));
     if (!file.startsWith(root)) { response.writeHead(403).end(); return; }
     response.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
@@ -24,7 +24,7 @@ const server = createServer(async (request, response) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const url = origin + '/Intragram/web/lite.html?lang=ko';
+const url = origin + '/Lanbird/web/lite.html?lang=ko';
 let browser;
 try {
   browser = await chromium.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
@@ -44,7 +44,7 @@ try {
   await a.locator('#error:visible').waitFor();
   assert.equal(await a.locator('#connection-status').getAttribute('data-state'), 'idle');
   const nativeUrl = 'http://192.168.1.2:7890#t=' + Buffer.alloc(32, 7).toString('base64url') + '=';
-  await a.locator('#invite-code').fill('IGA1.' + Buffer.from(nativeUrl).toString('base64url'));
+  await a.locator('#invite-code').fill('LBA1.' + Buffer.from(nativeUrl).toString('base64url'));
   await a.locator('#accept-offer').click();
   await a.locator('#error:visible').waitFor();
   assert.match(await a.locator('#error').innerText(), /HTTP/);
@@ -57,10 +57,10 @@ try {
   }
   await a.setViewportSize({ width: 1440, height: 900 });
   await a.locator('#create-offer').click();
-  await a.waitForFunction(() => document.querySelector('#local-code').value.startsWith('IGW1.'));
+  await a.waitForFunction(() => document.querySelector('#local-code').value.startsWith('LBW1.'));
   const offer = await a.locator('#local-code').inputValue();
   await b.locator('#mode-join').click(); await b.locator('#invite-code').fill(offer); await b.locator('#accept-offer').click();
-  await b.waitForFunction(() => document.querySelector('#local-code').value.startsWith('IGW1.'));
+  await b.waitForFunction(() => document.querySelector('#local-code').value.startsWith('LBW1.'));
   const answer = await b.locator('#local-code').inputValue();
   await a.locator('#answer-code').fill(offer); await a.locator('#accept-answer').click();
   await a.locator('#error:visible').waitFor();

@@ -135,7 +135,7 @@ try {
   const honest = await api('/create');
   const decoded = JSON.parse(Buffer.from(honest.code.slice(5), 'base64url').toString());
   decoded.sdp = decoded.sdp.replace(/(a=fingerprint:sha-256 )([A-Fa-f0-9]{2})/, (_match, prefix, byte) => prefix + (byte === '00' ? '01' : '00'));
-  const forged = 'IGW1.' + Buffer.from(JSON.stringify(decoded)).toString('base64url');
+  const forged = 'LBW1.' + Buffer.from(JSON.stringify(decoded)).toString('base64url');
   const forgedAnswer = await page.evaluate(code => window.qaPeer.acceptOffer(code), forged);
   await api('/answer', { code: forgedAnswer });
   await until(async () => (await api('/state')).state === 'closed' ||

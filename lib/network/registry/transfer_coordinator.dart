@@ -1,13 +1,13 @@
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/constants.dart' show kFileReceivedAckTimeout;
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/registry/incoming_transfers.dart';
-import 'package:intragram/network/registry/outgoing_transfers.dart';
-import 'package:intragram/network/registry/transfer_gate.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/constants.dart' show kFileReceivedAckTimeout;
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/registry/incoming_transfers.dart';
+import 'package:lanbird/network/registry/outgoing_transfers.dart';
+import 'package:lanbird/network/registry/transfer_gate.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
-export 'package:intragram/network/registry/outgoing_transfers.dart'
+export 'package:lanbird/network/registry/outgoing_transfers.dart'
     show OutgoingFileSource, OutgoingDownload;
 
 // 보내기·받기를 묶음: 링크 종료·세션 초기화가 양쪽에 닿는 호출 하나가 됨

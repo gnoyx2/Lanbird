@@ -31,7 +31,7 @@ export class PeerSession {
     const pc = new RTCPeerConnection({ iceServers: [], iceCandidatePoolSize: 0 });
     this.pc = pc;
     pc.ondatachannel = event => {
-      if (this.channel || event.channel.label !== 'intragram-web-v1' ||
+      if (this.channel || event.channel.label !== 'lanbird-web-v1' ||
           !event.channel.ordered || event.channel.maxRetransmits !== null || event.channel.maxPacketLifeTime !== null) {
         event.channel.close();
         this._fail(problem('invalid-channel'));
@@ -74,7 +74,7 @@ export class PeerSession {
     const pc = this._prepare();
     this._state('gathering');
     try {
-      this._attach(pc.createDataChannel('intragram-web-v1', { ordered: true }));
+      this._attach(pc.createDataChannel('lanbird-web-v1', { ordered: true }));
       await pc.setLocalDescription(await pc.createOffer());
       const code = await this._description(pc);
       this._state('waiting');

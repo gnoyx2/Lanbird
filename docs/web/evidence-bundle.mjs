@@ -2,8 +2,8 @@ import { bytes, b64, encode, hash, random, verify, sign, peerId, equal, fail, in
 const concat = (...parts) => new Uint8Array(parts.flatMap(p => Array.from(p)));
 const leaf = async (salt, a) => hash(concat([0], salt, attestationBytes(a), bytes(a.sg, 64)));
 const node = async (a, b) => hash(concat([1], a, b));
-const batchBytes = b => encode(['intragram/merkle-batch/v1', b.no, b.n, b.rt, b.sa, b.pk]);
-const anchorBytes = a => encode(['intragram/anchor-receipt/v1', a.no, a.n, a.rt, a.rk, a.wk, a.wa, a.nc]);
+const batchBytes = b => encode(['lanbird/merkle-batch/v1', b.no, b.n, b.rt, b.sa, b.pk]);
+const anchorBytes = a => encode(['lanbird/anchor-receipt/v1', a.no, a.n, a.rt, a.rk, a.wk, a.wa, a.nc]);
 function header(b) {
   if (!b || !integer(b.no, 1) || !integer(b.n, 1, 1 << 20) || !integer(b.sa)) fail();
   bytes(b.rt, 32); bytes(b.pk, 32); bytes(b.sg, 64); return b;
@@ -26,7 +26,7 @@ export async function exportEvidenceBundle(owner) {
   const batch = { no: owner.nextBatch++, n: entries.length, rt: b64(tree.at(-1)[0]), sa: Date.now(), pk: owner.publicKey };
   batch.sg = b64(await sign(owner.keys.privateKey, batchBytes(batch)));
   if (generation !== owner.generation) fail();
-  const raw = { format: 'intragram-audit-anchor-bundle/v1', batch, entries: entries.map((entry, index) => {
+  const raw = { format: 'lanbird-audit-anchor-bundle/v1', batch, entries: entries.map((entry, index) => {
     const proof = []; let i = index;
     for (const level of tree) { if (level.length <= 1) break; const sibling = i % 2 ? i - 1 : i + 1;
       if (sibling < level.length) proof.push(b64(level[sibling])); i = Math.floor(i / 2); }
@@ -40,7 +40,7 @@ export async function verifyEvidenceBundle(text, expectedWitnessPeerId) {
   try {
     if (typeof text !== 'string' || text.length > 4 * 1024 * 1024) return false;
     const raw = JSON.parse(text), b = header(raw.batch);
-    if (raw.format !== 'intragram-audit-anchor-bundle/v1' || !Array.isArray(raw.entries) ||
+    if (raw.format !== 'lanbird-audit-anchor-bundle/v1' || !Array.isArray(raw.entries) ||
         !raw.entries.length || raw.entries.length > 512 || raw.entries.length > b.n || !await verify(bytes(b.pk, 32), bytes(b.sg, 64), batchBytes(b))) return false;
     const seen = new Set(), events = new Set();
     for (const entry of raw.entries) {

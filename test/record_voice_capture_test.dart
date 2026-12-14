@@ -6,8 +6,8 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:record/record.dart';
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/features/chat/voice_recorder.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/features/chat/voice_recorder.dart';
 
 import 'support/audio_process.dart';
 

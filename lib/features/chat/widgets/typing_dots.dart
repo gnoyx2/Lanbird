@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/features/chat/message_bubble.dart';
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/features/chat/message_bubble.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 class TypingDots extends StatefulWidget {
   const TypingDots({super.key});

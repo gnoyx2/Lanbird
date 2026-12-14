@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/local_server.dart';
+import 'package:lanbird/network/local_server.dart';
 
 void main() {
   test('download names survive quotes, backslashes and non-ASCII', () {

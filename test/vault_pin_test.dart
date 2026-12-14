@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/store/vault.dart';
 
 import 'support/vault_snapshot.dart';
 
@@ -11,7 +11,7 @@ void main() {
   late Vault vault;
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('intragram_vault');
+    dir = Directory.systemTemp.createTempSync('lanbird_vault');
     vault = Vault(resolveDir: () async => dir.path);
   });
 

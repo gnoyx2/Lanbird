@@ -1,11 +1,11 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/store/models.dart';
 import 'org_credential_dialog.dart';
 
 String orgStatusLabel(S s, OrgCredentialStatus? status) {

@@ -35,7 +35,7 @@ class NotificationService {
     try {
       // 상태 표시줄은 알파만 써서 흰 실루엣 아이콘을 따로 둠
       const android = AndroidInitializationSettings(
-        '@drawable/ic_stat_intragram',
+        '@drawable/ic_stat_lanbird',
       );
       // 권한은 init에서 안 물음 (requestPermissionOnce): 첫 화면 로컬 네트워크 팝업과 맥락 없이 겹쳤음
       const darwin = DarwinInitializationSettings(
@@ -46,7 +46,7 @@ class NotificationService {
       // Linux는 D-Bus 알림을 쓰며, 아이콘은 install.sh가 설치한 테마 아이콘 이름을 지정함
       final linux = LinuxInitializationSettings(
         defaultActionName: 'Open',
-        defaultIcon: ThemeLinuxIcon('intragram'),
+        defaultIcon: ThemeLinuxIcon('lanbird'),
       );
       await _plugin.initialize(
         InitializationSettings(
@@ -145,7 +145,7 @@ class NotificationService {
     if (defaultTargetPlatform == TargetPlatform.windows) {
       try {
         await const MethodChannel(
-          'intragram/privacy',
+          'lanbird/privacy',
         ).invokeMethod<void>('requestAttention');
       } on MissingPluginException {
         // 테스트·엔진 종료 중에는 창이 없음.
@@ -168,7 +168,7 @@ class NotificationService {
             importance: Importance.high,
             priority: Priority.high,
             // 대화 여러 개 알림을 하나로 묶음
-            groupKey: 'intragram_messages',
+            groupKey: 'lanbird_messages',
             category: AndroidNotificationCategory.message,
           ),
           // present* 플래그를 안 켜면 플러그인의 willPresent가 포그라운드 알림을 숨김. 포그라운드에선 show()를 안 부르지만

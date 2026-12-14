@@ -31,7 +31,7 @@ Future<void> main() async {
     runApp(
       ProviderScope(
         overrides: [appIdentityProvider.overrideWithValue(identity)],
-        child: const IntragramApp(),
+        child: const LanbirdApp(),
       ),
     );
   } on Object {

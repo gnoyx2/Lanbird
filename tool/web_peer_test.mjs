@@ -22,13 +22,13 @@ function expectCode(fn, code) {
 function testDescriptions() {
   const offer = { type: 'offer', sdp };
   const code = encodeDescription(offer);
-  assert.ok(code.startsWith('IGW1.'));
+  assert.ok(code.startsWith('LBW1.'));
   assert.ok(!code.includes('='));
   assert.deepEqual(decodeCode(code, 'offer'), offer);
   assert.deepEqual(decodeCode(` \n${code}\n `), offer);
   expectCode(() => decodeCode(code, 'answer'), 'invalid-code');
-  for (const bad of [null, '', 'IGA1.abc', 'IGW1.!', 'IGW1.' + 'a'.repeat(MAX_CODE_CHARS),
-    'IGW1.' + btoa('{"v":2}'), 'IGW1.' + btoa('null')]) {
+  for (const bad of [null, '', 'LBA1.abc', 'LBW1.!', 'LBW1.' + 'a'.repeat(MAX_CODE_CHARS),
+    'LBW1.' + btoa('{"v":2}'), 'LBW1.' + btoa('null')]) {
     expectCode(() => decodeCode(bad), 'invalid-code');
   }
   for (const altered of [
@@ -57,7 +57,7 @@ function testDescriptions() {
 }
 
 function testFrames() {
-  const text = { kind: 'text', id, text: '안녕, Intragram!' };
+  const text = { kind: 'text', id, text: '안녕, Lanbird!' };
   assert.deepEqual(parseFrame(JSON.stringify(text)), text);
   assert.equal(parseFrame(JSON.stringify({ ...text, text: 'x'.repeat(MAX_TEXT_BYTES) })).text.length, MAX_TEXT_BYTES);
   for (const frame of [null, [], {}, { ...text, id: '' }, { ...text, text: ' ' },

@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/network/file_transfer_crypto.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/network/file_transfer_crypto.dart';
 
 import 'support/file_transfer_crypto_pair.dart';
 

@@ -1,15 +1,15 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/color_schemes.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
-import 'package:intragram/widgets/peer_avatar.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/color_schemes.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/widgets/peer_avatar.dart';
 import 'org_credential_badge.dart' show orgStatusLabel;
 
 const double _kMinRowHeight = 56.0;

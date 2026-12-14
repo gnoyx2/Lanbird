@@ -7,7 +7,7 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 import 'package:web/web.dart' as web;
 
-import 'package:intragram/core/qr_decode.dart';
+import 'package:lanbird/core/qr_decode.dart';
 
 // 카메라를 못 엶. denied면 사용자·브라우저가 권한을 막은 것 (나머지는 카메라 없음·다른 앱이 사용 중)
 final class WebCameraUnavailable implements Exception {
@@ -20,7 +20,7 @@ final class WebCameraUnavailable implements Exception {
 final class WebCamera {
   WebCamera._(this._stream, this._video);
 
-  // 긴 변을 이만큼까지 줄여 읽음: 조준틀을 채운 IGW1 QR(약 125모듈)이 모듈당 5px쯤 남고 프레임 변환은 가벼움
+  // 긴 변을 이만큼까지 줄여 읽음: 조준틀을 채운 LBW1 QR(약 125모듈)이 모듈당 5px쯤 남고 프레임 변환은 가벼움
   static const _maxSide = 1600;
 
   final web.MediaStream _stream;

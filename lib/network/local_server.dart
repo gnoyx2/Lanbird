@@ -8,9 +8,9 @@ import 'package:mime/mime.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as shelf_io;
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/network_guard.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/network_guard.dart';
 import 'link_registry.dart';
 import 'portal_page.dart';
 import 'capped_socket.dart';

@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:cryptography/cryptography.dart';
 import 'package:cryptography/dart.dart' show DartSha256;
 
-import 'package:intragram/core/constants.dart';
+import 'package:lanbird/core/constants.dart';
 
 // 다이얼러가 첫 hello에 임시키 대신 싣는 커밋 (임시키는 auth에서 공개). 리스너가 이것만 보고 자기 키를 정해서
 // 중간자가 상대 키를 보고 SAS 맞추는 키를 못 고름. 신원 키도 묶어서 커밋을 다른 신원으로 못 돌려씀
@@ -15,7 +15,7 @@ Uint8List ephemeralCommitment({
   _require32(<List<int>>[ephemeral, identityKey]);
   return Uint8List.fromList(
     const DartSha256().hashSync(<int>[
-      ...utf8.encode('intragram/commit/v$kProtocolVersion'),
+      ...utf8.encode('lanbird/commit/v$kProtocolVersion'),
       ...ephemeral,
       ...identityKey,
     ]).bytes,
@@ -53,7 +53,7 @@ Uint8List dialerTranscript({
 Uint8List _transcript(int role, List<List<int>> fields) {
   _require32(fields);
   return Uint8List.fromList(<int>[
-    ...utf8.encode('intragram/auth/v$kProtocolVersion'),
+    ...utf8.encode('lanbird/auth/v$kProtocolVersion'),
     role, // 'D' / 'L'
     for (final field in fields) ...field,
   ]);

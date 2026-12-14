@@ -4,15 +4,15 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/foreground_service.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/app.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/foreground_service.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/store/vault.dart';
 
 import 'support/panic_fakes.dart';
 import 'support/vault_snapshot.dart';
@@ -24,7 +24,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('relock wipes the key after save or timeout', () async {
-    final dir = Directory.systemTemp.createTempSync('intragram_relock_');
+    final dir = Directory.systemTemp.createTempSync('lanbird_relock_');
     final vault = Vault(resolveDir: () async => dir.path);
     final container = ProviderContainer(
       overrides: [

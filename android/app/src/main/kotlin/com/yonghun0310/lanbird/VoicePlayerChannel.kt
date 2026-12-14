@@ -1,4 +1,4 @@
-package com.yonghun0310.intragram
+package com.yonghun0310.lanbird
 
 import android.media.AudioAttributes
 import android.media.MediaDataSource
@@ -10,7 +10,7 @@ import io.flutter.plugin.common.MethodChannel
 // 받은 음성(WAV 바이트)을 메모리의 MediaDataSource로 바로 재생함 (파일·캐시·로컬 HTTP 없음)
 // 바이트는 dispose 때 0으로 덮고 놓아 줌
 class VoicePlayerChannel(messenger: BinaryMessenger) : MethodChannel.MethodCallHandler {
-    private val channel = MethodChannel(messenger, "intragram/voice")
+    private val channel = MethodChannel(messenger, "lanbird/voice")
     private val players = HashMap<String, MediaPlayer>()
 
     init {

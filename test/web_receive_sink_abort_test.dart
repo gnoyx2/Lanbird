@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/web_stream_io.dart';
+import 'package:lanbird/network/web_stream_io.dart';
 
 // 이 프로세스가 dir 안 파일을 아직 열고 있는지 (지운 뒤에도 열린 fd는 디스크 공간을 쥠)
 bool _holdsFileIn(Directory dir) =>

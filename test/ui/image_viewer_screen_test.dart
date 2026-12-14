@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/widgets/image_viewer_screen.dart';
+import 'package:lanbird/features/chat/widgets/image_viewer_screen.dart';
 
 import '../support/contrast.dart';
 

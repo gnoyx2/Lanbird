@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/file_chunks.dart';
+import 'package:lanbird/network/file_chunks.dart';
 
 // fixedSizeChunks: 고정 크기 재분할, 그리고 취소/pause가
 // async*처럼 await에 안 막히고 소스 구독까지 바로 전달됨

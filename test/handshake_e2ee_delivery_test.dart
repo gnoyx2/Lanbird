@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/peer_link.dart';
+import 'package:lanbird/network/peer_link.dart';
 
 import 'support/handshake_pair.dart';
 

@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:share_plus/share_plus.dart';
 
-import 'package:intragram/core/browser_received_files.dart';
-import 'package:intragram/core/browser_share.dart';
-import 'package:intragram/core/target_platform.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/motion.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/safe_file_image.dart';
-import 'package:intragram/widgets/share_origin.dart';
+import 'package:lanbird/core/browser_received_files.dart';
+import 'package:lanbird/core/browser_share.dart';
+import 'package:lanbird/core/target_platform.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/motion.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/safe_file_image.dart';
+import 'package:lanbird/widgets/share_origin.dart';
 
 part 'image_viewer_screen/top_bar.dart';
 

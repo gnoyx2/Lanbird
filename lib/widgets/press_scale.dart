@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/gestures.dart' show kPressTimeout, kTouchSlop;
 import 'package:flutter/material.dart';
 
-import 'package:intragram/theme/motion.dart';
+import 'package:lanbird/theme/motion.dart';
 
 // 누르는 동안 0.97로 살짝 들어갔다가 놓으면 돌아옴
 // 포인터 이벤트만 엿봐서 자식 버튼의 탭·드래그 제스처를 가로채지 않음

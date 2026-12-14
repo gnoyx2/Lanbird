@@ -3,11 +3,11 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/network/web_peer_protocol.dart' show webPeerNewId;
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/network/web_peer_protocol.dart' show webPeerNewId;
+import 'package:lanbird/store/models.dart';
 
 import 'support/web_chat_rig.dart';
 import 'support/web_invite_rig.dart';

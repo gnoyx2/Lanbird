@@ -36,6 +36,19 @@ await assert.rejects(openVault(sealed, 'wrong password'));
 const tampered = structuredClone(sealed); tampered.cipher = (tampered.cipher[0] === 'A' ? 'B' : 'A') + tampered.cipher.slice(1);
 await assert.rejects(openVault(tampered, 'correct horse battery staple'));
 await assert.rejects(sealVault(snapshot, 'short'));
+// 1.0.3 이전(앱 이름 Intragram) 봉인 기록(v1)도 열림. 새 봉인은 v2이고 옛 AAD로 바꿔 달면 안 열림
+assert.equal(sealed.v, 2);
+{
+  const b64 = bytes => Buffer.from(bytes).toString('base64');
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const material = await crypto.subtle.importKey('raw', new TextEncoder().encode('correct horse battery staple'), 'PBKDF2', false, ['deriveKey']);
+  const aesKey = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, material, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+  const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode('Intragram Web vault v1') }, aesKey, new TextEncoder().encode(JSON.stringify(snapshot)));
+  const legacy = { v: 1, salt: b64(salt), iv: b64(iv), cipher: b64(new Uint8Array(cipher)) };
+  assert.deepEqual(await openVault(legacy, 'correct horse battery staple'), snapshot);
+  await assert.rejects(openVault({ ...sealed, v: 1 }, 'correct horse battery staple'));
+  await assert.rejects(openVault({ ...legacy, v: 3 }, 'correct horse battery staple'));
+}
 assert.notEqual((await sealVault(snapshot, 'correct horse battery staple')).cipher, sealed.cipher);
 const wav = pcmWav(new Float32Array([-1, 0, 1, 2])); const wavView = new DataView(wav);
 assert.equal(new TextDecoder().decode(wav.slice(0, 4)), 'RIFF'); assert.equal(wav.byteLength, 52);

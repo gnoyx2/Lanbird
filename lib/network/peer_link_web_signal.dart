@@ -1,6 +1,6 @@
 part of 'peer_link.dart';
 
-// IGW1 코드 상한(48 KiB)보다 조금 넉넉한 프레임 가드. 코드 내용은 받는 쪽 WebRTC 계층이 다시 검증함
+// LBW1 코드 상한(48 KiB)보다 조금 넉넉한 프레임 가드. 코드 내용은 받는 쪽 WebRTC 계층이 다시 검증함
 const int _kMaxWebSignalChars = 64 * 1024;
 
 // 앱끼리 이미 이어진 암호 링크가 WebRTC 초대·응답 코드를 대신 나름: 사람이 코드를 옮기지 않고 근처 앱을 WebRTC 방에 데려옴.

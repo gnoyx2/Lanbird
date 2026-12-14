@@ -2,10 +2,10 @@ import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
 
-import 'package:intragram/audit/anchor_receipt.dart';
-import 'package:intragram/audit/attestation.dart';
-import 'package:intragram/audit/batch.dart';
-import 'package:intragram/audit/merkle.dart';
+import 'package:lanbird/audit/anchor_receipt.dart';
+import 'package:lanbird/audit/attestation.dart';
+import 'package:lanbird/audit/batch.dart';
+import 'package:lanbird/audit/merkle.dart';
 
 // issued: 내가 서명함, verified: 상대 서명과 바인딩을 내가 확인함, rejected: 받았지만 확인에 실패함 (배치에 안 넣음)
 enum EvidenceStatus { issued, verified, rejected }

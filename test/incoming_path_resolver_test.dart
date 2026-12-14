@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
-import 'package:intragram/network/registry/incoming_path_resolver.dart';
+import 'package:lanbird/network/registry/incoming_path_resolver.dart';
 
 void main() {
   group('IncomingPathResolver partial-file staging', () {
@@ -15,7 +15,7 @@ void main() {
     late String canonicalDir;
 
     setUp(() async {
-      dir = Directory.systemTemp.createTempSync('ig_partial_');
+      dir = Directory.systemTemp.createTempSync('lb_partial_');
       canonicalDir = await dir.resolveSymbolicLinks();
     });
     tearDown(() => dir.deleteSync(recursive: true));
@@ -29,7 +29,7 @@ void main() {
       expect(reserved.finalName, 'video.mp4');
       // 정확한 문자열이 아니라 계약을 봄: 이름은 제한된 시도 + 로컬 난수 접미사로 만들고 wire attempt를 파일명에 그대로 안 씀
       final basename = p.basename(reserved.partial.path);
-      expect(basename, startsWith('.intragram-attempt-1-'));
+      expect(basename, startsWith('.lanbird-attempt-1-'));
       expect(basename, endsWith('.part'));
       expect(reserved.partial.existsSync(), isTrue);
       // 파셜 단계에선 최종 이름의 파일이 아직 존재하면 안 됨 (중단된 전송이 완성 파일인 척 노출되지 않는 계약)

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/features/chat/voice_recorder.dart';
-import 'package:intragram/theme/app_theme.dart';
+import 'package:lanbird/features/chat/voice_recorder.dart';
+import 'package:lanbird/theme/app_theme.dart';
 
 import '../support/contrast.dart';
 

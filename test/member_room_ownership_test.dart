@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/peer_link.dart';
+import 'package:lanbird/network/peer_link.dart';
 
 import 'support/member_room_rig.dart';
 

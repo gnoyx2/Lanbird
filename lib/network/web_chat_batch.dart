@@ -115,7 +115,7 @@ extension WebChatBatch on WebChatBridge {
 }
 
 extension _WebRelayBatch on _WebRoom {
-  // 멤버가 묶음으로 보낸 파일은 중계도 한 묶음으로 내보냄: 다른 멤버도 v7 방처럼 전부 수락·거절할 수 있음
+  // 멤버가 묶음으로 보낸 파일은 중계도 한 묶음으로 내보냄: 다른 멤버도 v8 방처럼 전부 수락·거절할 수 있음
   String? relayBatch(_WebChatPeer sender, String? upstream) => upstream == null
       ? null
       : relayBatches.putIfAbsent('${sender.id}-$upstream', webPeerNewId);

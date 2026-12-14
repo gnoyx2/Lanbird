@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/features/chat/widgets/org_credential_badge.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/store/in_memory_store.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/features/chat/widgets/org_credential_badge.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/store/in_memory_store.dart';
 
 import '../support/handshake_pair.dart';
 import '../support/test_identities.dart';

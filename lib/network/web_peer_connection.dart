@@ -25,7 +25,7 @@ extension _WebPeerConnection on WebPeerSession {
         unawaited(channel.close());
         return;
       }
-      if (_channel != null || channel.label != 'intragram-web-v1') {
+      if (_channel != null || channel.label != 'lanbird-web-v1') {
         unawaited(channel.close());
         _fail(const WebPeerProblem('invalid-channel'));
         return;
@@ -170,7 +170,7 @@ extension _WebPeerNegotiation on WebPeerSession {
     try {
       final pc = await _prepare();
       final channel = await pc.createDataChannel(
-        'intragram-web-v1',
+        'lanbird-web-v1',
         RTCDataChannelInit()..ordered = true,
       );
       if (_pc != pc) {

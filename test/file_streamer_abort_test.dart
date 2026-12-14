@@ -4,10 +4,10 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/file_streamer.dart';
-import 'package:intragram/network/file_transfer_crypto.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/file_streamer.dart';
+import 'package:lanbird/network/file_transfer_crypto.dart';
 
 import 'support/chmod_injection.dart';
 import 'support/file_transfer_crypto_pair.dart';
@@ -54,7 +54,7 @@ void main() {
   late Directory dir;
   late String dest;
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('intragram_streamer_abort_');
+    dir = Directory.systemTemp.createTempSync('lanbird_streamer_abort_');
     dest = '${dir.path}/in.part';
   });
   tearDown(() {

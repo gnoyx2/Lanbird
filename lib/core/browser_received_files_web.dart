@@ -38,7 +38,7 @@ extension type _SafeEstimate(JSObject _) implements JSObject {
 
 // Session-only browser store. Explicit download is the sole user persistence path.
 abstract final class BrowserReceivedFiles {
-  static const String tempDirName = 'intragram-recv-tmp';
+  static const String tempDirName = 'lanbird-recv-tmp';
 
   static final _files = <String, _BrowserFileEntry>{};
   // 일회성 다운로드 사본을 지우는 타이머 (clear가 사본을 먼저 지우면 같이 멈춤)

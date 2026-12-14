@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/file_streamer.dart'
+import 'package:lanbird/network/file_streamer.dart'
     show TransferCleanupException;
-import 'package:intragram/network/registry/outgoing_transfers.dart';
+import 'package:lanbird/network/registry/outgoing_transfers.dart';
 
 import 'support/mobile_source_rig.dart';
 

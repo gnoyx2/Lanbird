@@ -3,11 +3,11 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/handshake_pair.dart';
 import 'support/test_identities.dart';
@@ -106,7 +106,7 @@ void main() {
   });
 
   test('retrying a failed message on a live link keeps its id', () async {
-    final tmp = Directory.systemTemp.createTempSync('intragram_unacked');
+    final tmp = Directory.systemTemp.createTempSync('lanbird_unacked');
     final store = InMemoryStore();
     final registry = LinkRegistry(
       store: store,

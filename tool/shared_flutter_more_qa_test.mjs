@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const root = path.resolve(process.env.SHARED_WEB_BUILD_DIR || fileURLToPath(new URL('../build/web/', import.meta.url)));
-const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-more-qa-'));
+const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-more-qa-'));
 await mkdir(output, { recursive: true });
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
 const server = createServer(async (req, res) => {
@@ -31,7 +31,7 @@ const dump = async (page, name) => {
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const button = (page, name) => page.getByRole('button', { name: new RegExp(`^${esc(name)}(?: ${esc(name)})?$`) });
 const fill = async (page, field, value) => { await field.focus(); await page.waitForTimeout(150); await page.keyboard.press('ControlOrMeta+A'); await page.keyboard.insertText(value); await page.waitForTimeout(100); };
-const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('IGW1.')); return v; };
+const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('LBW1.')); return v; };
 const message = (page, text) => page.getByLabel(text, { exact: false });
 const composer = page => page.getByRole('textbox', { name: 'Message', exact: true });
 const send = async (page, text) => { await page.bringToFront(); await fill(page, composer(page), text); await page.keyboard.press('Enter'); };
@@ -50,7 +50,7 @@ async function open(name) {
   await page.goto(origin + '/?lang=en');
   await page.locator('flt-semantics-placeholder').waitFor();
   await page.locator('flt-semantics-placeholder').evaluate(el => el.click());
-  await page.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await page.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   await page.locator('#app-loading').waitFor({ state: 'detached' });
   return page;
 }
@@ -188,7 +188,7 @@ try {
   const one = Buffer.from('first file\n'), two = Buffer.from('second file 두번째\n');
   const [multi] = await Promise.all([b.waitForEvent('filechooser'), button(b, 'Send a file').last().click()]);
   await multi.setFiles([{ name: 'multi-1.txt', mimeType: 'text/plain', buffer: one }, { name: 'multi-2.txt', mimeType: 'text/plain', buffer: two }]);
-  // Both offers are visible at once (one batch, as in native v7): Accept all takes them together.
+  // Both offers are visible at once (one batch, as in native v8): Accept all takes them together.
   await a.bringToFront();
   await a.getByRole('group', { name: /multi-2\.txt/ }).waitFor();
   await a.getByRole('group', { name: /multi-1\.txt/ }).getByRole('button', { name: 'Accept all (2)', exact: true }).click();
@@ -269,7 +269,7 @@ try {
   await b.getByText('Wrong PIN', { exact: true }).waitFor();
   await fill(b, b.getByLabel('PIN', { exact: true }), 'secondpin2');
   await button(b, 'Unlock').click();
-  await b.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await b.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   await button(b, 'More').first().click();
   await b.getByRole('menuitem', { name: 'Settings', exact: true }).click();
   await b.getByRole('button', { name: /^PIN-protect the saved file/ }).click();
@@ -279,13 +279,13 @@ try {
   await b.reload();
   await b.locator('flt-semantics-placeholder').waitFor();
   await b.locator('flt-semantics-placeholder').evaluate(el => el.click());
-  await b.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await b.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   assert.equal(await b.getByText('Locked vault', { exact: true }).count(), 0);
   console.log('more QA: vault PIN set, changed (old PIN rejected after reload), removed (no lock after reload)');
 
   // Files a closed tab received into OPFS are removed when the app starts again in that profile.
   const opfsFiles = page => page.evaluate(async () => {
-    let tmp; try { tmp = await (await navigator.storage.getDirectory()).getDirectoryHandle('intragram-recv-tmp'); } catch { return []; }
+    let tmp; try { tmp = await (await navigator.storage.getDirectory()).getDirectoryHandle('lanbird-recv-tmp'); } catch { return []; }
     const files = [];
     for await (const [name, handle] of tmp.entries()) {
       if (handle.kind !== 'directory') { files.push(name); continue; }
@@ -303,7 +303,7 @@ try {
   await reopened.goto(origin + '/?lang=en');
   await reopened.locator('flt-semantics-placeholder').waitFor();
   await reopened.locator('flt-semantics-placeholder').evaluate(el => el.click());
-  await reopened.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await reopened.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   for (let i = 0; i < 50 && (await opfsFiles(reopened)).length; i++) await reopened.waitForTimeout(100);
   assert.deepEqual(await opfsFiles(reopened), []);
   console.log('more QA: received files a closed tab left in OPFS are removed when the app starts again');

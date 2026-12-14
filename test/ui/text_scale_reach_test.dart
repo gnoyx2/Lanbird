@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/home/home_screen.dart';
-import 'package:intragram/features/search/search_screen.dart';
-import 'package:intragram/widgets/press_scale.dart';
+import 'package:lanbird/features/home/home_screen.dart';
+import 'package:lanbird/features/search/search_screen.dart';
+import 'package:lanbird/widgets/press_scale.dart';
 
 import '_harness.dart';
 

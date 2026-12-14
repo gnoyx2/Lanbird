@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/desktop_time_format.dart';
+import 'package:lanbird/core/desktop_time_format.dart';
 
 void main() {
   test('reads the Windows short time pattern for 12 or 24 hour clocks', () {

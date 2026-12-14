@@ -2,11 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:intragram/audit/merkle.dart';
-import 'package:intragram/audit/signing.dart' show randomBytes;
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/protocol.dart'
-    show wireBytes, wireId, wireInt;
+import 'package:lanbird/audit/merkle.dart';
+import 'package:lanbird/audit/signing.dart' show randomBytes;
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/protocol.dart' show wireBytes, wireId, wireInt;
 import 'room_integrity/author_event.dart';
 
 export 'room_integrity/author_event.dart';

@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/constants.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/constants.dart';
 
 import 'test_identities.dart';
 

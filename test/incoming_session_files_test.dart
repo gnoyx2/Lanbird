@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
-import 'package:intragram/network/registry/incoming_path_resolver.dart';
-import 'package:intragram/network/registry/incoming_session_files.dart';
+import 'package:lanbird/network/registry/incoming_path_resolver.dart';
+import 'package:lanbird/network/registry/incoming_session_files.dart';
 
 void main() {
   late Directory dir;
@@ -19,8 +19,8 @@ void main() {
     if (dir.existsSync()) dir.deleteSync(recursive: true);
   });
 
-  test('sweep deletes only .intragram-*.part files', () async {
-    File(p.join(dir.path, '.intragram-a-b.part')).writeAsStringSync('x');
+  test('sweep deletes only .lanbird-*.part files', () async {
+    File(p.join(dir.path, '.lanbird-a-b.part')).writeAsStringSync('x');
     final keep = File(p.join(dir.path, 'photo.part'))..writeAsStringSync('x');
     final keep2 = File(p.join(dir.path, 'doc.txt'))..writeAsStringSync('x');
 

@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/store/vault.dart';
 
 import 'support/vault_snapshot.dart';
 
@@ -45,7 +45,7 @@ void main() {
   late File file;
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('intragram_vault_race');
+    dir = Directory.systemTemp.createTempSync('lanbird_vault_race');
     file = File('${dir.path}/vault.json');
   });
 

@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/peer_code.dart';
-import 'package:intragram/core/qr_decode.dart';
+import 'package:lanbird/core/peer_code.dart';
+import 'package:lanbird/core/qr_decode.dart';
 
 import 'support/qr_frames.dart';
 

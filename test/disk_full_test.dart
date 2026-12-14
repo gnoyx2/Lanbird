@@ -2,12 +2,12 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/free_space.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/file_streamer.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/free_space.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/file_streamer.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/link_registry_fixtures.dart';
 
@@ -50,7 +50,7 @@ void main() {
   test('an offer larger than the free space fails before any byte is '
       'written', () async {
     final store = InMemoryStore()..upsertConversation(conv('c1'));
-    final tmp = Directory.systemTemp.createTempSync('intragram_full');
+    final tmp = Directory.systemTemp.createTempSync('lanbird_full');
     final registry = LinkRegistry(
       store: store,
       crypto: CryptoEngine(),

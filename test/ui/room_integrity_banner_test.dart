@@ -3,9 +3,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/features/chat/widgets/room_integrity_banner.dart';
-import 'package:intragram/network/protocol.dart';
-import 'package:intragram/network/room_integrity.dart';
+import 'package:lanbird/features/chat/widgets/room_integrity_banner.dart';
+import 'package:lanbird/network/protocol.dart';
+import 'package:lanbird/network/room_integrity.dart';
 
 import '../support/test_identities.dart';
 

@@ -52,10 +52,7 @@ Future<void> main() async {
   _installShutdownScrub(container);
 
   runApp(
-    UncontrolledProviderScope(
-      container: container,
-      child: const IntragramApp(),
-    ),
+    UncontrolledProviderScope(container: container, child: const LanbirdApp()),
   );
 }
 

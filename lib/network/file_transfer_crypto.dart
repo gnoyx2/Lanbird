@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'dart:math' show min;
 import 'dart:typed_data';
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/network/file_chunks.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/network/file_chunks.dart';
 
 part 'file_transfer_decrypt.dart';
 

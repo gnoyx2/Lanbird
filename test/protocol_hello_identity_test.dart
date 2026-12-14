@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/network/protocol.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/network/protocol.dart';
 
 // hello가 밝힌 신원(peerId·alias)은 방 프레임에 그대로 실림: 형식이 틀리거나 너무 길면
 // 다른 멤버의 엄격 파서가 방 명단/입장 프레임 전체를 거부하게 되므로 hello 단계에서 거름

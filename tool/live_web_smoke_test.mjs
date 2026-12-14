@@ -1,5 +1,5 @@
 // Smoke test of the deployed web app (no deployment, read-only against the public site).
-// WEB_BASE_URL is the landing page, for example https://gnoyx2.github.io/Intragram/ . Two isolated
+// WEB_BASE_URL is the landing page, for example https://gnoyx2.github.io/Lanbird/ . Two isolated
 // Chromium contexts connect through the public page: codes, security code, text both ways, a file each
 // way byte-exact, a reload. Every request must stay on the site's origin; no console error, no 4xx/5xx.
 import assert from 'node:assert/strict';
@@ -10,16 +10,16 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
-const base = new URL(process.env.WEB_BASE_URL || 'https://gnoyx2.github.io/Intragram/');
+const base = new URL(process.env.WEB_BASE_URL || 'https://gnoyx2.github.io/Lanbird/');
 assert.ok(base.pathname.endsWith('/'), 'WEB_BASE_URL must end with /');
-const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-live-smoke-'));
+const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-live-smoke-'));
 await mkdir(output, { recursive: true });
 const errors = [], failures = [], foreign = [];
 const sha = b => createHash('sha256').update(b).digest('hex');
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const button = (page, name) => page.getByRole('button', { name: new RegExp(`^${esc(name)}(?: ${esc(name)})?$`) });
 const fill = async (page, field, value) => { await field.focus(); await page.waitForTimeout(150); await page.keyboard.press('ControlOrMeta+A'); await page.keyboard.insertText(value); await page.waitForTimeout(100); };
-const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('IGW1.')); return v; };
+const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('LBW1.')); return v; };
 const message = (page, text) => page.getByLabel(text, { exact: false });
 const composer = page => page.getByRole('textbox', { name: 'Message', exact: true });
 const send = async (page, text) => { await page.bringToFront(); await fill(page, composer(page), text); await page.keyboard.press('Enter'); };
@@ -50,7 +50,7 @@ async function context(name) {
 async function ready(page) {
   await page.locator('flt-semantics-placeholder').waitFor({ timeout: 60000 });
   await page.locator('flt-semantics-placeholder').evaluate(el => el.click());
-  await page.getByRole('heading', { name: /^Intragram/ }).waitFor({ timeout: 60000 });
+  await page.getByRole('heading', { name: /^Lanbird/ }).waitFor({ timeout: 60000 });
   await page.locator('#app-loading').waitFor({ state: 'detached' });
 }
 async function link(host, guest) {
@@ -106,7 +106,7 @@ try {
     await button(page, 'They match').click();
   }
   for (const page of [a, b]) await button(page, 'Security code verified').waitFor();
-  log('two browsers connected with IGW1 codes and confirmed the security code');
+  log('two browsers connected with LBW1 codes and confirmed the security code');
 
   await send(a, '공개 주소 확인 👋 from A');
   await b.bringToFront(); await message(b, '공개 주소 확인 👋 from A').first().waitFor();

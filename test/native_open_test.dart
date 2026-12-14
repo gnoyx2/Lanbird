@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:intragram/core/native_open.dart';
+import 'package:lanbird/core/native_open.dart';
 
 void main() {
   group('NativeOpen.open on Windows', () {
@@ -14,7 +14,7 @@ void main() {
     previousOverride;
 
     setUp(() {
-      dir = Directory.systemTemp.createTempSync('ig_native_open_');
+      dir = Directory.systemTemp.createTempSync('lb_native_open_');
       previousOverride = NativeOpen.launchUrlOverride;
       debugDefaultTargetPlatformOverride = TargetPlatform.windows;
     });
@@ -64,7 +64,7 @@ void main() {
 
   // macOS: 자식 /usr/bin/open 대신 프로세스 안 NSWorkspace(url_launcher)로 엶
   test('macOS opens a received file in process, not through open(1)', () async {
-    final dir = Directory.systemTemp.createTempSync('ig_native_open_mac_');
+    final dir = Directory.systemTemp.createTempSync('lb_native_open_mac_');
     addTearDown(() => dir.deleteSync(recursive: true));
     final previous = NativeOpen.launchUrlOverride;
     addTearDown(() => NativeOpen.launchUrlOverride = previous);

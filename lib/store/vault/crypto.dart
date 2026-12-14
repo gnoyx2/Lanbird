@@ -142,6 +142,8 @@ extension _VaultCrypto on Vault {
 }
 
 const int _kDchkVersion = 2;
+// 이미 저장된 금고의 비상 PIN 확인값이 이 문자열로 만들어져 있음. 비상 PIN 없이는 새 값으로 옮길 수 없어서
+// 1.0.3까지의 앱 이름(Intragram)을 그대로 둠
 const String _kDchkInfo = 'intragram/vault/dchk/v2';
 
 // 봉인 키와 같은 PBKDF2 출력을 dchk에 그대로 쓰면 안 됨. 진짜 PIN이 duress PIN과 같아지는 순간

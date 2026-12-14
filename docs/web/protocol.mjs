@@ -63,13 +63,13 @@ export function encodeDescription(description) {
   const clean = validateDescription({ type: description.type, sdp }, description.type);
   const bytes = encoder.encode(JSON.stringify({ v: 1, ...clean }));
   const base64 = btoa(Array.from(bytes, b => String.fromCharCode(b)).join(''));
-  return 'IGW1.' + base64.replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+  return 'LBW1.' + base64.replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 }
 
 export function decodeCode(raw, expectedType) {
   if (typeof raw !== 'string' || raw.length > MAX_CODE_CHARS) throw problem('invalid-code');
   const code = raw.trim();
-  if (!/^IGW1\.[a-z\d_-]+$/i.test(code)) throw problem('invalid-code');
+  if (!/^LBW1\.[a-z\d_-]+$/i.test(code)) throw problem('invalid-code');
   let data;
   try {
     const text = atob(code.slice(5).replaceAll('-', '+').replaceAll('_', '/'));
@@ -148,7 +148,7 @@ export function validateControl(c, maxTextBytes = MAX_TEXT_BYTES) {
     case 'identity': case 'attestation': case 'org-credential': validateEvidenceControl(c); break;
     case 'native-room': {
       // Opaque native capability/room frames are ignored by the HTML fallback.
-      // Native Flutter peers validate their signed v7 contents separately.
+      // Native Flutter peers validate their signed v8 contents separately.
       const frame = c.frame;
       if (!frame || typeof frame !== 'object' || Array.isArray(frame) || !['capabilities', 'msg', 'room_state'].includes(frame.k) ||
           frame.k === 'capabilities' && frame.v !== 1 ||

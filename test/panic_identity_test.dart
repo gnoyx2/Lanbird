@@ -3,14 +3,14 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/identity_store.dart';
-import 'package:intragram/core/voice_producer_registry.dart';
-import 'package:intragram/features/home/panic_sequence.dart';
-import 'package:intragram/network/peer_auth.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/store/in_memory_store.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/identity_store.dart';
+import 'package:lanbird/core/voice_producer_registry.dart';
+import 'package:lanbird/features/home/panic_sequence.dart';
+import 'package:lanbird/network/peer_auth.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/store/in_memory_store.dart';
 
 import 'support/panic_fakes.dart';
 import 'support/test_identities.dart';
@@ -27,7 +27,7 @@ void main() {
   late AppIdentity identity;
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('intragram_panic_id_');
+    dir = Directory.systemTemp.createTempSync('lanbird_panic_id_');
     steps = PanicSteps();
     store = InMemoryStore();
     identity = testIdentity('a');

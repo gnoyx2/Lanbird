@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import 'package:intragram/core/qr_decode.dart';
+import 'package:lanbird/core/qr_decode.dart';
 
 final class WebCameraUnavailable implements Exception {
   const WebCameraUnavailable({required this.denied});

@@ -14,7 +14,7 @@ extension _WebPeerEvidenceReceive on WebPeerEvidence {
             !await verifyEd25519(
               message: utf8.encode(
                 jsonEncode([
-                  'intragram/web-identity/v1',
+                  'lanbird/web-identity/v1',
                   _binding,
                   control['pk'],
                 ]),

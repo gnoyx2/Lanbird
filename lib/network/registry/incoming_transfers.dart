@@ -4,26 +4,26 @@ import 'dart:io';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path/path.dart' as p;
 
-import 'package:intragram/audit/content_commitment.dart' show sha256B64;
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/app_identity.dart' show peerIdOfKey;
-import 'package:intragram/core/free_space.dart';
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/core/path_safety.dart';
-import 'package:intragram/core/secure_bytes.dart'
+import 'package:lanbird/audit/content_commitment.dart' show sha256B64;
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/app_identity.dart' show peerIdOfKey;
+import 'package:lanbird/core/free_space.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/core/path_safety.dart';
+import 'package:lanbird/core/secure_bytes.dart'
     show SecureBytes, constantTimeEquals, generateSecureToken;
-import 'package:intragram/network/file_streamer.dart';
-import 'package:intragram/network/file_transfer_crypto.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/peer_auth.dart' show isSmallOrderKey;
-import 'package:intragram/network/protocol.dart' show wireBytes;
-import 'package:intragram/network/registry/incoming_path_resolver.dart';
-import 'package:intragram/network/registry/transfer_gate.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/file_streamer.dart';
+import 'package:lanbird/network/file_transfer_crypto.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/peer_auth.dart' show isSmallOrderKey;
+import 'package:lanbird/network/protocol.dart' show wireBytes;
+import 'package:lanbird/network/registry/incoming_path_resolver.dart';
+import 'package:lanbird/network/registry/transfer_gate.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
-export 'package:intragram/network/registry/incoming_path_resolver.dart';
+export 'package:lanbird/network/registry/incoming_path_resolver.dart';
 
 part 'incoming_transfers_accept.dart';
 part 'incoming_transfers_cleanup.dart';

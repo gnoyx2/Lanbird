@@ -3,20 +3,20 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/protocol.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/protocol.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/portal_guest.dart' show identity, kTestPortalToken;
 import 'support/test_identities.dart';
 
-// 프로토콜 v7(다이얼러 임시키 커밋-후-공개)은 v6 이하와 섞이지 않음: hello 단계에서 명시적으로
+// 프로토콜 v8(1.0.4에서 프로토콜 문자열 이름을 바꿈)은 v7 이하와 섞이지 않음: hello 단계에서 명시적으로
 // 거부하고 링크를 닫음. 브라우저 상수와의 일치는 tool/browser_guard_test.js가 봄
 void main() {
-  test('the wire protocol is v7', () => expect(kProtocolVersion, '7'));
+  test('the wire protocol is v8', () => expect(kProtocolVersion, '8'));
 
   Map<String, Object?> hello(String type, Object? version) => <String, Object?>{
     't': type,
@@ -30,7 +30,17 @@ void main() {
 
   group('a hello from another protocol version is a mismatch', () {
     for (final type in <String>['hello', 'web_hello']) {
-      for (final version in <Object?>['6', '5', '4', '3', '2', '8', '', null]) {
+      for (final version in <Object?>[
+        '7',
+        '6',
+        '5',
+        '4',
+        '3',
+        '2',
+        '9',
+        '',
+        null,
+      ]) {
         test('$type v=$version', () {
           final parsed = InboundOuter.parse(jsonEncode(hello(type, version)));
           expect(parsed, isA<VersionMismatchOuter>());

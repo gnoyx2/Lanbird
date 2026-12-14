@@ -5,9 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/peer_code.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/widgets/scanner_view.dart';
+import 'package:lanbird/core/peer_code.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/widgets/scanner_view.dart';
 
 import '../support/fake_camera_platform.dart';
 import '../support/qr_frames.dart';
@@ -35,7 +35,7 @@ void main() {
           body: ScannerView(
             onCode: (raw) {
               codes.add(raw);
-              return raw.startsWith('intragram://');
+              return raw.startsWith('lanbird://');
             },
             hint: 'hint',
             noCamera: en.t('scanScreen.noCamera'),

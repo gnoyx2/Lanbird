@@ -3,13 +3,13 @@ import 'dart:io' show FileSystemException;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/features/settings/pin_dialog.dart'
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/features/settings/pin_dialog.dart'
     show kPinInputFormatters;
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/illustration.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/illustration.dart';
 
 // 맞는 PIN이면 아카이브를 열어 RAM에 올린 뒤 통과시킴. 틀리면 다시 입력하거나 새로 시작함 (파일은 그대로 두고 빈 세션)
 class PinGateScreen extends ConsumerStatefulWidget {

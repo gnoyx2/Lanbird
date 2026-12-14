@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/peer_code.dart';
+import 'package:lanbird/core/peer_code.dart';
 
 // 앱끼리 잇는 QR: 기기 코드와 포털 주소 둘 다 읽고, 실린 peerId로 연결 상대를 고정함
 void main() {
@@ -8,7 +8,7 @@ void main() {
 
   test('a device code round-trips with its identity', () {
     final code = deviceCode(host: '192.168.0.7', port: 7890, peerId: peerId);
-    expect(code, 'intragram://192.168.0.7:7890/$peerId');
+    expect(code, 'lanbird://192.168.0.7:7890/$peerId');
     expect(parsePeerCode(code), (
       host: '192.168.0.7',
       port: 7890,
@@ -31,14 +31,14 @@ void main() {
 
   group('codes that are refused', () {
     for (final bad in <String>[
-      'intragram://192.168.0.7:7890/NOT-HEX',
-      'intragram://192.168.0.7:7890/${peerId}00',
-      'intragram://192.168.0.7:7890/$peerId/extra',
-      'intragram://192.168.0.7/$peerId',
-      'intragram://8.8.8.8:7890/$peerId',
-      'intragram://router.local:7890/$peerId',
-      'intragram://user@192.168.0.7:7890/$peerId',
-      'intragram://192.168.0.7:7890/$peerId?x=1',
+      'lanbird://192.168.0.7:7890/NOT-HEX',
+      'lanbird://192.168.0.7:7890/${peerId}00',
+      'lanbird://192.168.0.7:7890/$peerId/extra',
+      'lanbird://192.168.0.7/$peerId',
+      'lanbird://8.8.8.8:7890/$peerId',
+      'lanbird://router.local:7890/$peerId',
+      'lanbird://user@192.168.0.7:7890/$peerId',
+      'lanbird://192.168.0.7:7890/$peerId?x=1',
       'http://10.0.0.4:7890#t=abc&p=short',
       'http://8.8.8.8:7890#t=abc&p=$peerId',
       'ftp://10.0.0.4:7890/$peerId',

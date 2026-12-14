@@ -1,7 +1,7 @@
 part of '../in_memory_store.dart';
 
-const String kMessageCommitDomain = 'intragram/message-commitment/v1';
-const String kCleanupCommitDomain = 'intragram/cleanup-commitment/v1';
+const String kMessageCommitDomain = 'lanbird/message-commitment/v1';
+const String kCleanupCommitDomain = 'lanbird/cleanup-commitment/v1';
 
 final RegExp _peerIdPattern = RegExp(r'^[0-9a-f]{32}$');
 

@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/web_chat_bridge.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/web_chat_bridge.dart';
 
 import 'support/web_chat_rig.dart';
 import 'support/web_invite_rig.dart';
@@ -47,7 +47,7 @@ void main() {
     webInviteCooldown = wait;
     final r = await rig();
 
-    expect(await invite(r.link, 'IGW1.not-an-invitation'), isNull);
+    expect(await invite(r.link, 'LBW1.not-an-invitation'), isNull);
     final attempts = r.victim.connections.length;
     final offer = await r.other.bridge.createInvitation();
     expect(await invite(r.link, offer.code), isNull);

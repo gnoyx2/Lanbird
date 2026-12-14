@@ -21,7 +21,7 @@ void main() {
       'android/app/src/main/AndroidManifest.xml',
     ).readAsStringSync();
     final service = File(
-      'android/app/src/main/kotlin/com/yonghun0310/intragram/'
+      'android/app/src/main/kotlin/com/yonghun0310/lanbird/'
       'ConnectionService.kt',
     ).readAsStringSync();
 
@@ -78,7 +78,7 @@ void main() {
         'android/app/src/main/AndroidManifest.xml',
       ).readAsStringSync();
       final activity = File(
-        'android/app/src/main/kotlin/com/yonghun0310/intragram/MainActivity.kt',
+        'android/app/src/main/kotlin/com/yonghun0310/lanbird/MainActivity.kt',
       ).readAsStringSync();
       expect(manifest, contains('android.permission.ACCESS_LOCAL_NETWORK'));
       expect(manifest, contains('android:resizeableActivity="true"'));
@@ -113,7 +113,7 @@ void main() {
   // 백그라운드 연결 알림: 문구는 리소스(한국어 포함), small icon은 흰 실루엣
   test('the connection notification is localized and uses the status icon', () {
     final service = File(
-      'android/app/src/main/kotlin/com/yonghun0310/intragram/'
+      'android/app/src/main/kotlin/com/yonghun0310/lanbird/'
       'ConnectionService.kt',
     ).readAsStringSync();
     final names = RegExp(r'<string name="(\w+)"');
@@ -126,10 +126,10 @@ void main() {
     for (final key in en) {
       expect(service, contains('R.string.$key'));
     }
-    expect(service, contains('setSmallIcon(R.drawable.ic_stat_intragram)'));
+    expect(service, contains('setSmallIcon(R.drawable.ic_stat_lanbird)'));
     expect(
       File('lib/core/notifications.dart').readAsStringSync(),
-      contains("'@drawable/ic_stat_intragram'"),
+      contains("'@drawable/ic_stat_lanbird'"),
     );
   });
 }

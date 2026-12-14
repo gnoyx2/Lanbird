@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/features/chat/open_chat.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
-import 'package:intragram/widgets/completed_dialog.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/features/chat/open_chat.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/widgets/completed_dialog.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import 'package:intragram/core/qr_image.dart';
+import 'package:lanbird/core/qr_image.dart';
 
 part 'web_connection_fields.dart';
 
@@ -43,7 +43,7 @@ class WebConnectionDialog extends ConsumerStatefulWidget {
   });
   final String? conversationId;
   final String? invitation;
-  // 이 v7 대화의 앱 상대를 새 WebRTC 방으로 데려옴 (브라우저의 응답 코드를 받아 연결을 시작하면 바로 자동 초대)
+  // 이 v8 대화의 앱 상대를 새 WebRTC 방으로 데려옴 (브라우저의 응답 코드를 받아 연결을 시작하면 바로 자동 초대)
   final String? moveFrom;
   @override
   ConsumerState<WebConnectionDialog> createState() => _WebConnectionState();

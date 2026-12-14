@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/local_server.dart';
-import 'package:intragram/store/in_memory_store.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/local_server.dart';
+import 'package:lanbird/store/in_memory_store.dart';
 
 // 인증 전 소켓이 거대한 메시지 하나로 메모리를 채우지 못함: 서버가 다 모으기 전에 끊음
 void main() {

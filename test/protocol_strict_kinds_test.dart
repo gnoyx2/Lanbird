@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/protocol.dart';
+import 'package:lanbird/network/protocol.dart';
 
 // 잘못된 숫자/필수 필드는 0/빈 문자열로 "정상 프레임"을 만들지 않고 MalformedInner로
 // 명시적으로 거부됨. 파서는 어떤 입력에도 던지지 않음

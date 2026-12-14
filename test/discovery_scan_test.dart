@@ -6,8 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/discovery_engine.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/discovery_engine.dart';
 
 // isRunning은 provider state 밖이라 스캔이 죽거나 살아날 때 홈이 다시 읽도록 알려야 함
 void main() {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/protocol.dart';
+import 'package:lanbird/network/protocol.dart';
 
 void main() {
   test('file_offer keeps mime only when present', () {

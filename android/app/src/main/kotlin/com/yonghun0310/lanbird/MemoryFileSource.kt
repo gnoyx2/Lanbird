@@ -1,4 +1,4 @@
-package com.yonghun0310.intragram
+package com.yonghun0310.lanbird
 
 import android.app.Activity
 import android.content.Intent
@@ -14,7 +14,7 @@ import java.io.InputStream
 import java.util.UUID
 import java.util.concurrent.Executors
 
-// intragram/file_source 채널: 모바일 문서·사진 선택을 캐시 사본 없이 RAM으로 흘려 넘김.
+// lanbird/file_source 채널: 모바일 문서·사진 선택을 캐시 사본 없이 RAM으로 흘려 넘김.
 // ACTION_OPEN_DOCUMENT + ContentResolver.openInputStream이라 앱 캐시 폴더를 아예 안 거침.
 // URI·권한은 프로세스 RAM에만 두고 persistable permission은 안 씀 (이번 세션 첨부용이라 프로세스가 사는 동안이면 충분)
 // 계약: pick(imagesOnly) -> [{id,name,size}], open(sourceId) -> readerId, read(readerId, maxBytes) -> bytes|null(EOF),
@@ -221,7 +221,7 @@ class MemoryFileSource(private val activity: Activity, messenger: BinaryMessenge
     }
 
     companion object {
-        private const val CHANNEL_NAME = "intragram/file_source"
+        private const val CHANNEL_NAME = "lanbird/file_source"
         private const val REQUEST_CODE = 61319
         private const val DEFAULT_CHUNK_BYTES = 256 * 1024
     }

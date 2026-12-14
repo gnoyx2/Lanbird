@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/target_platform.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/core/target_platform.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 // 카메라 촬영은 없음: image_picker 카메라는 앱 캐시에 파일을 써서 제로 디스크와 안 맞음 (사진첩 선택으로 대신함)
 enum AttachChoice { photoLibrary, file }

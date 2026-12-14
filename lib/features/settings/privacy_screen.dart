@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/readable_list.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/readable_list.dart';
 
 // 개인정보 처리 방침. 스토어 심사가 요구하는 앱 안 방침이라 인터넷 링크 없이 로컬 문구로 보여 줌
 // 저장소의 PRIVACY.md와 같은 내용 (test/ui/privacy_screen_test.dart가 두 쪽을 맞춰 봄)

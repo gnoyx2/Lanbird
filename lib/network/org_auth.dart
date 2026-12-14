@@ -7,9 +7,9 @@ import 'package:cryptography/dart.dart' show DartSha256;
 import 'package:flutter/foundation.dart' show ChangeNotifier;
 import 'package:meta/meta.dart';
 
-import 'package:intragram/audit/signing.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/protocol.dart'
+import 'package:lanbird/audit/signing.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/protocol.dart'
     show wireBytes, wireId, wireInt, wireText;
 
 part 'org_auth/trust_bundle.dart';
@@ -19,7 +19,7 @@ part 'org_auth/status_book.dart';
 // 오프라인 조직 자격: 발급기관이 '이 실행의 신원 공개키는 이 기관·부서·역할'이라고 서명한 짧은 위임 증명.
 // 신원 키가 실행마다 바뀌어서 자격도 그 실행 키에만 묶이고(저장 안 함), hello 평문엔 절대 안 실림.
 // 암호 링크가 선 뒤 org_cred 프레임으로만 오가고 SAS 확인(Conversation.verified)과는 따로 저장됨
-const String kOrgCredentialDomain = 'intragram/org-credential/v1';
+const String kOrgCredentialDomain = 'lanbird/org-credential/v1';
 
 final RegExp _labelPattern = RegExp(r'^[a-z0-9][a-z0-9/:._-]{0,63}$');
 final RegExp _datePattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');

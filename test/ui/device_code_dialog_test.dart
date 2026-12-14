@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import 'package:intragram/features/home/widgets/device_code_dialog.dart';
+import 'package:lanbird/features/home/widgets/device_code_dialog.dart';
 
 void main() {
   const peerId = '0123456789abcdef0123456789abcdef';

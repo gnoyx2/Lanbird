@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/constants.dart' show kMaxThumbBytes;
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/constants.dart' show kMaxThumbBytes;
+import 'package:lanbird/store/models.dart';
 
 import 'support/member_room_rig.dart';
 

@@ -1,16 +1,16 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/peer_avatar.dart';
-import 'package:intragram/features/portal/web_connection_dialog.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/peer_avatar.dart';
+import 'package:lanbird/features/portal/web_connection_dialog.dart';
 import 'device_code_dialog.dart';
 import 'rename_identity_dialog.dart';
 import 'wifi_info_dialog.dart';

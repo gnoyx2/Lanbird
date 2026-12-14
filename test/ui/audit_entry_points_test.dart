@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/audit/anchor_bundle.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/features/chat/widgets/chat_app_bar.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/store/in_memory_store.dart';
+import 'package:lanbird/audit/anchor_bundle.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/features/chat/widgets/chat_app_bar.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/store/in_memory_store.dart';
 
 import '../support/in_memory_store_fixtures.dart';
 import '../support/test_identities.dart';
@@ -38,19 +38,18 @@ void main() {
     String? clipboard;
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    messenger.setMockMethodCallHandler(
-      const MethodChannel('intragram/privacy'),
-      (call) async {
-        if (call.method == 'copySensitive') {
-          clipboard = call.arguments as String;
-        }
-        return null;
-      },
-    );
+    messenger.setMockMethodCallHandler(const MethodChannel('lanbird/privacy'), (
+      call,
+    ) async {
+      if (call.method == 'copySensitive') {
+        clipboard = call.arguments as String;
+      }
+      return null;
+    });
     addTearDown(() async {
       await OsPrivacy.clearClipboard();
       messenger.setMockMethodCallHandler(
-        const MethodChannel('intragram/privacy'),
+        const MethodChannel('lanbird/privacy'),
         null,
       );
     });

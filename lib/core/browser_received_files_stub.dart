@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 abstract final class BrowserReceivedFiles {
-  static const String tempDirName = 'intragram-recv-tmp';
+  static const String tempDirName = 'lanbird-recv-tmp';
 
   static String put(String name, Uint8List bytes) =>
       throw UnsupportedError('Browser file store is unavailable');

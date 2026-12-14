@@ -3,13 +3,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/home/widgets/conversation_tile.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/app_theme.dart';
+import 'package:lanbird/features/home/widgets/conversation_tile.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/app_theme.dart';
 
 import 'support/handshake_pair.dart';
 import 'support/link_registry_fixtures.dart' show identity;
@@ -22,7 +22,7 @@ import 'ui/_harness.dart' as ui;
 void main() {
   test('the host moves checked 1:1 trust into the member slot', () async {
     final store = InMemoryStore();
-    final tmp = Directory.systemTemp.createTempSync('intragram_trust');
+    final tmp = Directory.systemTemp.createTempSync('lanbird_trust');
     final registry = LinkRegistry(
       store: store,
       crypto: CryptoEngine(),

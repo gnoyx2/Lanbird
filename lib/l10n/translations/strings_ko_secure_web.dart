@@ -31,7 +31,7 @@ const Map<String, String> kStringsKoSecureWeb = {
   "secureWeb.legacyTitle": "이전 게스트 포털 · 암호화되지 않음",
   "secureWeb.legacyBody": "호환용 HTTP 포털입니다. 암호화 연결은 위 버튼을 사용하세요.",
   "secureWeb.body":
-      "웹에서 Intragram을 열고 초대·응답 코드를 교환하세요. 메시지와 파일은 WebRTC로 암호화됩니다. 외부 연결 서버는 사용하지 않습니다.",
+      "웹에서 Lanbird를 열고 초대·응답 코드를 교환하세요. 메시지와 파일은 WebRTC로 암호화됩니다. 외부 연결 서버는 사용하지 않습니다.",
   "secureWeb.create": "새 연결 만들기",
   "secureWeb.join": "코드로 참여",
   "secureWeb.makeInvite": "초대 코드 만들기",
@@ -44,7 +44,7 @@ const Map<String, String> kStringsKoSecureWeb = {
   "secureWeb.connect": "연결하기",
   "secureWeb.copyCode": "코드 복사",
   "secureWeb.copied": "연결 코드를 복사했습니다.",
-  "secureWeb.error.invalid-code": "올바른 IGW1 초대·응답 코드 전체를 입력하세요.",
+  "secureWeb.error.invalid-code": "올바른 LBW1 초대·응답 코드 전체를 입력하세요.",
   "secureWeb.error.session-in-use": "현재 연결을 끝내고 다시 시도하세요.",
   "secureWeb.error.session-closed": "연결이 종료되었습니다. 새 코드를 교환하세요.",
   "secureWeb.error.connection-failed": "연결이 끊겼습니다. 네트워크를 확인하세요.",

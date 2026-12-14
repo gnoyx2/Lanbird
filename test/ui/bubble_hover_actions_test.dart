@@ -3,8 +3,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/message_bubble.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/features/chat/message_bubble.dart';
+import 'package:lanbird/store/models.dart';
 
 import '_harness.dart';
 

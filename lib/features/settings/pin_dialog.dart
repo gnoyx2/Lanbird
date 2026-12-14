@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
 
 import 'pin_field.dart';
 

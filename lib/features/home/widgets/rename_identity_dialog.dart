@@ -1,10 +1,10 @@
-import 'package:intragram/widgets/field_name.dart';
+import 'package:lanbird/widgets/field_name.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
 
 // 확정하면 (alias, save)를 pop. alias가 빈 문자열이면 호출부가 랜덤으로 리셋하라는 신호, 취소하면 null
 class RenameIdentityDialog extends StatefulWidget {

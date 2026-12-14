@@ -1,8 +1,8 @@
 // SAS를 QR로 찍어 대조함. 같은 방 카메라라는 채널이 소리 내어 읽기와 강도가 같음(6자리 ≈ 20비트).
-// intragram-sas: 접두사로 프레임에 우연히 든 다른 QR(포털 주소 등)을 SAS로 착각 안 함
+// lanbird-sas: 접두사로 프레임에 우연히 든 다른 QR(포털 주소 등)을 SAS로 착각 안 함
 library;
 
-const String _sasQrPrefix = 'intragram-sas:';
+const String _sasQrPrefix = 'lanbird-sas:';
 
 String encodeSasQr(String sasDigits) => '$_sasQrPrefix$sasDigits';
 

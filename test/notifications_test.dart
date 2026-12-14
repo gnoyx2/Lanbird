@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_navigator.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/notifications.dart';
-import 'package:intragram/l10n/locale_controller.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/app_navigator.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/notifications.dart';
+import 'package:lanbird/l10n/locale_controller.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 // 언어를 영어로 고정: 실제 시스템 로케일에 좌우되면 한국어 로케일 머신에서
 // body/title 기대값이 깨짐 (제네릭 알림 문구가 언어를 탐)
@@ -93,7 +93,7 @@ void main() {
     expect(fake.calls, hasLength(1));
     // 발신자 alias도 메시지 본문도 절대 안 실림: 항상 이 제네릭 문구뿐
     expect(fake.calls.single.body, 'New message');
-    expect(fake.calls.single.title, 'Intragram');
+    expect(fake.calls.single.title, 'Lanbird');
     // Android 알림 설정 화면의 채널 이름도 앱 언어 문구
     expect(fake.channels.single, 'Messages');
   });

@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/features/chat/transfer_tile.dart';
-import 'package:intragram/features/chat/widgets/org_credential_badge.dart';
-import 'package:intragram/features/chat/widgets/room_member_list_dialog.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/features/chat/audit/audit_bundle_exchange.dart';
-import 'package:intragram/features/chat/audit_proof_sheet.dart';
-import 'package:intragram/l10n/strings.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/features/chat/transfer_tile.dart';
+import 'package:lanbird/features/chat/widgets/org_credential_badge.dart';
+import 'package:lanbird/features/chat/widgets/room_member_list_dialog.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/features/chat/audit/audit_bundle_exchange.dart';
+import 'package:lanbird/features/chat/audit_proof_sheet.dart';
+import 'package:lanbird/l10n/strings.dart';
 
 import '../support/test_identities.dart';
 import '_harness.dart';

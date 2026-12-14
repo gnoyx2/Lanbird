@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 
-import 'package:intragram/core/constants.dart';
+import 'package:lanbird/core/constants.dart';
 
 part 'mobile_file_source/stream.dart';
 
-// intragram/file_source 채널(Android MemoryFileSource.kt, iOS MemoryFileSource.swift)의 Dart 쪽. 캐시 복사 없이 스트리밍함.
+// lanbird/file_source 채널(Android MemoryFileSource.kt, iOS MemoryFileSource.swift)의 Dart 쪽. 캐시 복사 없이 스트리밍함.
 // 데스크톱은 채널이 없어 FilePicker 경로를 씀
 final class MobileFileSource {
   MobileFileSource._(this.id, this.name, this.size, this._issuedIn);
@@ -20,7 +20,7 @@ final class MobileFileSource {
 
   static int _generation = 0;
 
-  static const MethodChannel _channel = MethodChannel('intragram/file_source');
+  static const MethodChannel _channel = MethodChannel('lanbird/file_source');
 
   Future<void>? _releasing;
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/features/home/widgets/firewall_banner.dart';
+import 'package:lanbird/features/home/widgets/firewall_banner.dart';
 
 import '_harness.dart';
 

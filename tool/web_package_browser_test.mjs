@@ -26,7 +26,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 let browser;
 const requests = [], errors = [], failures = [];
 // A normal disk profile, not an incognito context: Chrome then also fetches the web app manifest.
-const profile = await mkdtemp(path.join(tmpdir(), 'intragram-package-profile-'));
+const profile = await mkdtemp(path.join(tmpdir(), 'lanbird-package-profile-'));
 try {
   browser = await chromium.launchPersistentContext(profile, { executablePath: process.env.CHROME_PATH, headless: true, viewport: { width: 1440, height: 1000 } });
   const page = browser.pages()[0] ?? await browser.newPage();
@@ -45,7 +45,7 @@ try {
     await page.locator('#app-loading').waitFor({ state: 'detached' });
     assert.ok((await page.locator('body').ariaSnapshot()).includes('앱·웹 암호화 연결'));
     await page.getByRole('button', { name: /^취소/ }).click();
-    await page.getByRole('heading', { name: /^Intragram/ }).waitFor();
+    await page.getByRole('heading', { name: /^Lanbird/ }).waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
     assert.ok((await page.locator('body').ariaSnapshot()).includes('암호화'));
   };

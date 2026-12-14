@@ -7,7 +7,7 @@ final Object chmodInjectionSkip = _probe();
 
 Object _probe() {
   if (Platform.isWindows) return 'chmod-based failure injection';
-  final dir = Directory.systemTemp.createTempSync('intragram_chmod_probe_');
+  final dir = Directory.systemTemp.createTempSync('lanbird_chmod_probe_');
   final locked = File('${dir.path}/locked')..writeAsStringSync('x');
   try {
     Process.runSync('chmod', ['000', locked.path]);

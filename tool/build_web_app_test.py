@@ -9,7 +9,7 @@ import tempfile
 
 
 SCRIPT = Path(__file__).with_name("build_web_app.sh")
-with tempfile.TemporaryDirectory(prefix="intragram-web-package-") as temporary:
+with tempfile.TemporaryDirectory(prefix="lanbird-web-package-") as temporary:
     root = Path(temporary).resolve()
     (root / "tool").mkdir()
     (root / "docs/web").mkdir(parents=True)
@@ -33,7 +33,7 @@ printf '%s' 'fixture' > "$output/canvaskit/canvaskit.js"
 """)
     flutter.chmod(0o755)
 
-    def run(base="/Intragram/web/app/", **variables):
+    def run(base="/Lanbird/web/app/", **variables):
         return subprocess.run(
             ["bash", "tool/build_web_app.sh", base], cwd=root,
             env={**os.environ, "PATH": f"{root / 'bin'}:{os.environ['PATH']}",
@@ -51,7 +51,7 @@ printf '%s' 'fixture' > "$output/canvaskit/canvaskit.js"
     assert run().returncode != 0
     assert (destination / "keep.txt").read_text() == "unmanaged"
     assert not (root / "flutter-args.txt").exists()
-    (destination / ".intragram-web-build").write_text("previous build")
+    (destination / ".lanbird-web-build").write_text("previous build")
 
     assert run(FAIL_BUILD="1").returncode != 0
     assert (destination / "keep.txt").read_text() == "unmanaged"
@@ -62,11 +62,11 @@ printf '%s' 'fixture' > "$output/canvaskit/canvaskit.js"
     assert result.returncode == 0, result.stderr
     assert (destination / "main.dart.js").read_text() == "fixture"
     assert (destination / "canvaskit/canvaskit.js").exists()
-    assert (destination / ".intragram-web-build").exists()
+    assert (destination / ".lanbird-web-build").exists()
     assert not (destination / "keep.txt").exists()
     assert list((root / "build").glob("web-previous.*/app/keep.txt"))
     arguments = (root / "flutter-args.txt").read_text().splitlines()
-    for required in ["--release", "--no-pub", "--no-web-resources-cdn", "--no-source-maps", "lib/main_web.dart", "/Intragram/web/app/"]:
+    for required in ["--release", "--no-pub", "--no-web-resources-cdn", "--no-source-maps", "lib/main_web.dart", "/Lanbird/web/app/"]:
         assert required in arguments, required
     assert arguments[arguments.index("--output") + 1] == str(root / "build/custom-web")
 

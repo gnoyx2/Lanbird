@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/capped_socket.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/capped_socket.dart';
+import 'package:lanbird/store/models.dart';
 
 // 웹소켓 메시지가 다 모이기 전에, 마지막 메시지 뒤로 들어온 바이트가 상한을 넘으면 소켓을 끊음
 // (dart:io는 메시지 하나를 상한 없이 모은 뒤에야 앱에 넘김)

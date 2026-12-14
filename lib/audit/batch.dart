@@ -3,12 +3,12 @@ import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
 
-import 'package:intragram/audit/signing.dart';
-import 'package:intragram/audit/merkle.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/protocol.dart' show wireBytes, wireInt;
+import 'package:lanbird/audit/signing.dart';
+import 'package:lanbird/audit/merkle.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/protocol.dart' show wireBytes, wireInt;
 
-const String kBatchDomain = 'intragram/merkle-batch/v1';
+const String kBatchDomain = 'lanbird/merkle-batch/v1';
 const int _kMaxWireInt = 9007199254740991;
 
 // 이 기기가 서명한 배치 머리: 번호·잎 수·루트·봉인 시각. 합의가 없어서 '확정'이 아니라 이 기기의 커밋일 뿐임

@@ -1,13 +1,13 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'package:flutter/material.dart';
 
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/action_menu.dart';
-import 'package:intragram/widgets/keyboard_access.dart';
-import 'package:intragram/widgets/peer_avatar.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/action_menu.dart';
+import 'package:lanbird/widgets/keyboard_access.dart';
+import 'package:lanbird/widgets/peer_avatar.dart';
 
 // 미검증 방패(경고색)는 암호화는 됐지만 6자리 코드를 아직 안 맞춘 상태라 중간자를 배제하지 못함. SAS를 맞춰야 초록이 됨
 class ConversationTile extends StatelessWidget {

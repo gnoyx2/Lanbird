@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/core/safe_image_decode.dart';
-import 'package:intragram/core/browser_received_files.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/core/safe_image_decode.dart';
+import 'package:lanbird/core/browser_received_files.dart';
 
 class SafeFileImage extends StatefulWidget {
   const SafeFileImage({

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/voice_producer_registry.dart';
-import 'package:intragram/features/home/home_screen.dart';
-import 'package:intragram/network/server_controller.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/voice_producer_registry.dart';
+import 'package:lanbird/features/home/home_screen.dart';
+import 'package:lanbird/network/server_controller.dart';
 
 import '../support/panic_fakes.dart';
 import '_harness.dart';
@@ -27,7 +27,7 @@ Future<({Harness h, PanicSteps steps})> _pumpHomeWithPanicFakes(
     h.store.dispose();
   });
   h.store.upsertConversation(conv('c1'));
-  const fileSourceChannel = MethodChannel('intragram/file_source');
+  const fileSourceChannel = MethodChannel('lanbird/file_source');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(fileSourceChannel, (call) async {

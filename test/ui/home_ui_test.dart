@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/features/home/home_actions.dart';
-import 'package:intragram/features/home/home_screen.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/discovery_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/app_theme.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/features/home/home_actions.dart';
+import 'package:lanbird/features/home/home_screen.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/discovery_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/app_theme.dart';
 
 import '_harness.dart';
 
@@ -29,7 +29,7 @@ void main() {
     await tester.pumpWidget(h.wrap(const HomeScreen()));
     await tester.pump();
 
-    expect(find.text('Intragram'), findsOneWidget);
+    expect(find.text('Lanbird'), findsOneWidget);
     expect(find.text('me-host-10'), findsOneWidget);
     expect(find.text('bob-owl-22'), findsWidgets);
     expect(find.byIcon(Icons.gpp_good), findsOneWidget); // c1은 검증됨

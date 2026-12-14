@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/private_dir.dart';
+import 'package:lanbird/core/private_dir.dart';
 
 void main() {
   late Directory root;
@@ -9,7 +9,7 @@ void main() {
   late Directory support;
 
   setUp(() {
-    root = Directory.systemTemp.createTempSync('intragram_private');
+    root = Directory.systemTemp.createTempSync('lanbird_private');
     docs = Directory('${root.path}/docs')..createSync();
     support = Directory('${root.path}/support')..createSync();
   });
@@ -46,6 +46,26 @@ void main() {
       '["C:/x"]',
     );
     expect(at(docs, 'download_directories.json').existsSync(), isFalse);
+  });
+
+  // 1.0.3까지의 IntraGram 폴더: Windows는 회사·제품 이름 폴더까지 옛 이름으로 다시 만듦
+  test('the old IntraGram folders are found, newest place first', () {
+    expect(legacyPrivateDirs(support: '/support/app', docs: '/docs'), [
+      '/support/app/IntraGram',
+      '/docs/IntraGram',
+    ]);
+    expect(
+      legacyPrivateDirs(
+        support: '/local/Lanbird/Lanbird',
+        roaming: '/roaming/Lanbird/Lanbird',
+        docs: '/docs',
+      ),
+      [
+        '/local/IntraGram/IntraGram/IntraGram',
+        '/roaming/IntraGram/IntraGram/IntraGram',
+        '/docs/IntraGram',
+      ],
+    );
   });
 
   test('a newer file in the new place wins over the old copy', () async {

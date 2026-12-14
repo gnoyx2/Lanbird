@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const app = process.env.WEB_APP_URL || 'http://127.0.0.1:8765/web/app/';
-const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-mobile-web-'));
+const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-mobile-web-'));
 await mkdir(output, { recursive: true });
 const phones = {
   ios: { viewport: { width: 393, height: 659 }, screen: { width: 393, height: 852 }, deviceScaleFactor: 3, platform: 'iPhone', vibrate: false,
@@ -36,7 +36,7 @@ const open = async (page, touch) => {
   const box = await page.locator('flt-semantics-placeholder').boundingBox();
   if (touch) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   else await page.locator('flt-semantics-placeholder').evaluate(e => e.click());
-  await page.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await page.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   if (touch) await page.waitForFunction(() => history.state?.flutter === true, null, { timeout: 5000 });
 };
 const button = (page, name) => page.getByRole('button', { name, exact: true });
@@ -190,7 +190,7 @@ async function run(kind) {
   // the page and its chats.
   await mob.waitForTimeout(600);
   await mob.evaluate(() => history.back());
-  await mob.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await mob.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   await mob.waitForTimeout(600);
   assert.equal(await mob.getByText('Leave this page?').count(), 0, 'back from a chat only closes the chat');
   await mob.evaluate(() => history.back());

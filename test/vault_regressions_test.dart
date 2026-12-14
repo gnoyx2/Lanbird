@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/store/vault.dart';
 
 import 'support/vault_snapshot.dart';
 
 void main() {
   test('duress transition must invalidate already queued real save', () async {
-    final dir = Directory.systemTemp.createTempSync('intragram_vault_');
+    final dir = Directory.systemTemp.createTempSync('lanbird_vault_');
     addTearDown(() => dir.deleteSync(recursive: true));
     const protected = VaultSettings(enabled: true, pinProtected: true);
     final original = Vault(resolveDir: () async => dir.path);

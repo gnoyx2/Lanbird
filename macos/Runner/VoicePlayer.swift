@@ -12,7 +12,7 @@ final class VoicePlayer: NSObject, AVAudioPlayerDelegate {
   private var players: [String: AVAudioPlayer] = [:]
 
   init(messenger: FlutterBinaryMessenger) {
-    channel = FlutterMethodChannel(name: "intragram/voice", binaryMessenger: messenger)
+    channel = FlutterMethodChannel(name: "lanbird/voice", binaryMessenger: messenger)
     super.init()
     channel.setMethodCallHandler { [weak self] call, result in
       self?.handle(call, result: result)

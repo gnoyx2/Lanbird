@@ -30,7 +30,7 @@ gradle.taskGraph.whenReady {
 }
 
 android {
-    namespace = "com.yonghun0310.intragram"
+    namespace = "com.yonghun0310.lanbird"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

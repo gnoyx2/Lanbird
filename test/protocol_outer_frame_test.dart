@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/network/protocol.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/network/protocol.dart';
 
 void main() {
   final key = base64.encode(Uint8List.fromList(List<int>.filled(32, 7)));

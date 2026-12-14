@@ -14,7 +14,7 @@ extension _WebPeerQueue on WebPeerSession {
     if (waiting > webPeerMaxWaitingOffers) return false;
     final offer = _Transfer(
       id: frame['id'],
-      // v7 제안처럼 상대가 정한 이름을 정제함 (RLO 등으로 확장자 위장 차단)
+      // v8 제안처럼 상대가 정한 이름을 정제함 (RLO 등으로 확장자 위장 차단)
       name: safeBasename(frame['name'] as String),
       direction: 'receive',
       size: frame['size'],

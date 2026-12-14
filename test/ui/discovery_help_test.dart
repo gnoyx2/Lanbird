@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/home/widgets/discovery_help.dart';
-import 'package:intragram/l10n/strings.dart';
+import 'package:lanbird/features/home/widgets/discovery_help.dart';
+import 'package:lanbird/l10n/strings.dart';
 
 // 아무도 안 보일 때의 점검표: 펼치면 원인별 확인 항목과 핫스팟 우회가 보이고,
 // iOS·macOS면 로컬 네트워크 설정을 바로 엶. 플랫폼은 테스트를 돌리는 호스트가 아니라

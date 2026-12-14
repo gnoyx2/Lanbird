@@ -11,20 +11,20 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:mime/mime.dart';
 import 'package:path/path.dart' as p;
 
-import 'package:intragram/audit/content_commitment.dart' show sha256Tap;
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/network_guard.dart' show SecurityException;
-import 'package:intragram/core/path_safety.dart';
-import 'package:intragram/core/secure_bytes.dart'
+import 'package:lanbird/audit/content_commitment.dart' show sha256Tap;
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/network_guard.dart' show SecurityException;
+import 'package:lanbird/core/path_safety.dart';
+import 'package:lanbird/core/secure_bytes.dart'
     show constantTimeEquals, generateSecureToken;
-import 'package:intragram/network/file_streamer.dart';
-import 'package:intragram/network/file_transfer_crypto.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/registry/transfer_gate.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/file_streamer.dart';
+import 'package:lanbird/network/file_transfer_crypto.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/registry/transfer_gate.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 part 'outgoing_transfers_api.dart';
 part 'outgoing_transfers_delivery.dart';

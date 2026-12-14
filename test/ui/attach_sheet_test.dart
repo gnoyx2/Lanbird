@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/widgets/attach_sheet.dart';
+import 'package:lanbird/features/chat/widgets/attach_sheet.dart';
 
 Widget _harness(ValueChanged<Future<AttachChoice?>> onOpen) {
   return MaterialApp(

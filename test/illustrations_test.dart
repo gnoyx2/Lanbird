@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/widgets/empty_state_art.dart';
-import 'package:intragram/widgets/illustration.dart';
+import 'package:lanbird/widgets/empty_state_art.dart';
+import 'package:lanbird/widgets/illustration.dart';
 
 void main() {
   test(

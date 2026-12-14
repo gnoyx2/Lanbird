@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/network_guard.dart';
+import 'package:lanbird/core/network_guard.dart';
 
 void main() {
   // 유선·Wi-Fi가 같은 망이면 mDNS가 두 주소를 다 광고함: 다른 물리 NIC 주소도 받아야 광고된 주소로 붙음

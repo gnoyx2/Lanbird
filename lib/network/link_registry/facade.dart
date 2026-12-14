@@ -30,7 +30,7 @@ mixin _LinkRegistryFacade on _LinkRegistryState {
       ? _web.offerPlatformFiles(conversationId, [file])
       : _transfers.outgoing.offerFile(conversationId, file);
 
-  // onTooLarge: 웹 대화에서 상한(64 GiB)을 넘어 뺀 파일이 있을 때 제안 전에 불림 (v7 대화는 상한 없음)
+  // onTooLarge: 웹 대화에서 상한(64 GiB)을 넘어 뺀 파일이 있을 때 제안 전에 불림 (v8 대화는 상한 없음)
   Future<void> offerFiles(
     String conversationId,
     List<PlatformFile> files, {

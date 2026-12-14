@@ -55,7 +55,7 @@ export class ChatExperience {
       $('typing-status').textContent = '';
       if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
         // Notifications contain no message body, including on the lock screen.
-        const notification = new Notification('Intragram', { body: t('newMessageNotification'), tag: 'intragram-message' });
+        const notification = new Notification('Lanbird', { body: t('newMessageNotification'), tag: 'lanbird-message' });
         notification.onclick = () => { window.focus(); notification.close(); };
       }
     }

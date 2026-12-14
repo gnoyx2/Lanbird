@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/network/crypto_engine.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/network/crypto_engine.dart';
 
 Future<(CryptoSession, CryptoSession)> _pair() async {
   final engine = CryptoEngine();

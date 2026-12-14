@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io' show FileSystemException;
 
-import 'package:intragram/core/haptics.dart';
+import 'package:lanbird/core/haptics.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

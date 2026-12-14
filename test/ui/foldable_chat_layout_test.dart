@@ -6,13 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:record/record.dart';
 
-import 'package:intragram/features/chat/chat_input.dart';
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/features/chat/voice_recorder.dart';
-import 'package:intragram/features/chat/widgets/message_list.dart';
-import 'package:intragram/features/home/home_screen.dart';
-import 'package:intragram/features/home/widgets/conversation_tile.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/features/chat/chat_input.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/features/chat/voice_recorder.dart';
+import 'package:lanbird/features/chat/widgets/message_list.dart';
+import 'package:lanbird/features/home/home_screen.dart';
+import 'package:lanbird/features/home/widgets/conversation_tile.dart';
+import 'package:lanbird/store/models.dart';
 
 import '_harness.dart';
 

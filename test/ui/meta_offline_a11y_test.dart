@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/message_bubble.dart';
-import 'package:intragram/features/chat/widgets/chat_app_bar.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/app_theme.dart';
+import 'package:lanbird/features/chat/message_bubble.dart';
+import 'package:lanbird/features/chat/widgets/chat_app_bar.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/app_theme.dart';
 
 import '../support/contrast.dart';
 import '_harness.dart';

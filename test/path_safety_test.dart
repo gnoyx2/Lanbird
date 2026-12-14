@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
-import 'package:intragram/core/path_safety.dart';
-import 'package:intragram/core/path_safety_names.dart';
+import 'package:lanbird/core/path_safety.dart';
+import 'package:lanbird/core/path_safety_names.dart';
 
 int _utf8Length(String value) => utf8.encode(value).length;
 
@@ -134,7 +134,7 @@ void main() {
   group('resolveWithin', () {
     late Directory dir;
 
-    setUp(() => dir = Directory.systemTemp.createTempSync('ig_path_safety_'));
+    setUp(() => dir = Directory.systemTemp.createTempSync('lb_path_safety_'));
     tearDown(() => dir.deleteSync(recursive: true));
 
     test('resolves a plain name inside the directory', () {

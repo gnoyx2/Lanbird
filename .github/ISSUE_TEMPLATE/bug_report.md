@@ -1,6 +1,6 @@
 ---
 name: Bug report or usage question
-about: Report an app problem or ask how to use Intragram
+about: Report an app problem or ask how to use Lanbird
 ---
 
 <!-- Security vulnerabilities belong in SECURITY.md's private reporting path. -->
@@ -8,7 +8,7 @@ about: Report an app problem or ask how to use Intragram
 
 **Platform, OS version and device:**
 
-**Intragram version or build:**
+**Lanbird version or build:**
 
 **What happened, or what is your question?**
 

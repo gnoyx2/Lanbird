@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/features/settings/pin_dialog.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/features/settings/pin_dialog.dart';
+import 'package:lanbird/store/vault.dart';
 
 // Windows(Fluent) 대화상자는 주 동작이 맨 왼쪽, 취소가 맨 오른쪽. 다른 OS는 원래 순서(PIN 지우기 · 취소 · 저장)
 class _Settings extends VaultSettingsNotifier {

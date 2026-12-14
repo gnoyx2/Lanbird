@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/audit/content_commitment.dart';
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/features/chat/audit/audit_entry_tile.dart';
+import 'package:lanbird/audit/content_commitment.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/features/chat/audit/audit_entry_tile.dart';
 import 'support/test_identities.dart';
 
 AttestationDraft _draft(String id) => AttestationDraft(

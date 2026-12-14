@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/native_open.dart';
+import 'package:lanbird/core/native_open.dart';
 
 // 받은 파일 중 열면 OS 앱이 인터넷에 닿는 형식(웹 페이지, 바로 가기, 원격 데스크톱, 재생 목록, 원격 설치기)은
 // 열기 전에 묻게 함. 실행 파일 목록과는 따로 둠

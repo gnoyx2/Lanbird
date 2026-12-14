@@ -1,4 +1,4 @@
-import 'package:intragram/core/app_identity.dart';
+import 'package:lanbird/core/app_identity.dart';
 
 // 테스트용 고정 신원: 시드와 공개키를 상수로 둬서 실행마다 Ed25519 키를 새로 뽑지 않고 동기적으로
 // 만듦(값이 서로 맞는지는 test_identities_test.dart가 검사함). peerId는 공개키의 해시라서 첫 글자

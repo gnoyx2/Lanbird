@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/widgets/room_member_list_dialog.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/features/chat/widgets/room_member_list_dialog.dart';
+import 'package:lanbird/store/models.dart';
 
 Conversation _room(Map<String, RoomMember> members) => Conversation(
   id: 'room1',

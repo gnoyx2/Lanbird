@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/app_providers/conversation_actions.dart';
-import 'package:intragram/features/home/panic_sequence.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/registry/incoming_session_files.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/widgets/action_menu.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/app_providers/conversation_actions.dart';
+import 'package:lanbird/features/home/panic_sequence.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/registry/incoming_session_files.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/widgets/action_menu.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
 
 Future<void> conversationActions(
   BuildContext context,

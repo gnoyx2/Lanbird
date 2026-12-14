@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/registry/incoming_transfers.dart';
-import 'package:intragram/network/registry/transfer_gate.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/registry/incoming_transfers.dart';
+import 'package:lanbird/network/registry/transfer_gate.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/in_memory_store_fixtures.dart';
 
@@ -30,7 +30,7 @@ class _CancelAtEofStore extends InMemoryStore {
 
 void main() {
   test('cancel at EOF never commits a completed file', () async {
-    final dir = Directory.systemTemp.createTempSync('intragram_commit_cancel_');
+    final dir = Directory.systemTemp.createTempSync('lanbird_commit_cancel_');
     final store = _CancelAtEofStore()..upsertConversation(conversation('c'));
     final incoming = IncomingTransfers(
       store: store,

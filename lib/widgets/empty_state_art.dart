@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'package:intragram/theme/app_theme.dart';
+import 'package:lanbird/theme/app_theme.dart';
 import 'illustration.dart';
 
 enum EmptyStateArt { radar, bubbles, welcome, vault, ended, invite, magnifier }

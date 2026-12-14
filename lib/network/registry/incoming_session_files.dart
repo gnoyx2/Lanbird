@@ -4,13 +4,13 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, visibleForTesting;
 import 'package:flutter/services.dart';
-import 'package:intragram/core/private_dir.dart';
+import 'package:lanbird/core/private_dir.dart';
 
 import 'package:path/path.dart' as p;
 
-import 'package:intragram/network/file_streamer.dart'
+import 'package:lanbird/network/file_streamer.dart'
     show TransferCleanupException;
-import 'package:intragram/network/registry/incoming_path_resolver.dart';
+import 'package:lanbird/network/registry/incoming_path_resolver.dart';
 
 // 이번 실행에서 .part 파일을 생성한 폴더와 수신 완료된 파일 경로를 보관함 (RAM). 패닉 후 레지스트리가 재인스턴스화되어도 유지되도록 static으로 관리함
 abstract final class IncomingSessionFiles {
@@ -18,7 +18,7 @@ abstract final class IncomingSessionFiles {
   static final Set<String> _received = <String>{};
 
   // macOS 샌드박스는 고른 폴더 권한을 그 실행 동안만 줌: 보안 범위 북마크를 같이 적어 다음 실행에서 다시 엶
-  static const _privacy = MethodChannel('intragram/privacy');
+  static const _privacy = MethodChannel('lanbird/privacy');
 
   @visibleForTesting
   static File? settingsFileForTesting;
@@ -114,7 +114,7 @@ abstract final class IncomingSessionFiles {
     }
   }
 
-  // 크래시로 남은 .intragram-*.part를 지움. 받는 전송이 없을 때만 호출해야 함 (시작 직후, 패닉에서 링크가 다 닫힌 뒤)
+  // 크래시로 남은 .lanbird-*.part를 지움. 받는 전송이 없을 때만 호출해야 함 (시작 직후, 패닉에서 링크가 다 닫힌 뒤)
   static Future<int> sweepOrphanPartials([
     Iterable<String>? directories,
   ]) async {
@@ -170,4 +170,4 @@ abstract final class IncomingSessionFiles {
 }
 
 // IncomingPathResolver.reserveDestination이 만드는 임시 파셜 이름
-final RegExp _partialName = RegExp(r'^\.intragram-.*\.part$');
+final RegExp _partialName = RegExp(r'^\.lanbird-.*\.part$');

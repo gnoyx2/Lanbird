@@ -3,9 +3,9 @@ library;
 
 // 와이어 형식이 바뀌면 올림. hello 버전이 정확히 같아야 붙어서 웹 클라이언트(socket.js)도 같이 올려야 함.
 // 버전별 차이는 README의 Wire protocol 참고
-const String kProtocolVersion = '7';
+const String kProtocolVersion = '8';
 
-const String kServiceType = '_intragram._tcp';
+const String kServiceType = '_lanbird._tcp';
 
 // 쓰고 있으면 kPortScanRange만큼 다음 포트를 훑음
 const int kPreferredPort = 7890;
@@ -132,7 +132,7 @@ const int kSnippetChars = 1000;
 // 수락 전 썸네일 상한(base64 디코드 뒤 바이트). 보내는 쪽은 24 KB PNG까지만 만듦
 const int kMaxThumbBytes = 64 * 1024;
 
-const String kSasInfo = 'intragram/v2/sas';
+const String kSasInfo = 'lanbird/v2/sas';
 
 // mDNS 재광고·재검색 주기. 절전 뒤 콜백이 끊기는 플랫폼용 안전망
 const Duration kDiscoveryRefresh = Duration(seconds: 20);
@@ -149,13 +149,13 @@ const int kMaxPendingOutboundBytes = 1024 * 1024;
 // 입력 중 갱신이 없으면 상태를 해제함 (상대가 앱을 닫았을 때 입력 표시가 남지 않게 함)
 const Duration kTypingIdleTimeout = Duration(seconds: 6);
 
-const String kAppName = 'Intragram';
+const String kAppName = 'Lanbird';
 
 // 방향별 HKDF info. 메시지·파일 × 양방향 네 키가 다 달라서 다른 방향·채널로 되돌려 보내도 안 열림
-const String kMessageKdfInfoLowToHigh = 'intragram/v2/message/low-to-high';
-const String kMessageKdfInfoHighToLow = 'intragram/v2/message/high-to-low';
-const String kFileKdfInfoLowToHigh = 'intragram/v2/file/low-to-high';
-const String kFileKdfInfoHighToLow = 'intragram/v2/file/high-to-low';
+const String kMessageKdfInfoLowToHigh = 'lanbird/v2/message/low-to-high';
+const String kMessageKdfInfoHighToLow = 'lanbird/v2/message/high-to-low';
+const String kFileKdfInfoLowToHigh = 'lanbird/v2/file/low-to-high';
+const String kFileKdfInfoHighToLow = 'lanbird/v2/file/high-to-low';
 
 // 동시 전송 상한. 나머지는 줄 섬
 const int kMaxConcurrentTransfers = 3;

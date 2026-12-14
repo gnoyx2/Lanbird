@@ -5,16 +5,16 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/audit/content_commitment.dart';
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/file_streamer.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/local_server.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/registry/outgoing_transfers.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/audit/content_commitment.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/file_streamer.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/local_server.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/registry/outgoing_transfers.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/test_identities.dart';
 import 'support/transfer_rig.dart';
@@ -157,7 +157,7 @@ void main() {
 
   test('a 1:1 push leaves the issued receipt on the receiver and the verified '
       'one on the sender, both over the same content hash', () async {
-    final dir = Directory.systemTemp.createTempSync('intragram_receipt');
+    final dir = Directory.systemTemp.createTempSync('lanbird_receipt');
     final sender = InMemoryStore();
     final receiver = InMemoryStore();
     final senderRegistry = LinkRegistry(

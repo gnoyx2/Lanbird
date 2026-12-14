@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 // Linux(libadwaita) 설정의 묶음 목록(boxed list): 한 절의 줄을 둥근 카드 하나에 담고 줄 사이를 실선으로
 // 가름. 줄 강조는 각지게 두고 카드 모서리가 자름. 다른 OS는 줄을 그대로 늘어놓음

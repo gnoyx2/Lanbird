@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/browser_leave_prompt.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/browser_leave_prompt.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
 
 // 앱은 홈에서 뒤로 가도 대화가 이어지지만 브라우저는 페이지를 떠나며 연결된 대화를 모두 잃음
 // (Android 뒤로 가기, iOS 가장자리 스와이프, 브라우저 뒤로 버튼). 대화가 있으면 한 번 묻고 나가기를 고를 때만 떠남

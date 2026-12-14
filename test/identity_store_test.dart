@@ -1,14 +1,14 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/identity_store.dart';
+import 'package:lanbird/core/identity_store.dart';
 
 void main() {
   late Directory dir;
   late IdentityStore store;
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('intragram_identity');
+    dir = Directory.systemTemp.createTempSync('lanbird_identity');
     store = IdentityStore(resolveDir: () async => dir.path);
   });
 

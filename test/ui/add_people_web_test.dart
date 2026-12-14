@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/features/chat/widgets/add_people_sheet.dart';
-import 'package:intragram/features/portal/web_connection_dialog.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/web_peer.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/features/chat/widgets/add_people_sheet.dart';
+import 'package:lanbird/features/portal/web_connection_dialog.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/web_peer.dart';
 
 import '../support/secure_web_ui_peer.dart';
 import '_harness.dart';
@@ -15,10 +15,10 @@ import '_harness.dart';
 class _Peer extends SecureWebUiPeer {
   _Peer({super.onState, super.onTextFrame, super.onControl, super.onTransfer});
   @override
-  Future<String> acceptOffer(String code) async => 'IGW1.test-answer';
+  Future<String> acceptOffer(String code) async => 'LBW1.test-answer';
 }
 
-// 자동 초대 호출만 기록함 (실제 v7 링크 교환은 web_auto_invite_test가 봄)
+// 자동 초대 호출만 기록함 (실제 v8 링크 교환은 web_auto_invite_test가 봄)
 class _Registry extends LinkRegistry {
   _Registry({required super.store, required super.identity})
     : super(crypto: CryptoEngine());
@@ -63,7 +63,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('a v7 chat brings a browser into a new encrypted room and then '
+  testWidgets('a v8 chat brings a browser into a new encrypted room and then '
       'invites its app peers there', (tester) async {
     final r = rig(tester);
     r.harness.store.upsertConversation(conv('c1', secure: true));
@@ -97,7 +97,7 @@ void main() {
     expect(registry.moved, isEmpty);
     await tester.enterText(
       find.byKey(const Key('shared-web-remote-code')),
-      'IGW1.response',
+      'LBW1.response',
     );
     await tester.tap(find.widgetWithText(FilledButton, 'Connect'));
     await tester.pumpAndSettle();
@@ -121,7 +121,7 @@ void main() {
     await tester.tapAt(Offset.zero);
     await tester.pumpAndSettle();
 
-    final joined = await r.harness.registry.joinWebInvitation('IGW1.invite');
+    final joined = await r.harness.registry.joinWebInvitation('LBW1.invite');
     r.peers.last.connect();
     await openChat(tester, r.harness, joined.conversationId);
     expect(find.text('End conversation'), findsOneWidget);

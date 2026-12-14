@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_commands.dart';
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/features/search/search_screen.dart';
-import 'package:intragram/features/settings/settings_screen.dart';
+import 'package:lanbird/app_commands.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/features/search/search_screen.dart';
+import 'package:lanbird/features/settings/settings_screen.dart';
 
 import '_harness.dart';
 
@@ -103,7 +103,7 @@ void main() {
   Future<void> menu(String method, [Object? arguments]) async {
     await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .handlePlatformMessage(
-          'intragram/menu',
+          'lanbird/menu',
           const StandardMethodCodec().encodeMethodCall(
             MethodCall(method, arguments),
           ),

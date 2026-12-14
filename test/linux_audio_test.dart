@@ -3,11 +3,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/voice/linux_audio.dart';
-import 'package:intragram/core/voice/pacat_voice_clip.dart';
-import 'package:intragram/core/voice/voice_clip.dart';
-import 'package:intragram/core/voice/voice_wav.dart';
-import 'package:intragram/features/chat/voice_recorder.dart';
+import 'package:lanbird/core/voice/linux_audio.dart';
+import 'package:lanbird/core/voice/pacat_voice_clip.dart';
+import 'package:lanbird/core/voice/voice_clip.dart';
+import 'package:lanbird/core/voice/voice_wav.dart';
+import 'package:lanbird/features/chat/voice_recorder.dart';
 
 import 'support/audio_process.dart';
 

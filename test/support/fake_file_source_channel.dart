@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// intragram/file_source MethodChannel(네이티브 MemoryFileSource)의
+// lanbird/file_source MethodChannel(네이티브 MemoryFileSource)의
 // 가짜: 호출을 log에 순서대로 남겨서 open -> read -> close -> release의
 // 순서/횟수를 검사함 (소스 id는 s1, s2..., reader id는 r1, r2...)
 // readGate를 걸면 read가 그 Future가 끝날 때까지 멈추고(정지한 reader
@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 class FakeFileSourceChannel {
   FakeFileSourceChannel({this.chunk = 4, this.chunksPerFile = 2});
 
-  static const MethodChannel channel = MethodChannel('intragram/file_source');
+  static const MethodChannel channel = MethodChannel('lanbird/file_source');
 
   // 한 번 read할 때 주는 바이트 수와 파일 하나가 몇 조각인지 (그 뒤 EOF)
   final int chunk;

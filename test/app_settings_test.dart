@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/app_settings.dart';
+import 'package:lanbird/core/app_settings.dart';
 
 // 권한 거부 안내의 "설정 열기"가 플랫폼마다 맞는 화면으로 감
 void main() {

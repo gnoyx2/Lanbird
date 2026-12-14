@@ -1,6 +1,6 @@
 part of 'web_peer.dart';
 
-// 바이트·응답이 이만큼 없으면 전송을 실패로 끝냄 (v7 EOF 뒤 ACK 25초와 같은 몫). 테스트만 줄여 씀
+// 바이트·응답이 이만큼 없으면 전송을 실패로 끝냄 (v8 EOF 뒤 ACK 25초와 같은 몫). 테스트만 줄여 씀
 Duration webPeerTransferTimeout = const Duration(seconds: 30);
 
 // file-end 뒤 받는 쪽 커밋(flush·fsync·이름 바꾸기)을 기다릴 때 가정하는 최저 저장 속도. 테스트만 바꿈

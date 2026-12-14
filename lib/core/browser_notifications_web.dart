@@ -34,7 +34,7 @@ abstract final class BrowserNotifications {
     try {
       notification = web.Notification(
         title,
-        web.NotificationOptions(body: body, tag: 'intragram-$id'),
+        web.NotificationOptions(body: body, tag: 'lanbird-$id'),
       );
     } on Object {
       // 알림을 못 띄워도 메시지 수신은 계속됨

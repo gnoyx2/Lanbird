@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 final List<TextInputFormatter> kPinInputFormatters = [
   FilteringTextInputFormatter.allow(RegExp('[A-Za-z0-9]')),

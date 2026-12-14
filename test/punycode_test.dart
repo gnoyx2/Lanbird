@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/punycode.dart';
+import 'package:lanbird/core/punycode.dart';
 
 // 링크 확인 대화상자가 보여 줄 호스트: 브라우저 주소창처럼 비ASCII 라벨을 xn--로 드러냄 (RFC 3492 예시 값)
 void main() {

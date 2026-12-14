@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/network/file_streamer.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/network/file_streamer.dart';
 
 void main() {
   group('FileStreamer.download — group-room member-to-member pull', () {
     late Directory dir;
-    setUp(() => dir = Directory.systemTemp.createTempSync('intragram_dl'));
+    setUp(() => dir = Directory.systemTemp.createTempSync('lanbird_dl'));
     tearDown(() => dir.deleteSync(recursive: true));
 
     test('pulls bytes from a peer /api/download and writes them', () async {
@@ -213,7 +213,7 @@ void main() {
         await req.response.close();
       }),
     );
-    final dir = Directory.systemTemp.createTempSync('intragram_hdr');
+    final dir = Directory.systemTemp.createTempSync('lanbird_hdr');
     addTearDown(() => dir.deleteSync(recursive: true));
     await FileStreamer.download(
       host: server.address.address,

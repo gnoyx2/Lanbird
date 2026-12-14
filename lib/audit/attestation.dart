@@ -3,12 +3,11 @@ import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
 
-import 'package:intragram/audit/signing.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/protocol.dart'
-    show wireBytes, wireId, wireInt;
+import 'package:lanbird/audit/signing.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/protocol.dart' show wireBytes, wireId, wireInt;
 
-export 'package:intragram/audit/signing.dart';
+export 'package:lanbird/audit/signing.dart';
 
 part 'attestation_wire.dart';
 
@@ -24,7 +23,7 @@ enum AttestationKind {
   cleanupFailed,
 }
 
-const String kAttestationDomain = 'intragram/attestation/v1';
+const String kAttestationDomain = 'lanbird/attestation/v1';
 
 // 정책·결과 이름: 화면이 접두로 번역함. 아무 글이나 못 실음
 final RegExp _labelPattern = RegExp(r'^[a-z0-9][a-z0-9/:._-]{0,63}$');

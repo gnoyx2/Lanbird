@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/windows_firewall.dart';
+import 'package:lanbird/core/windows_firewall.dart';
 
 void main() {
   const profiles = 'fw=Domain=True\r\nfw=Private=True\r\nfw=Public=True\r\n';

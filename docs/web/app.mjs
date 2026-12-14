@@ -284,7 +284,7 @@ $('create-offer').onclick = () => { clearError(); return negotiate(s => s.create
 $('join-form').onsubmit = event => {
   event.preventDefault(); clearError();
   const input = $('invite-code').value.trim();
-  if (input.startsWith('IGA1.') || /^https?:/i.test(input)) return showError({ code: 'legacy-portal' });
+  if (input.startsWith('LBA1.') || /^https?:/i.test(input)) return showError({ code: 'legacy-portal' });
   return negotiate(s => s.acceptOffer(input), 'answer');
 };
 $('answer-form').onsubmit = event => { event.preventDefault(); clearError(); return negotiate(s => s.acceptAnswer($('answer-code').value)); };

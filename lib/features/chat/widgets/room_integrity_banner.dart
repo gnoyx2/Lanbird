@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/room_integrity.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/room_integrity.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 class RoomIntegrityBanner extends StatelessWidget {
   const RoomIntegrityBanner({

@@ -5,20 +5,20 @@ import 'dart:js_interop';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:intragram/core/browser_received_files_web.dart';
-import 'package:intragram/core/platform_files_web.dart';
-import 'package:intragram/core/voice/voice_clip.dart';
-import 'package:intragram/core/voice/voice_wav.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/core/browser_received_files_web.dart';
+import 'package:lanbird/core/platform_files_web.dart';
+import 'package:lanbird/core/voice/voice_clip.dart';
+import 'package:lanbird/core/voice/voice_wav.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/store/vault.dart';
 import 'package:web/web.dart' as web;
 
-@JS('intragramBrowserQA')
+@JS('lanbirdBrowserQA')
 external set _api(JSObject value);
-@JS('intragramVoiceQA')
+@JS('lanbirdVoiceQA')
 external set _voiceResult(JSString value);
 
-const _path = 'intragram-private/browser-qa.json';
+const _path = 'lanbird-private/browser-qa.json';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -110,7 +110,7 @@ Future<String> _vault() async {
     ],
   );
   await vault.save(snapshot);
-  final raw = await File('intragram-private/vault.json').readAsString();
+  final raw = await File('lanbird-private/vault.json').readAsString();
   _expect(!raw.contains('private-한글-body'), 'vault body leaked');
   _expect((jsonDecode(raw) as Map)['enc'] == true, 'vault was not sealed');
   vault.dispose();
@@ -131,7 +131,7 @@ Future<String> _vault() async {
   );
   await reopened.save(snapshot);
   _expect(
-    await File('intragram-private/vault.json').readAsString() == raw,
+    await File('lanbird-private/vault.json').readAsString() == raw,
     'duress overwrote the real archive',
   );
   await reopened.erase();

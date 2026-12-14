@@ -16,7 +16,7 @@ export class EvidenceExperience {
     this.status = el('p'); this.status.className = 'field-hint'; this.status.setAttribute('role', 'status');
     this.list = el('ol'); this.list.className = 'evidence-list'; this.list.id = 'evidence-list';
     this.actions = el('div'); this.actions.className = 'actions';
-    this.button('evidenceExport', async () => { const epoch = this.epoch; const text = await this.current().exportBundle(); if (epoch === this.epoch) this.download(text, 'Intragram-audit.json'); });
+    this.button('evidenceExport', async () => { const epoch = this.epoch; const text = await this.current().exportBundle(); if (epoch === this.epoch) this.download(text, 'Lanbird-audit.json'); });
     this.button('evidenceVerify', () => this.choose('verify'));
     this.button('evidenceWitness', () => this.choose('witness'));
     this.button('evidenceAttachAnchor', () => this.choose('anchor'));
@@ -31,7 +31,7 @@ export class EvidenceExperience {
       if (file.size > (kind === 'credential' ? 8192 : kind === 'trust' ? 256 * 1024 : 4 * 1024 * 1024)) throw { code: 'evidence-invalid' };
       const text = await file.text(); guard(); const evidence = this.current();
       if (kind === 'verify') { const valid = await evidence.importBundle(text); guard(); this.status.textContent = t(valid ? 'evidenceValid' : 'evidenceInvalid'); }
-      else if (kind === 'witness') { const anchor = await evidence.witnessBundle(text); guard(); this.download(anchor, 'Intragram-witness-anchor.json'); this.status.textContent = t('evidenceWitnessed'); }
+      else if (kind === 'witness') { const anchor = await evidence.witnessBundle(text); guard(); this.download(anchor, 'Lanbird-witness-anchor.json'); this.status.textContent = t('evidenceWitnessed'); }
       else if (kind === 'anchor') { const valid = await evidence.attachAnchor(text, evidence.peerIdentity?.peerId); guard(); this.status.textContent = t(valid ? 'evidenceAnchorAttached' : 'evidenceInvalid'); }
       else if (kind === 'trust') { await this.setTrust(text); guard(); this.status.textContent = t('orgTrustLoaded'); }
       else { await this.setCredential(text); guard(); this.status.textContent = t('orgCredentialLoaded'); }

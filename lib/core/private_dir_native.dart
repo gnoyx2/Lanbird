@@ -5,15 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-// 비공개 파일 자리. Documents는 iOS 파일 앱·iCloud 백업에 잡혀서 Application Support 밑에 둠 (받은 파일은 기존 Documents/IntraGram)
+// 비공개 파일 자리. Documents는 iOS 파일 앱·iCloud 백업에 잡혀서 Application Support 밑에 둠 (받은 파일은 기존 Documents/Lanbird)
 const List<String> _privateFiles = [
   'vault.json',
   'identity.json',
   'download_directories.json',
 ];
-const MethodChannel _protectChannel = MethodChannel(
-  'intragram/file_protection',
-);
+const MethodChannel _protectChannel = MethodChannel('lanbird/file_protection');
 
 Future<String>? _cached;
 
@@ -30,16 +28,17 @@ Future<String> _resolve() async {
   final support = Platform.isWindows
       ? await getApplicationCacheDirectory()
       : await getApplicationSupportDirectory();
-  // 기존 설치의 보관소·신원 파일을 계속 읽도록 데이터 폴더 이름은 유지함.
-  final dir = Directory(p.join(support.path, 'IntraGram'));
+  final dir = Directory(p.join(support.path, 'Lanbird'));
   await dir.create(recursive: true);
-  await _migrateFromDocuments(dir.path);
-  if (Platform.isWindows) {
-    final roaming = await getApplicationSupportDirectory();
-    await migratePrivateFiles(
-      from: p.join(roaming.path, 'IntraGram'),
-      to: dir.path,
-    );
+  final legacyDirs = legacyPrivateDirs(
+    support: support.path,
+    docs: (await getApplicationDocumentsDirectory()).path,
+    roaming: Platform.isWindows
+        ? (await getApplicationSupportDirectory()).path
+        : null,
+  );
+  for (final legacy in legacyDirs) {
+    await migratePrivateFiles(from: legacy, to: dir.path);
   }
   // 폴더에 걸어 두면 나중에 생기는 .tmp·rename 결과도 속성을 물려받음
   await _protect(dir.path);
@@ -50,9 +49,28 @@ Future<String> _resolve() async {
   return dir.path;
 }
 
-Future<void> _migrateFromDocuments(String target) async {
-  final docs = await getApplicationDocumentsDirectory();
-  await migratePrivateFiles(from: p.join(docs.path, 'IntraGram'), to: target);
+// 1.0.3까지 앱 이름이 Intragram이라 데이터 폴더도 IntraGram이었음. 최신 자리부터 봐서 먼저 옮긴 파일이 남음.
+// Windows는 지원 폴더가 실행 파일의 회사·제품 이름(<기준>\<회사>\<제품>)이라 옛 이름으로 경로를 다시 만듦.
+// 문서 폴더는 그보다 전 버전의 자리
+const String _legacyName = 'IntraGram';
+
+// roaming은 Windows에서만 줌 (옛 %APPDATA% 자리)
+@visibleForTesting
+List<String> legacyPrivateDirs({
+  required String support,
+  required String docs,
+  String? roaming,
+}) {
+  final bases = roaming == null
+      ? [support]
+      : [
+          for (final base in [support, roaming])
+            p.join(p.dirname(p.dirname(base)), _legacyName, _legacyName),
+        ];
+  return [
+    for (final base in bases) p.join(base, _legacyName),
+    p.join(docs, _legacyName),
+  ];
 }
 
 // 옛 위치 파일을 옮기고 원본은 지움. 복사가 끝나야 지워서 도중에 비정상 종료돼도 한쪽엔 남음. 새 위치에 있으면 최신본이라 옛 파일만 지움

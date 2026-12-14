@@ -2,12 +2,12 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/features/home/panic_sequence.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/store/in_memory_store.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/features/home/panic_sequence.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/store/in_memory_store.dart';
 
 import 'support/panic_fakes.dart';
 import 'support/test_identities.dart';

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/portal_page.dart';
+import 'package:lanbird/network/portal_page.dart';
 
 void main() {
   test(

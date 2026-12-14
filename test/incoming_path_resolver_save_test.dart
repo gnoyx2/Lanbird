@@ -4,9 +4,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
-import 'package:intragram/network/file_streamer.dart'
+import 'package:lanbird/network/file_streamer.dart'
     show TransferCleanupException;
-import 'package:intragram/network/registry/incoming_path_resolver.dart';
+import 'package:lanbird/network/registry/incoming_path_resolver.dart';
 
 import 'support/chmod_injection.dart';
 
@@ -40,7 +40,7 @@ class _UndeletableFile implements File {
 
 void main() {
   late Directory dir;
-  setUp(() => dir = Directory.systemTemp.createTempSync('intragram_save_'));
+  setUp(() => dir = Directory.systemTemp.createTempSync('lanbird_save_'));
   tearDown(() {
     Process.runSync('chmod', ['755', dir.path]);
     if (dir.existsSync()) dir.deleteSync(recursive: true);

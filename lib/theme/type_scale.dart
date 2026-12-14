@@ -61,7 +61,7 @@ class AppType {
           letterSpacing: 0.2,
         ),
       ).apply(
-        fontFamily: 'IntragramSans',
-        fontFamilyFallback: const ['IntragramEmoji', 'Roboto'],
+        fontFamily: 'LanbirdSans',
+        fontFamilyFallback: const ['LanbirdEmoji', 'Roboto'],
       );
 }

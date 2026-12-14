@@ -4,11 +4,11 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/voice/channel_voice_clip.dart';
-import 'package:intragram/core/voice/pacat_voice_clip.dart';
-import 'package:intragram/core/voice/voice_clip.dart';
-import 'package:intragram/core/voice/voice_wav.dart';
-import 'package:intragram/features/chat/voice_recorder.dart';
+import 'package:lanbird/core/voice/channel_voice_clip.dart';
+import 'package:lanbird/core/voice/pacat_voice_clip.dart';
+import 'package:lanbird/core/voice/voice_clip.dart';
+import 'package:lanbird/core/voice/voice_wav.dart';
+import 'package:lanbird/features/chat/voice_recorder.dart';
 
 // 음성 재생기는 바이트를 메모리로만 넘김: 네이티브 채널엔 검사를 통과한 표준 WAV를, Linux pacat엔
 // PCM을 stdin 파이프로 전달하며 끝·일시정지·다시 듣기 상태가 위젯 쪽으로 흘러감
@@ -18,7 +18,7 @@ void main() {
   final wav = parsePcm16Wav(encodePcm16WavForTesting(pcm))!;
 
   group('native channel player', () {
-    const channel = MethodChannel('intragram/voice');
+    const channel = MethodChannel('lanbird/voice');
     final calls = <MethodCall>[];
     Uint8List? loaded;
 
@@ -60,7 +60,7 @@ void main() {
       final id = (calls.first.arguments as Map)['id'];
       await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .handlePlatformMessage(
-            'intragram/voice',
+            'lanbird/voice',
             const StandardMethodCodec().encodeMethodCall(
               MethodCall('completed', id),
             ),

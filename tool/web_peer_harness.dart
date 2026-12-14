@@ -7,9 +7,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/network/web_peer_evidence.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/network/web_peer_evidence.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +19,7 @@ Future<void> main() async {
     MaterialApp(
       home: Scaffold(
         body: Center(
-          child: Text('Intragram WebRTC QA · localhost:${harness.server.port}'),
+          child: Text('Lanbird WebRTC QA · localhost:${harness.server.port}'),
         ),
       ),
     ),
@@ -79,7 +79,7 @@ class _Harness {
     if (secret.length < 16) throw StateError('QA_SECRET required');
     await reset();
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-    debugPrint('INTRAGRAM_QA_PORT=${server.port}');
+    debugPrint('LANBIRD_QA_PORT=${server.port}');
     server.listen((request) async {
       if (request.headers.value('x-qa-secret') != secret ||
           request.headers.value('origin') != null) {
@@ -111,7 +111,7 @@ class _Harness {
     switch (path) {
       case '/raw-description':
         final pc = await createPeerConnection({'iceServers': []});
-        await pc.createDataChannel('intragram-web-v1', RTCDataChannelInit());
+        await pc.createDataChannel('lanbird-web-v1', RTCDataChannelInit());
         await pc.setLocalDescription(await pc.createOffer());
         await Future<void>.delayed(const Duration(seconds: 3));
         final description = await pc.getLocalDescription();

@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/widgets.dart';
 
-import 'package:intragram/core/display_regions.dart';
-import 'package:intragram/core/os_privacy.dart';
+import 'package:lanbird/core/display_regions.dart';
+import 'package:lanbird/core/os_privacy.dart';
 
 // 접힘선 양쪽이 이보다 좁으면 둘로 안 나눔 (접힘선에 걸친 작은 자유형 창 등)
 const kMinPaneWidth = 300.0;

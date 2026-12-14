@@ -149,7 +149,7 @@ extension _WebChatInboundMessages on _WebRoom {
   }) {
     if (closing || bridge._disposed || store.conversation(id) == null) return;
     final textBytes = utf8.encode(frame['text'] as String).length;
-    // Like native v7, inline/spill receivers drop text above 1 MiB.
+    // Like native v8, inline/spill receivers drop text above 1 MiB.
     if (store.largeMessageMode != LargeMessageMode.unlimited &&
         textBytes > kMaxInlineMessageBytes) {
       return;

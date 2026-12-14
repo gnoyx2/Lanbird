@@ -1,11 +1,11 @@
-name: intragram
+name: lanbird
 description: "Local-network P2P ephemeral messenger"
 # 앱이라 pub.dev에 실수로 올라가지 않게 막음
 publish_to: 'none'
 
 # 버전+빌드 번호. Android는 versionName·versionCode, iOS는 CFBundleShortVersionString·CFBundleVersion,
 # Windows는 제품·파일 버전과 빌드 접미사가 됨 (flutter build의 --build-name·--build-number로 덮을 수 있음)
-version: 1.0.3+14
+version: 1.0.4+16
 
 environment:
   sdk: ^3.12.2
@@ -54,10 +54,10 @@ flutter:
   uses-material-design: true
 
   fonts:
-    - family: IntragramSans
+    - family: LanbirdSans
       fonts:
         - asset: assets/fonts/NotoSansKR.ttf
-    - family: IntragramEmoji
+    - family: LanbirdEmoji
       fonts:
         - asset: assets/fonts/NotoEmoji.ttf
     - family: Roboto

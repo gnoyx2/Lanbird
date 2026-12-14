@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/network/peer_link.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/network/peer_link.dart';
 
 import 'support/handshake_pair.dart';
 

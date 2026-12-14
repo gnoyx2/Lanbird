@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/web_chat_bridge.dart';
-import 'package:intragram/network/room_integrity.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/network/web_peer_protocol.dart';
+import 'package:lanbird/network/web_chat_bridge.dart';
+import 'package:lanbird/network/room_integrity.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/network/web_peer_protocol.dart';
 import 'support/web_chat_rig.dart';
 import 'web_peer_fake.dart';
 

@@ -1,4 +1,4 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'dart:async';
 import 'dart:io' show Process, ProcessException, ProcessSignal;
 import 'dart:math' as math;
@@ -11,16 +11,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:record/record.dart';
 
-import 'package:intragram/core/app_settings.dart';
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/secure_bytes.dart';
-import 'package:intragram/core/voice_producer_registry.dart';
-import 'package:intragram/core/voice/linux_audio.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/motion.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/core/app_settings.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/secure_bytes.dart';
+import 'package:lanbird/core/voice_producer_registry.dart';
+import 'package:lanbird/core/voice/linux_audio.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/motion.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 part 'voice_recorder/voice_capture.dart';
 part 'voice_recorder/wav.dart';

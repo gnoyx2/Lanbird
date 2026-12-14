@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/voice/voice_clip.dart';
-import 'package:intragram/core/voice/voice_wav.dart';
-import 'package:intragram/network/protocol.dart';
+import 'package:lanbird/core/voice/voice_clip.dart';
+import 'package:lanbird/core/voice/voice_wav.dart';
+import 'package:lanbird/network/protocol.dart';
 
 // 상대가 보낸 음성 바이트는 16비트 PCM WAV로 검사를 통과해야만 재생기에 닿음
 // (재생목록·다른 컨테이너로 해석돼 외부 주소를 가져오는 경로를 막음)

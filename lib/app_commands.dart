@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/widgets/keyboard_access.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/widgets/keyboard_access.dart';
 import 'package:flutter/services.dart';
 
 import 'features/chat/open_chat.dart';
@@ -39,7 +39,7 @@ class AppCommands extends StatefulWidget {
 }
 
 class _AppCommandsState extends State<AppCommands> {
-  static const _menu = MethodChannel('intragram/menu');
+  static const _menu = MethodChannel('lanbird/menu');
 
   @override
   void initState() {

@@ -30,10 +30,10 @@ for needle in (
     "dmgbuild==1.6.7",
     "tiffutil -cathidpicheck macos/packaging/dmg-background.png macos/packaging/dmg-background@2x.png",
     "-s macos/packaging/dmg_settings.py",
-    "dist/intragram-macos.dmg",
+    "dist/lanbird-macos.dmg",
 ):
     assert needle in WORKFLOW, f"release.yml lacks {needle}"
-assert "hdiutil create -volname Intragram -srcfolder" not in WORKFLOW
+assert "hdiutil create -volname Lanbird -srcfolder" not in WORKFLOW
 assert "python3 tool/macos_dmg_test.py" in WORKFLOW
 
 print("macOS DMG: background, icon slots and release step pinned.")

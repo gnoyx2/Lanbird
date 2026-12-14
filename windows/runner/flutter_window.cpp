@@ -96,7 +96,7 @@ bool FlutterWindow::OnCreate() {
   RegisterPlugins(flutter_controller_->engine());
   privacy_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          flutter_controller_->engine()->messenger(), "intragram/privacy",
+          flutter_controller_->engine()->messenger(), "lanbird/privacy",
           &flutter::StandardMethodCodec::GetInstance());
   privacy_channel_->SetMethodCallHandler(
       [this](const auto& call, auto result) {

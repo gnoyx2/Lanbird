@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/transfer_tile.dart';
-import 'package:intragram/l10n/strings.dart';
+import 'package:lanbird/features/chat/transfer_tile.dart';
+import 'package:lanbird/l10n/strings.dart';
 
 // 크기·시각 표기가 기기 파일 앱과 OS 시계 설정을 그대로 따르는지 고정
 void main() {

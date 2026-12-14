@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:intragram/core/platform_files.dart';
+import 'package:lanbird/core/platform_files.dart';
 import 'dart:isolate';
 import 'dart:math';
 import 'dart:typed_data';
@@ -9,9 +9,9 @@ import 'package:flutter/foundation.dart' show visibleForTesting, kIsWeb;
 import 'package:flutter/services.dart' show MissingPluginException;
 import 'package:path/path.dart' as p;
 
-import 'package:intragram/core/private_dir.dart';
-import 'package:intragram/core/secure_bytes.dart';
-import 'package:intragram/network/crypto_engine.dart';
+import 'package:lanbird/core/private_dir.dart';
+import 'package:lanbird/core/secure_bytes.dart';
+import 'package:lanbird/network/crypto_engine.dart';
 import 'models.dart';
 
 part 'vault/settings.dart';

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/target_platform.dart';
-import 'package:intragram/core/wifi_info.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/core/target_platform.dart';
+import 'package:lanbird/core/wifi_info.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
 
 Future<void> showWifiInfoDialog(BuildContext context) {
   final s = S.of(context);

@@ -1,7 +1,7 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/org_auth.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/org_auth.dart';
 
 import 'support/test_identities.dart';
 

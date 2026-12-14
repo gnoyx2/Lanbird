@@ -5,11 +5,11 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/voice/pacat_voice_clip.dart';
-import 'package:intragram/core/voice/voice_clip.dart';
-import 'package:intragram/features/chat/transfer_tile.dart';
-import 'package:intragram/features/chat/voice_recorder.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/voice/pacat_voice_clip.dart';
+import 'package:lanbird/core/voice/voice_clip.dart';
+import 'package:lanbird/features/chat/transfer_tile.dart';
+import 'package:lanbird/features/chat/voice_recorder.dart';
+import 'package:lanbird/store/models.dart';
 
 import '../support/audio_process.dart';
 import '_harness.dart';

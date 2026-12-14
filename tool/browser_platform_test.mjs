@@ -29,46 +29,46 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', request => requests.push(request.url()));
     await page.goto(origin);
-    await page.waitForFunction(() => typeof window.intragramBrowserQA?.write === 'function');
+    await page.waitForFunction(() => typeof window.lanbirdBrowserQA?.write === 'function');
   }
-  await a.evaluate(() => window.intragramBrowserQA.write('first'));
-  assert.equal(await a.evaluate(() => window.intragramBrowserQA.read()), 'first');
-  await assert.rejects(b.evaluate(() => window.intragramBrowserQA.write('stale')));
-  await b.evaluate(() => window.intragramBrowserQA.reload());
-  assert.equal(await b.evaluate(() => window.intragramBrowserQA.read()), 'first');
-  await b.evaluate(() => window.intragramBrowserQA.write('second'));
-  await assert.rejects(a.evaluate(() => window.intragramBrowserQA.write('stale-again')));
-  await a.evaluate(() => window.intragramBrowserQA.reload());
-  await a.evaluate(() => window.intragramBrowserQA.erase());
-  await assert.rejects(b.evaluate(() => window.intragramBrowserQA.write('must-not-resurrect')));
-  await b.evaluate(() => window.intragramBrowserQA.reload());
-  await assert.rejects(b.evaluate(() => window.intragramBrowserQA.read()));
-  assert.match(await a.evaluate(() => window.intragramBrowserQA.vault()), /^PASS/);
-  const file = await a.evaluate(() => window.intragramBrowserQA.files());
-  assert.equal(await a.evaluate(path => window.intragramBrowserQA.contains(path), file), true);
+  await a.evaluate(() => window.lanbirdBrowserQA.write('first'));
+  assert.equal(await a.evaluate(() => window.lanbirdBrowserQA.read()), 'first');
+  await assert.rejects(b.evaluate(() => window.lanbirdBrowserQA.write('stale')));
+  await b.evaluate(() => window.lanbirdBrowserQA.reload());
+  assert.equal(await b.evaluate(() => window.lanbirdBrowserQA.read()), 'first');
+  await b.evaluate(() => window.lanbirdBrowserQA.write('second'));
+  await assert.rejects(a.evaluate(() => window.lanbirdBrowserQA.write('stale-again')));
+  await a.evaluate(() => window.lanbirdBrowserQA.reload());
+  await a.evaluate(() => window.lanbirdBrowserQA.erase());
+  await assert.rejects(b.evaluate(() => window.lanbirdBrowserQA.write('must-not-resurrect')));
+  await b.evaluate(() => window.lanbirdBrowserQA.reload());
+  await assert.rejects(b.evaluate(() => window.lanbirdBrowserQA.read()));
+  assert.match(await a.evaluate(() => window.lanbirdBrowserQA.vault()), /^PASS/);
+  const file = await a.evaluate(() => window.lanbirdBrowserQA.files());
+  assert.equal(await a.evaluate(path => window.lanbirdBrowserQA.contains(path), file), true);
   const download = a.waitForEvent('download');
-  await a.evaluate(path => window.intragramBrowserQA.save(path), file);
+  await a.evaluate(path => window.lanbirdBrowserQA.save(path), file);
   const saved = await download;
   assert.equal(saved.suggestedFilename(), '검증.bin');
   assert.deepEqual([...await readFile(await saved.path())], [0, 1, 2, 253, 254, 255]);
-  await a.evaluate(() => window.intragramBrowserQA.clear());
-  assert.equal(await a.evaluate(path => window.intragramBrowserQA.contains(path), file), false);
+  await a.evaluate(() => window.lanbirdBrowserQA.clear());
+  assert.equal(await a.evaluate(path => window.lanbirdBrowserQA.contains(path), file), false);
   await a.getByRole('button', { name: 'Run voice test', exact: true }).click();
-  await a.waitForFunction(() => typeof window.intragramVoiceQA === 'string');
-  assert.match(await a.evaluate(() => window.intragramVoiceQA), /^PASS/);
+  await a.waitForFunction(() => typeof window.lanbirdVoiceQA === 'string');
+  assert.match(await a.evaluate(() => window.lanbirdVoiceQA), /^PASS/);
   // OPFS receive folders: one per tab under a Web Lock; a later start removes only folders whose
   // tab is gone (closed-tab leftovers, old flat files) and never a live tab's folder.
   const opfsNames = page => page.evaluate(async () => {
     const root = await navigator.storage.getDirectory();
-    let dir; try { dir = await root.getDirectoryHandle('intragram-recv-tmp'); } catch { return []; }
+    let dir; try { dir = await root.getDirectoryHandle('lanbird-recv-tmp'); } catch { return []; }
     const names = []; for await (const name of dir.keys()) names.push(name); return names.sort();
   });
-  assert.equal(await a.evaluate(() => window.intragramBrowserQA.opfsSession()), true);
-  assert.equal(await b.evaluate(() => window.intragramBrowserQA.opfsSession()), true);
+  assert.equal(await a.evaluate(() => window.lanbirdBrowserQA.opfsSession()), true);
+  assert.equal(await b.evaluate(() => window.lanbirdBrowserQA.opfsSession()), true);
   const live = await opfsNames(a);
   assert.equal(live.length, 2);
   await b.evaluate(async () => {
-    const tmp = await (await navigator.storage.getDirectory()).getDirectoryHandle('intragram-recv-tmp');
+    const tmp = await (await navigator.storage.getDirectory()).getDirectoryHandle('lanbird-recv-tmp');
     const stale = await tmp.getDirectoryHandle('feedfacecafebeef', { create: true });
     for (const [parent, name] of [[stale, 'recv-1-closed-tab.part'], [tmp, 'recv-0-old-flat.part']]) {
       const writable = await (await parent.getFileHandle(name, { create: true })).createWritable();
@@ -76,16 +76,16 @@ try {
     }
   });
   assert.equal((await opfsNames(a)).length, 4);
-  await a.evaluate(() => window.intragramBrowserQA.opfsSweep());
+  await a.evaluate(() => window.lanbirdBrowserQA.opfsSweep());
   assert.deepEqual(await opfsNames(a), live);
-  const heldLocks = () => a.evaluate(async () => (await navigator.locks.query()).held.map(l => l.name).filter(n => n.startsWith('intragram-recv-tmp-')));
+  const heldLocks = () => a.evaluate(async () => (await navigator.locks.query()).held.map(l => l.name).filter(n => n.startsWith('lanbird-recv-tmp-')));
   assert.equal((await heldLocks()).length, 2);
   await b.close();
   let held = await heldLocks();
   for (let i = 0; i < 50 && held.length !== 1; i++) { await a.waitForTimeout(100); held = await heldLocks(); }
   assert.equal(held.length, 1, 'closing a tab releases its folder lock');
-  await a.evaluate(() => window.intragramBrowserQA.opfsSweep());
-  assert.deepEqual(await opfsNames(a), [held[0].slice('intragram-recv-tmp-'.length)]);
+  await a.evaluate(() => window.lanbirdBrowserQA.opfsSweep());
+  assert.deepEqual(await opfsNames(a), [held[0].slice('lanbird-recv-tmp-'.length)]);
   assert.deepEqual(errors, []);
   assert.ok(requests.every(url => url.startsWith(origin + '/') || url.startsWith('blob:')), 'no outside requests');
   console.log('PASS: shared native vault PIN/duress codec in browser, IndexedDB revision conflicts and tombstones, received file ownership/exact download/cleanup, actual shared WAV playback, per-tab OPFS receive folders removed only after their tab closed, no outside requests');

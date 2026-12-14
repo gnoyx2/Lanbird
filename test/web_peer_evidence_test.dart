@@ -5,11 +5,11 @@ import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/audit/anchor_bundle.dart';
-import 'package:intragram/audit/evidence_entry.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/network/web_peer_evidence.dart';
+import 'package:lanbird/audit/anchor_bundle.dart';
+import 'package:lanbird/audit/evidence_entry.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/network/web_peer_evidence.dart';
 
 Future<AppIdentity> _identity(int byte) async {
   final seed = Uint8List.fromList(List.filled(32, byte));

@@ -4,12 +4,12 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/core/secure_bytes.dart' show generateSecureToken;
-import 'package:intragram/core/windows_firewall.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/core/secure_bytes.dart' show generateSecureToken;
+import 'package:lanbird/core/windows_firewall.dart';
 import 'discovery_engine.dart';
 import 'local_server.dart';
 
@@ -113,7 +113,7 @@ class ServerController extends Notifier<ServerState> {
             FlutterErrorDetails(
               exception: error,
               stack: stack,
-              library: 'Intragram network',
+              library: 'Lanbird network',
               context: ErrorDescription('registering an inbound WebSocket'),
             ),
           );

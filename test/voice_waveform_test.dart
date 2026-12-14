@@ -2,8 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/transfer_tile.dart';
-import 'package:intragram/features/chat/voice_recorder.dart';
+import 'package:lanbird/features/chat/transfer_tile.dart';
+import 'package:lanbird/features/chat/voice_recorder.dart';
 
 Uint8List _pcm(Iterable<int> samples) {
   final list = samples.toList();

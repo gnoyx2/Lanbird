@@ -34,7 +34,7 @@ Wi-Fi 검증은 아직 미실시**이므로 전체 플랫폼 정식 지원(`supp
   59초 안에 다른 앱에서 같은 글을 복사하면 61초 뒤에도 남는지, 연달아 두 번 복사하면
   두 번째 기준 60초인지 x64·ARM64에서 확인. 비활성/최소화 창 수신(새 메시지·파일 제안)은
   Toast 없이 작업 표시줄만 점멸, 포커스 복귀 시 중단. `flutter run` 콘솔에
-  `Intragram: capture exclusion failed (error N)`이 나와도 앱은 계속 동작해야 함. 상·하·좌·우 배치, 125~200% DPI·모니터 이동·Snap 후
+  `Lanbird: capture exclusion failed (error N)`이 나와도 앱은 계속 동작해야 함. 상·하·좌·우 배치, 125~200% DPI·모니터 이동·Snap 후
   캡처 제외를 실제 Recall/캡처 도구로 확인. OS 캡처 제외는 절대적 보안 경계가 아님.
 - GNOME 50 Wayland·Ubuntu·Pantheon·Budgie는 CSD, KDE Plasma 6·Sway·Hyprland·
   COSMIC·i3는 SSD/타일링 장식 확인. 포털 미설치·중단에도 시작과 접근성 변경이
@@ -88,7 +88,7 @@ Wi-Fi 검증은 아직 미실시**이므로 전체 플랫폼 정식 지원(`supp
 | N7 | 포털 OFF | 이전 QR 토큰으로 더 이상 접속 안 됨 |
 | N8 | 방화벽 허용/거부(Windows 방화벽 프롬프트, macOS 로컬 네트워크, Linux ufw) | 거부 시 서버 바인드 실패를 오류로 표시, 허용 시 정상 |
 | N9 | 공인망 경로 없음: 스마트폰 셀룰러만 켠 상태, 패킷 캡처(또는 공유기 로그)로 앱이 공인 IP로 나가는지 확인. Android·iOS는 캡처 중 QR 스캔도 한 번 함(스캐너는 네트워크를 안 씀) | 공인 IP로의 연결 시도 0 |
-| N10 | 앱 버전이 다른 기기(프로토콜 v7 아님), 캐시된 구 웹 클라이언트 | 내가 건 연결은 "버전 불일치" 줄과 함께 닫힘. 상대가 건 연결은 타일을 남기지 않고 닫힘 |
+| N10 | 앱 버전이 다른 기기(프로토콜 v8 아님), 캐시된 구 웹 클라이언트 | 내가 건 연결은 "버전 불일치" 줄과 함께 닫힘. 상대가 건 연결은 타일을 남기지 않고 닫힘 |
 | N11 | 공인 IPv4를 주는 망(캠퍼스·회사 Wi-Fi)이나 CGNAT(100.64/10) 핫스팟 | "이 Wi-Fi에서는 쓸 수 없음" 배너에 받은 주소와 폰 핫스팟 안내. "Wi-Fi 없음"이라고 하지 않음 |
 | N12 | 기기 코드 QR(신원 카드)로 연결, 같은 주소에 다른 기기를 띄운 뒤 그 QR로 다시 연결 | 처음엔 연결됨. 다른 기기면 신원이 달라 거부됨(그 기기를 믿지 않음) |
 | N13 | 가상 인터페이스가 같이 있는 기기: VM·테더링 브리지(UTM·Parallels·VMware)나 VPN을 켠 Mac, 셀룰러가 10.x 사설 주소를 받는 iPhone·Android | 기기 코드·포털 QR 주소가 Wi-Fi(en0·wlan0) 주소이고 같은 Wi-Fi의 상대가 그 주소로 연결됨 |
@@ -102,12 +102,12 @@ Wi-Fi 검증은 아직 미실시**이므로 전체 플랫폼 정식 지원(`supp
 
 | ID | 절차 | 기대 결과 |
 | :-- | :-- | :-- |
-| W1 | 같은 Wi-Fi의 서로 다른 두 기기에서 HTTPS 웹페이지 열기. Chrome/Edge, Firefox, macOS Safari, iOS Safari, Android Chrome 조합별로 `IGW1.` 초대·응답 코드를 교환 | 양쪽 연결됨, 같은 6자리 확인 번호, 텍스트가 양방향으로 전달됨. 로컬 후보 수집이 제한된 브라우저는 설명과 함께 실패하고 새 연결 가능 |
+| W1 | 같은 Wi-Fi의 서로 다른 두 기기에서 HTTPS 웹페이지 열기. Chrome/Edge, Firefox, macOS Safari, iOS Safari, Android Chrome 조합별로 `LBW1.` 초대·응답 코드를 교환 | 양쪽 연결됨, 같은 6자리 확인 번호, 텍스트가 양방향으로 전달됨. 로컬 후보 수집이 제한된 브라우저는 설명과 함께 실패하고 새 연결 가능 |
 | W2 | 양방향 파일 제안·수락·거절·취소, 빈 파일·한글 파일명·수 GiB 파일(브라우저 OPFS·앱 폴더 스트림)·64 GiB 초과 파일. 받은 파일을 저장해 SHA-256 비교 | 수락 전 바이트 수신 없음, 정상 완료 파일은 원본과 일치, 취소·실패는 저장 버튼 없음. 상한 초과는 안내 후 거부 |
 | W3 | OPFS 쓰기나 Web Locks가 없는 브라우저에서 수신 파일을 저장하지 않은 채 합계 100 MiB를 넘게 받기, 기존 파일 저장 후 목록에서 제거하고 다시 수락 | 메모리 예산 초과는 거부, 목록에서 제거 후 다음 파일 수락 가능. 저장된 다운로드는 그대로 남음 |
 | W4 | 연결 중 양쪽에서 동시에 파일 보내기, 전송 중 한쪽 탭 닫기·Wi-Fi 끊기, 다시 새 코드 교환 | 양방향 전송은 독립, 끊긴 전송은 실패/취소로 끝남, 새 세션 정상 동작. 이미 저장한 파일은 지우지 않음 |
 | W5 | 손상된 코드·응답란의 초대 코드·공인 IP 후보·과도하게 긴 코드 입력, 링크 입력란에 공인 IP·hostname·userinfo·다른 경로 넣기 | 연결이나 이동 없이 오류 표시. 토큰·코드가 오류 메시지에 출력되지 않음 |
-| W6 | 앱의 앱·웹 암호화 연결 → `IGW1.` 초대·응답 코드 교환 → 앱과 웹 양쪽 번호 비교. 이전 `IGA1.`/HTTP 초대도 입력 | 앱↔웹 메시지·파일은 DTLS 채널로 왕복하고 HTTP 파일 경로를 사용하지 않음. 이전 평문 초대는 웹에서 거부 |
+| W6 | 앱의 앱·웹 암호화 연결 → `LBW1.` 초대·응답 코드 교환 → 앱과 웹 양쪽 번호 비교. 이전 `LBA1.`/HTTP 초대도 입력 | 앱↔웹 메시지·파일은 DTLS 채널로 왕복하고 HTTP 파일 경로를 사용하지 않음. 이전 평문 초대는 웹에서 거부 |
 | W7 | 대화·수신 파일이 있는 상태에서 연결 끝내기·새로고침·페이지 이탈·BFCache 복귀 | 현재 탭의 대화·수신 파일·초대 코드 해제, 이전 대화를 다시 표시하지 않음. 재연결에는 새 코드 필요 |
 | W8 | 한국어/영어·라이트/다크·키보드만 사용·스크린 리더·200% 글꼴·모바일 키보드·320px 폭 | 입력·전송·수신 승인·종료 제어에 접근 가능, 포커스·오류 상태 확인 가능, 가로 넘침 없음 |
 | W9 | 개발자 도구와 네트워크 로그에서 최초 로딩 후 연결·전송 관찰. VPN·mDNS 차단·AP isolation 조합도 확인 | 분석·시그널링·STUN·TURN 서비스로의 요청 없음. 브라우저 WebRTC/mDNS 동작과 실패 원인을 별도로 기록하고 물리 LAN 이탈 불가라고 판정하지 않음 |
@@ -233,7 +233,7 @@ Wi-Fi 검증은 아직 미실시**이므로 전체 플랫폼 정식 지원(`supp
   동작(포털 없으면 보내기·수락·음성 저장에서 "파일 대화상자를 열지 못함" 안내, parecord 없으면
   녹음 실패에 패키지 안내, avahi 없으면 탐색 오류에 데몬 안내), 파일 관리자 연동, mDNS와 방화벽,
   tar 해제 뒤 실행 권한. `./install.sh` 뒤 앱 메뉴에 아이콘과 함께 뜨고 실행되는지, 창·작업
-  표시줄 아이콘이 Intragram 마크인지(GNOME·KDE, Wayland·X11), `--uninstall`로 빠지는지.
+  표시줄 아이콘이 Lanbird 마크인지(GNOME·KDE, Wayland·X11), `--uninstall`로 빠지는지.
   한국어 데스크톱(`ko_KR.UTF-8`)에서도 Wi-Fi 정보 창에 연결된 네트워크가 뜨는지.
 - **QR 스캔(Android·iOS)**: 기기 코드·포털·보안 코드 QR을 밝은 곳·어두운 곳·화면 밝기 최저에서 30cm 안팎으로
   찍기, 화면 회전, 스캔 중 홈으로 나갔다 오기, 카메라 권한 거부 뒤 설정에서 켜고 돌아오기, 카메라 없는
@@ -244,7 +244,7 @@ Wi-Fi 검증은 아직 미실시**이므로 전체 플랫폼 정식 지원(`supp
   `adb logcat`), 포그라운드 서비스 알림, `adb shell dumpsys package <id>`에서
   백업 불가(`allowBackup=false`) 확인, 최근 앱 화면과 스크린샷이 가려지는지(FLAG_SECURE),
   16KB 페이지 기기(또는 에뮬레이터)에서 실행. Android 13~16 및 target SDK 36에서는 NEARBY_WIFI_DEVICES 권한 없이
-  mDNS 탐색이 되는지, 상태 표시줄·알림의 작은 아이콘이 흰 네모가 아니라 Intragram 마크인지.
+  mDNS 탐색이 되는지, 상태 표시줄·알림의 작은 아이콘이 흰 네모가 아니라 Lanbird 마크인지.
 - **iOS/iPadOS**: 로컬 네트워크 권한 거부 시 안내(연결 실패 안내와 점검표의 "설정
   열기"), 카메라 QR 스캔과 카메라 거부 화면, Files 앱에서 받은 파일 확인. iPad는 Split
   View·Stage Manager, 외장 키보드 단축키와 포인터, 가로(목록·대화 2단)와 세로·Split View
@@ -257,15 +257,15 @@ Wi-Fi 검증은 아직 미실시**이므로 전체 플랫폼 정식 지원(`supp
   뜨는지.
 - **Windows**: 배율 125%·150%·200% 화면에서 첫 실행 창이 작업 영역 안 가운데에 뜨는지(1080p@150%는
   창이 화면에 맞게 줄어듦), 새 Wi-Fi(공용)에서 점검표의 *설정 열기*가 네트워크 프로필 화면을 여는지,
-  보관소·신원 파일이 `%LOCALAPPDATA%\IntraGram\IntraGram\IntraGram` 아래 생기고 예전
-  `%APPDATA%` 쪽 파일은 옮겨지는지, 방화벽 창의 프로그램 설명이 "Intragram - local network messenger"인지.
+  보관소·신원 파일이 `%LOCALAPPDATA%\Lanbird\Lanbird\Lanbird` 아래 생기고 예전
+  `%APPDATA%` 쪽 파일은 옮겨지는지, 방화벽 창의 프로그램 설명이 "Lanbird - local network messenger"인지.
   영어·한국어 Windows 각각에서 Wi-Fi 정보 창에 채널·모드·속도·신호·보안이 다 뜨는지(빈 칸이 있으면
   `netsh wlan show interfaces` 출력을 기록에 붙임), Windows 11 24H2 이상에서 위치 서비스를 끄면 위치
   권한 창 없이 "네트워크 상세 정보를 못 읽음"만 뜨는지.
 - **macOS**: README 설치 경로대로 Gatekeeper 통과(15 이상은 "그래도 열기"), 로컬 네트워크
   권한 거부 시 안내, 샌드박스 안에서 받은 파일 저장 위치와 열기(사용자가 고른 폴더의 파일도 *열기*·
   *Finder에서 보기*가 되는지). 받는 중에 앱을 강제 종료(`kill -9`)하고 다시 열면 고른 폴더
-  (그 사이 옮겼어도)의 `.intragram-*.part`가 지워지는지. macOS는 스크린샷을 감지하지 않으므로(샌드박스 앱이
+  (그 사이 옮겼어도)의 `.lanbird-*.part`가 지워지는지. macOS는 스크린샷을 감지하지 않으므로(샌드박스 앱이
   바탕화면 스크린샷을 못 보고 다른 앱의 화면 캡처까지 잡아서 뺌) ⌘⇧3로 찍거나 다른 앱이 캡처 파일을 저장해도
   상대에게 스크린샷 알림이 가지 않는지,
   Wi-Fi 정보의 네트워크 이름이 "macOS가 이름을 가림"으로 뜨는지. 메뉴 막대 *설정…*(⌘,),
@@ -333,20 +333,20 @@ Windows 11 Home 25H2 x64의 기존 실행 창을 Computer Use(@oai/sky)로 직�
 | U20 PIN·F8·8-Windows 위치 | NOT RUN | [GPT-CLI] 22:33 재개: 위치 Allow·Wi-Fi 상세 정상 표시 기준선과 수신 QA 파일 3개 크기/해시 기준선 확인. 위치 OFF·iPhone 화면/진동 사용자 응답 대기. 보관/PIN·OS 설정 변경/재시작 미실행. Computer Use 보안/개인정보 설정 변경 금지에 따라 해당 변경은 사용자 직접 조작 뒤 검증 필요. |
 | N12/8-QR·iPhone 단독·F7/Z1-b/Z2·전체 정리 | NOT RUN | [GPT-CLI] 현재/옛 QR·물리 iPhone·최종 소거 시험 미실행. 앱 재시작·데이터 삭제 안 함. 22:28 [GPT-CLI] 현재 연결 프로필 Public·방화벽 시험 규칙 13개·실행 중 QA 감시 스크립트 0개 확인, 시험 파일과 기존 기록 정리는 미완료. 이번 변경한 앱 테마/글자·최대화는 원복 확인. |
 
-세부 시간순 기록은 Windows 로컬 `intragram-qa-teamA/logs/qa-log.md`에 보존한다.
+세부 시간순 기록은 Windows 로컬 `lanbird-qa-teamA/logs/qa-log.md`에 보존한다.
 개인 클립보드 내용·원본 감시 기록·스크린샷·정확한 IP·계정명은 저장소에 올리지 않는다.
 
 
 ### 2026-12-02~03 Team A Windows 11 ↔ iPhone 12 Pro 최종 — [Claude]
 
-위 [GPT-CLI] 기록과 같은 **v1.0.3 QA 빌드(캡처 제외만 해제)**(Windows 11 Home 25H2 x64)와 iPhone 12 Pro(iOS 26.5.2, Intragram 1.0.3)로 시험했다.
+위 [GPT-CLI] 기록과 같은 **v1.0.3 QA 빌드(캡처 제외만 해제)**(Windows 11 Home 25H2 x64)와 iPhone 12 Pro(iOS 26.5.2, Lanbird 1.0.3)로 시험했다.
 위 표에서 NOT RUN이던 N8-b·F9 재시험, U20 PIN·F8·8-Windows 위치, N12/8-QR·F7/Z2·전체 정리 행은 아래 결과가 이어받는다. 기존 FAIL을 PASS로 바꾸지 않는다.
 근거 표기: [Claude] 화면·파일·감시 기록 직접 확인, [사용자] 사용자 육안 확인. 캡처 차단·방화벽·설치 판정은 정식 빌드 결과만 인정한다.
 
 | ID / 범위 | 결과 | 재현·관찰·한계 |
 | :-- | :-- | :-- |
 | F9 / iOS 백그라운드 알림 | FAIL | 2회 재현(공용 핫스팟, 수신을 허용한 개인 네트워크): 연결된 iPhone을 백그라운드로 보내면 연결이 바로 끊김 → Windows에서 보낸 메시지는 실패·재시도 표시, iPhone 알림 없음 → 앱 복귀 후 재연결돼도 자동 재전송 없음. 원인 추정: 백그라운드 전환 시 소켓 종료, 백그라운드 수신 경로 없음, 재연결 시 미전송 재시도 없음. |
-| F9 / Windows 클립보드 바로 보내기 60초 비우기 | FAIL | 다른 앱에서 넣은 텍스트를 입력칸 클립보드 버튼으로 전송 → 103초 뒤까지 클립보드 유지(감시 기록에 비움 없음). 앱 자체 복사본은 60.1초에 비워짐 → 클립보드 바로 보내기 경로에만 비우기가 빠진 것으로 보임. iOS는 Intragram 화면에서 70초 대기 시 비워짐(PASS, 다른 앱에서 기다리면 남는 것은 iOS 제약). |
+| F9 / Windows 클립보드 바로 보내기 60초 비우기 | FAIL | 다른 앱에서 넣은 텍스트를 입력칸 클립보드 버튼으로 전송 → 103초 뒤까지 클립보드 유지(감시 기록에 비움 없음). 앱 자체 복사본은 60.1초에 비워짐 → 클립보드 바로 보내기 경로에만 비우기가 빠진 것으로 보임. iOS는 Lanbird 화면에서 70초 대기 시 비워짐(PASS, 다른 앱에서 기다리면 남는 것은 iOS 제약). |
 | F9 / Windows 최소화 중 수신, iOS 뷰어·공유·파일 저장 | PASS | Windows는 설계대로 작업 표시줄 점멸, 클릭하면 그 대화가 열림. [사용자] iPhone 이미지 뷰어·공유 시트·'파일에 저장' 확인. |
 | 8-Windows / 위치 서비스 꺼짐 안내 | FAIL (경미) | Windows 위치 서비스 끔 → 홈 신원 카드 Wi-Fi 아이콘 → "이 기기에서 네트워크 상세 정보를 못 읽음."만 표시, 위치가 원인이라는 안내 없음 → 위치 켜면 채널·모드·속도·신호·보안 정상. Windows용 위치 안내 분기가 없음(macOS용만 있음). |
 | F8 / Windows 보관소 | PASS (Windows) | 보관 켬 + PIN(6자 이상 강제) → 보관 파일 암호화(평문 없음) → 재시작 시 잠긴 보관소 → 틀린 PIN은 거부, 파일 해시·수정 시각 불변 → 올바른 PIN으로 대화·이력 복원. PIN 제거(평문 저장 경고) → 재시작 시 PIN 없이 복원. iOS 백업 제외·파일 보호·파일 앱 표시는 NOT RUN. |
@@ -356,7 +356,7 @@ Windows 11 Home 25H2 x64의 기존 실행 창을 Computer Use(@oai/sky)로 직�
 | U4 / 배율 100·200% | PASS (일부) | 작업 표시줄 아이콘이 뭉개지지 않고 앱도 즉시 다시 그려짐. 16~32px 세부 비교와 각 배율의 Alt+Tab·탐색기는 NOT RUN. |
 | F7 | PASS | 긴급 소거(되돌릴 수 없다는 확인 창) → 대화·키 지움, 서버 멈춤 → 재시작 뒤 새 신원, 잠금·대화·보관 없음. |
 | Z2 | PASS | 소거 뒤 앱 데이터 폴더 비어 있음(보관 파일·받는 폴더 기억 파일 삭제), %TEMP% 전후 차이 없음, 보낸 원본 보존. 받은 파일이 있을 때만 '이번에 받은 파일도 함께 삭제'(기본 꺼짐)가 나오고, 체크하면 이번 실행에 받은 사본이 삭제됨. 이전 실행에서 받은 파일은 대상 아님. |
-| N12 / 8-QR | PASS | iPhone Intragram QR 스캔으로 Windows 새 신원에 연결됨 → 같은 주소·포트에 있던 이전 신원의 QR을 스캔하면 연결 안 됨([사용자] 전언, 정확한 문구 미기록). 셀룰러 단독(N9)은 NOT RUN. |
+| N12 / 8-QR | PASS | iPhone Lanbird QR 스캔으로 Windows 새 신원에 연결됨 → 같은 주소·포트에 있던 이전 신원의 QR을 스캔하면 연결 안 됨([사용자] 전언, 정확한 문구 미기록). 셀룰러 단독(N9)은 NOT RUN. |
 | U1 | PASS | [사용자] iPhone 12 Pro에서 키보드를 올린 채 세로→가로→세로, 입력칸·배너 안 가려짐. SE 계열 좁은 화면은 기기 없음. |
 | U9 | PASS (일부) | [사용자] 보내기·반응·나에게서 삭제 때 진동. 음성 녹음 임계값·세기 구분·시스템 진동 끈 상태는 NOT RUN. |
 | 8-iOS | PASS (일부) | 연결·검증·메시지·파일(1 GiB 포함)·증인 서명·QR 연결이 iPhone 12 Pro에서 동작. iOS 고유 실패는 F9 백그라운드. |
@@ -366,7 +366,7 @@ Windows 11 Home 25H2 x64의 기존 실행 창을 Computer Use(@oai/sky)로 직�
 
 정리(12-03 00:09): 방화벽 시험 규칙 0개, 시험 중 '개인'으로 바꾼 네트워크 프로필 모두 공용 복원, OS 표시·접근성·위치 원래 값, 시험 파일·감시 기록은 휴지통으로 이동.
 QA 빌드 브랜치(`qa/v1.0.3-allow-capture`, `qa-build/v1.0.3-allow-capture`)는 삭제 대상이며 사용자가 직접 지우기로 함.
-세부 시간순 기록은 Windows 로컬 `intragram-qa-teamA/logs/qa-log.md`에 있다. 개인 클립보드 내용·스크린샷·정확한 IP·계정명은 올리지 않는다.
+세부 시간순 기록은 Windows 로컬 `lanbird-qa-teamA/logs/qa-log.md`에 있다. 개인 클립보드 내용·스크린샷·정확한 IP·계정명은 올리지 않는다.
 
 ### 2026-12-02 Windows 11 ↔ Galaxy Z Flip8 Android 17 실기기 진행 기록 (`v1.0.3`)
 
@@ -377,9 +377,9 @@ Windows 11 PC와 물리 Galaxy Z Flip8(`SM-F776N`, Android 17, One UI 9)을 같�
 
 | 산출물 | SHA-256 앞 12자 | 릴리스 페이지 체크섬 대조 |
 | :-- | :-- | :-- |
-| `intragram-windows-x64-setup.exe` | `d626aa64b52c` | PASS |
-| `intragram-windows-x64-portable.zip` | `e4fb43332bed` | PASS |
-| `intragram-android.apk` | `4cea65819ef0` | PASS |
+| `lanbird-windows-x64-setup.exe` | `d626aa64b52c` | PASS |
+| `lanbird-windows-x64-portable.zip` | `e4fb43332bed` | PASS |
+| `lanbird-android.apk` | `4cea65819ef0` | PASS |
 
 | ID | 결과 | 실측 범위 |
 | :-- | :-- | :-- |
@@ -389,7 +389,7 @@ Windows 11 PC와 물리 Galaxy Z Flip8(`SM-F776N`, Android 17, One UI 9)을 같�
 | N2 | PASS | Android에서 Windows의 사설 IPv4와 포트를 직접 입력해 연결했고 Windows에서 해당 Android가 온라인으로 표시됐다. 공인 IPv4·루프백·`0x` 16진 표기·선행 0 표기는 모두 연결 없이 입력 오류로 거부됐다. |
 | N13 | PASS | Android의 셀룰러 데이터와 Wi-Fi를 동시에 켠 상태에서 기기 코드·포털이 셀룰러 인터페이스가 아닌 `wlan0` 사설 주소를 선택했고, 같은 Wi-Fi의 Windows 앱이 그 주소로 연결됐다. |
 | F7 | PASS | 시험 메시지와 대화가 있는 상태에서 Android Panic wipe를 실행하자 진행 중 대화가 즉시 0개가 되고 서버가 중지됐다. 외부 앱 데이터 디렉터리는 존재하지 않았으며, 프로세스 재시작 뒤 기기 별칭이 바뀌어 새 신원 생성도 확인했다. |
-| F6 | PASS | 검증 전 배지와 양쪽의 동일한 6자리 코드를 확인하고, Galaxy Z Flip8로 Windows 보안 QR을 실물 스캔한 뒤 양쪽 `검증됨 · 종단 간 암호화` 전환을 확인했다. 검증된 Android에서 파일 자동 수락을 켠 뒤 Windows가 66 B 파일을 보내자 수락창 없이 저장됐고 동명 두 번째 파일은 `(1)`로 처리됐다. 이어 Android에서 `숫자가 달라요`를 누르자 가로채기 경고가 표시되고 즉시 양쪽 오프라인·Intragram TCP 연결 0건이 됐다. 재검증 뒤 자동 수락 설정은 다시 껐다. |
+| F6 | PASS | 검증 전 배지와 양쪽의 동일한 6자리 코드를 확인하고, Galaxy Z Flip8로 Windows 보안 QR을 실물 스캔한 뒤 양쪽 `검증됨 · 종단 간 암호화` 전환을 확인했다. 검증된 Android에서 파일 자동 수락을 켠 뒤 Windows가 66 B 파일을 보내자 수락창 없이 저장됐고 동명 두 번째 파일은 `(1)`로 처리됐다. 이어 Android에서 `숫자가 달라요`를 누르자 가로채기 경고가 표시되고 즉시 양쪽 오프라인·Lanbird TCP 연결 0건이 됐다. 재검증 뒤 자동 수락 설정은 다시 껐다. |
 | N3 | PASS | Windows 레거시 게스트 포털을 켜고 Galaxy Z Flip8 실물 카메라로 포털 QR을 스캔해 입장했다. 완료 직후 Windows 포털 포트의 단일 ESTABLISHED 상대가 Android `wlan0` 주소와 일치했고, 로컬 서버도 LISTEN 상태였다. 전체 IP와 토큰은 기록하지 않았다. |
 | 8절 QR 스캔 (Android) | PASS | Windows 기기 코드 QR은 Galaxy Z Flip8 후면 카메라로 25~40 cm에서 인식돼 해당 대화와 실제 TCP 연결로 이어졌고, 보안 코드 QR은 양쪽 `검증됨` 전환으로 확인했다. 포털 QR은 약 30 cm·어두운 환경·Windows 화면 밝기 최저·단말 90도 회전·스캔 중 홈 이탈 후 복귀 조건을 물리 수행했으며, 완료 직후 포털 연결 상대가 Android `wlan0`임을 확인했다. |
 
@@ -408,7 +408,7 @@ Windows 11 PC와 물리 Galaxy Z Flip8(`SM-F776N`, Android 17, One UI 9)을 같�
 현재 재현된 실패는 `I2`(알림 권한 거부 상태의 안내·설정 이동 누락), `N6`(연결 유지와 지속 알림을 켜고
 화면을 끈 deep idle에서 약 16분 뒤 앱 프로세스는 살아 있지만 포그라운드 연결 서비스와 지속 알림이 사라짐),
 `U1`(Android `320×568dp`를 가로로 돌리고 화면 키보드를 열면 입력창은 키보드 위에 남지만 코드 미확인
-배너가 접근성 트리에서 사라짐), `W6`(Android 웹 앱이 만든 정상 `IGW1.` 응답 코드를 Windows `v1.0.3`
+배너가 접근성 트리에서 사라짐), `W6`(Android 웹 앱이 만든 정상 `LBW1.` 응답 코드를 Windows `v1.0.3`
 앱이 거부)이다. 수정·재검증 전에는 PASS로 올리지 않는다.
 
 ### 새 암호화 웹 연결 자동 검증 (2026-11-06)
@@ -426,11 +426,11 @@ HTTP 요청이 없음을 확인했습니다. 테스트 전용 Flutter 진입점�
 | I1, N9, Z1(기본), 8절(메뉴·임시소거) | Mac (분리 QA 번들) | macOS 27.0.1 | 소스 `3535ecfec882` (`com.yonghun0310.intragram.qa`) | 사설 Wi-Fi (RFC 1918) | 2026-10-26 22:24 KST | 참고(QA 번들) | 첫 실행·한국어 메뉴·포털 인라인 CSP·사설 소켓만 바인드(`lsof`/`nettop` 공인 연결 0)·`kill -9` 재시작 뒤 `tmp`/`Caches` 소거·기본 디스크 대화 잔존 0건 확인. 실제 배포 산출물(`a1b081875e2b`) QA 아님 |
 | I1, I2(로컬 네트워크), N1, Z1(기본) | iPhone SE (분리 QA 번들) | iOS 27.0.1 | 소스 `3535ecfec882` (`com.yonghun0310.intragram.qa`) | 사설 Wi-Fi (RFC 1918) | 2026-10-26 22:31 KST | 참고(QA 번들) | 기존 설치 앱과 분리 설치·첫 실행, 로컬 네트워크 허용 후 Mac QA와 실제 LAN TCP 세션 수립, 컨테이너에 `identity.json`(`alias`만) 외 대화 파일 없음 확인. 개발 서명 QA 번들이라 단계 1 산출물 통과 아님 |
 | N3(이슈 수정·재설치), I1 | iPhone SE (분리 QA 번들) | iOS 27.0.1 | 소스 `7dc9a53fe02d` (`com.yonghun0310.intragram.qa`, `1.0.0+8`) | 사설 Wi-Fi (RFC 1918) | 2026-10-26 23:00 KST | 참고(QA 번들) | `3535ecfec882`(`1.0.0+7`)에서 브라우저 게스트 접속 순간 중복 mDNS 등록(`DNSServiceProcessResult`)으로 발생하던 iOS 호스트 멈춤(`0x8BADF00D`)을 `7dc9a53`에서 직렬화·웹 포털 방 힌트 제외로 수정(회귀 테스트 추가) 후 분리 번들에 재설치·실행 확인, 기존 앱 데이터 보존 확인. 전체 게스트 시나리오(`N3`/`N7`/`F5`/`U15`) 수동 재확인은 미완료 |
-| 단계 1·2 전 항목 (실제 릴리스 산출물) | macOS universal | macOS 27.0.1 | `a1b081875e2b` (`intragram-macos.zip`), `62a9ae26a30c` (`.dmg`) | — | 2026-10-27 | NOT RUN | 기존 설치 앱 데이터 보존을 위해 정식 번들(`com.yonghun0310.intragram`) 미실행; 파일 전송·포털·보관소·긴급 소거·캡처·접근성 실기기 미실시 |
-| 단계 1·2 전 항목 (실제 릴리스 산출물) | iPhone / iPad | iOS 27.0.1 / 27.1 | `47e40fa809ad` (`intragram-ios-unsigned.ipa`) | — | 2026-10-27 | NOT RUN | CI 산출물 미서명, 배포 서명 미구성; 파일 전송·포털 QR·보관소 PIN·긴급 소거·접근성 및 iPadOS·iOS 27.1 폴더블(`5a F1`~`F10`) 실기기 없음 |
+| 단계 1·2 전 항목 (실제 릴리스 산출물) | macOS universal | macOS 27.0.1 | `a1b081875e2b` (`lanbird-macos.zip`), `62a9ae26a30c` (`.dmg`) | — | 2026-10-27 | NOT RUN | 기존 설치 앱 데이터 보존을 위해 정식 번들(`com.yonghun0310.intragram`) 미실행; 파일 전송·포털·보관소·긴급 소거·캡처·접근성 실기기 미실시 |
+| 단계 1·2 전 항목 (실제 릴리스 산출물) | iPhone / iPad | iOS 27.0.1 / 27.1 | `47e40fa809ad` (`lanbird-ios-unsigned.ipa`) | — | 2026-10-27 | NOT RUN | CI 산출물 미서명, 배포 서명 미구성; 파일 전송·포털 QR·보관소 PIN·긴급 소거·접근성 및 iPadOS·iOS 27.1 폴더블(`5a F1`~`F10`) 실기기 없음 |
 | 단계 1·2 전 항목 | Android | — | `cbedf9da1bac` (`arm64-v8a-debugsigned.apk`, 배포 제외) | — | 2026-10-27 | NOT RUN | 릴리스 서명키 및 연결된 Android 실기기 없음 (`5a F4`, `F7`, `F10` 포함 미실시) |
-| 단계 1·2 전 항목 | Windows x64 | — | `716621351020` (`intragram-windows-x64.zip`) | — | 2026-10-27 | NOT RUN | Authenticode 미서명(`NotSigned`), Windows 실기기 런타임 환경 없음 |
-| 단계 1·2 전 항목 | Linux x64 | — | `83e2b4248958` (`intragram-linux-x64.tar.gz`) | — | 2026-10-27 | NOT RUN | Linux 데스크톱 런타임 환경 없음 |
+| 단계 1·2 전 항목 | Windows x64 | — | `716621351020` (`lanbird-windows-x64.zip`) | — | 2026-10-27 | NOT RUN | Authenticode 미서명(`NotSigned`), Windows 실기기 런타임 환경 없음 |
+| 단계 1·2 전 항목 | Linux x64 | — | `83e2b4248958` (`lanbird-linux-x64.tar.gz`) | — | 2026-10-27 | NOT RUN | Linux 데스크톱 런타임 환경 없음 |
 | N3, F5, U15, 5a F8 | 브라우저 게스트 | — | 호스트 내장 웹(`7dc9a53fe02d`) | — | 2026-10-26 | NOT RUN | iOS QA 번들 게스트 접속 시 발견된 호스트 멈춤(`0x8BADF00D`)은 `7dc9a53`에서 수정 완료; Safari·Chrome·Firefox·Edge·iOS Safari·Android Chrome 실기기 수동 검증은 미실시 (헤드리스 자동 점검·CSP 응답만 확인) |
 
 
@@ -444,17 +444,17 @@ HTTP 요청이 없음을 확인했습니다. 테스트 전용 Flutter 진입점�
 
 | 플랫폼 / 대상 | OS 및 구성 | 최종 산출물(SHA-256 앞 12자) | 결과 | 비고 |
 | :-- | :-- | :-- | :-- | :-- |
-| macOS universal | Apple Silicon Mac, macOS 27.0.1 | `93d82c723f73` (`intragram-macos.dmg`) | PASS / PARTIAL (열린 실패 0) | `N2`, `F1`, `F3`, `F4`, `F6`~`F8`, `L1`(1 GiB), `L2`(`kill -9` 뒤 `.part` 삭제), `L4`, `U4`, `U5`, `U12`, `U19`, `E5`, `Z1`, `Z2`, `N9` PASS; Gatekeeper 암호 입력·오디오 청취·전역 접근성 토글만 PARTIAL |
+| macOS universal | Apple Silicon Mac, macOS 27.0.1 | `93d82c723f73` (`lanbird-macos.dmg`) | PASS / PARTIAL (열린 실패 0) | `N2`, `F1`, `F3`, `F4`, `F6`~`F8`, `L1`(1 GiB), `L2`(`kill -9` 뒤 `.part` 삭제), `L4`, `U4`, `U5`, `U12`, `U19`, `E5`, `Z1`, `Z2`, `N9` PASS; Gatekeeper 암호 입력·오디오 청취·전역 접근성 토글만 PARTIAL |
 | Windows x64 | x64 데스크톱, Windows 11 Pro 26H2 (한국어, 유선+Wi-Fi 이중 NIC) | `6711e4013abc` (`setup.exe`), `1515c3465fd7` (`portable.zip`) | PASS / PARTIAL (열린 실패 0) | 무관리자 설치·제거(`I1`), 이중 NIC 바인딩·발견(`N1`, `N13`), 방화벽 차단 배너(`N8`), 레거시 포털(`N3`, `N7`, `F5`, `U15`), 3인 방 호스트·1 GiB 전송·변조 거부(`F1`~`F11`, `L1`~`L5`), DPI·민감 클립보드·한국어 Wi-Fi 정보·예전 경로 이전(`U3`, `U11`, `U19`, `8-Windows`), `Z1`, `Z2`, `N9` PASS; 물리 마이크 부재·SAC·클린 PC만 PARTIAL |
-| Linux x64 | ThinkPad T440s, Linux Mint 22.3 XFCE (`ko_KR.UTF-8`) | `926b88fd2f5e` (`intragram-linux-x64.tar.gz`) | PASS / PARTIAL (열린 실패 0) | 설치·메뉴 등록·제거(`I1`), 40분+ 연속 mDNS 탐색 무누수(`N1`, `8-Linux`), AT-SPI 한국어 버튼 라벨 전원 노출(`A1`), PipeWire 음성 녹음·재생(`U2`), 1 GiB 송수신·RSS 일정(`L1`~`L4`), 다크 테마·큰 글씨·420x560 창(`U13`, `U20`, `E9`), `Z1`, `Z2`, `N9` PASS; sudo 방화벽·의존 패키지 제거 시험만 미수행 |
-| 교차 웹 앱·포털 | Mac Chromium ↔ Windows Edge 158, Linux·Windows 앱 ↔ 웹(`IGW1.`) | 배포 웹 및 `d7cf70b` 내장 포털 | PASS / PARTIAL (열린 실패 0) | `W1`, `W3`~`W6`, `W11`, `W14`, `E1`~`E3`, `E6` PASS(`\` 포함 파일명 정제 전송, 탭 닫기·Wi-Fi 단절 시 전송 실패 수렴 및 `.part` 소거, 1:1 초대자·참여자 양방향 조직 자격 검증 포함); 수 GiB 웹 전송·AP 격리 망·모바일 실기기 브라우저는 잔여 |
+| Linux x64 | ThinkPad T440s, Linux Mint 22.3 XFCE (`ko_KR.UTF-8`) | `926b88fd2f5e` (`lanbird-linux-x64.tar.gz`) | PASS / PARTIAL (열린 실패 0) | 설치·메뉴 등록·제거(`I1`), 40분+ 연속 mDNS 탐색 무누수(`N1`, `8-Linux`), AT-SPI 한국어 버튼 라벨 전원 노출(`A1`), PipeWire 음성 녹음·재생(`U2`), 1 GiB 송수신·RSS 일정(`L1`~`L4`), 다크 테마·큰 글씨·420x560 창(`U13`, `U20`, `E9`), `Z1`, `Z2`, `N9` PASS; sudo 방화벽·의존 패키지 제거 시험만 미수행 |
+| 교차 웹 앱·포털 | Mac Chromium ↔ Windows Edge 158, Linux·Windows 앱 ↔ 웹(`LBW1.`) | 배포 웹 및 `d7cf70b` 내장 포털 | PASS / PARTIAL (열린 실패 0) | `W1`, `W3`~`W6`, `W11`, `W14`, `E1`~`E3`, `E6` PASS(`\` 포함 파일명 정제 전송, 탭 닫기·Wi-Fi 단절 시 전송 실패 수렴 및 `.part` 소거, 1:1 초대자·참여자 양방향 조직 자격 검증 포함); 수 GiB 웹 전송·AP 격리 망·모바일 실기기 브라우저는 잔여 |
 
 집계(데스크톱·웹 대상 83개 줄): **PASS 46, PARTIAL 36, FAIL 0, NOT RUN 1**(`N12` 데스크톱 기기 코드 스캔 미해당).
 수정한 11건(`e1671a1`·`d7cf70b`): Windows 레거시 포털 에셋 LF 정규화로 인라인 CSP 해시 불일치 해소, Linux 주기적
 새로고침 시 시스템 D-Bus 소켓 누수 차단(40분+ FD 일정 유지) 및 AT-SPI 아이콘 버튼 접근성 이름 추가, 다중 물리 어댑터
 사설 IPv4 추가 리스닝, Windows 방화벽 인바운드 차단·프로필 불일치 감지 배너, 한국어 Windows `netsh` UTF-8·라벨 파싱,
 검증된 1:1 대화의 수동 IP·발견 타일 발신 재연결 병합, Windows·Linux 실행 중 12/24시간제 전환 즉시 반영, WebRTC 연결
-종료 시 진행 중 전송의 실패 수렴 보장, 웹 발신 파일명 `\` 정제, 1:1 `IGW1.` 초대자 측 상대 조직 자격 표시 키 통일.
+종료 시 진행 중 전송의 실패 수렴 보장, 웹 발신 파일명 `\` 정제, 1:1 `LBW1.` 초대자 측 상대 조직 자격 표시 키 통일.
 
 ### 2026-11-23~25 단일 Mac 98개 항목 전수 점검 및 일곱 가지 수정 (`818f852`)
 
@@ -559,7 +559,7 @@ Android 17 에뮬레이터(API 37, Pixel 9 프로필)에서 공개 빌드 `1.0.0
 | 두 기기 Wi-Fi, 실제 Android 17 휴대폰, iOS 실기기 | 없음 | NOT RUN |
 
 스토어용 `1.0.1+12` 파일은 App Store IPA와 Mac App Store PKG를 이 Mac에서 서명해 만들었고(codesign·pkgutil 확인),
-Play AAB는 v1.0.1 릴리스 초안의 `intragram.aab`다. 스토어 올리기는 하지 않았다.
+Play AAB는 v1.0.1 릴리스 초안의 `lanbird.aab`다. 스토어 올리기는 하지 않았다.
 
 ### 2026-11-17 저녁 Firefox Android·Edge 실행과 Firefox 뒤로 수정
 
@@ -590,7 +590,7 @@ Flutter 웹 기본 뒤로 화살표(←)를 그렸는데, 이제 iPhone 앱과 �
 비공식 APK는 쓰지 않았다.
 
 스토어용 `1.0.0+11` 파일(App Store IPA, Mac App Store PKG, Play AAB)을 만들고 서명을 확인했다. Play AAB는
-`v1.0.0-rc.4` 초안의 `intragram.aab`(업로드 키 서명, SHA-256 `ebedd75eb2c9dfde…`)다. rc.4 초안(`03972e8`)은
+`v1.0.0-rc.4` 초안의 `lanbird.aab`(업로드 키 서명, SHA-256 `ebedd75eb2c9dfde…`)다. rc.4 초안(`03972e8`)은
 15개 자산, `SHA256SUMS.txt` 일치, 실행물 7개 출처 증명(`gh attestation verify`) 통과했고, 11-18에 테스트용 프리릴리스로 공개했다(9절 예외). 스토어
 올리기는 하지 않았다.
 
@@ -658,9 +658,9 @@ CDP 평가는 사용자 동작으로 쳐져 이 현상을 가린다(adb 입력�
 | Firefox 160 ↔ Chromium | 양쪽 초대 방향, 확인 번호, 텍스트, 파일 양방향 바이트 일치, Firefox 그룹 멤버 | PASS |
 | WebKit(Playwright 빌드, Safari 아님) | 같은 흐름 | 화면은 뜨지만 이 빌드는 빈 페이지에서도 ICE 후보를 하나도 모으지 않아 연결 단계로 못 감. Safari 결과가 아니므로 Safari는 아래 `safaridriver` 행에 따로 적음 |
 | 일반 macOS 앱(`lib/main.dart`, 분리 QA 번들) | 시나리오 A~G(G 자동 초대 12단계, E 1 GiB 양방향 포함), QA 전용 harness의 DTLS 검사, 다시 빌드한 앱으로 A·D 재확인 | PASS |
-| 패키지 | `/web/` → `/web/app/`, `/Intragram/web/app/` | PASS |
-| 공개 주소 https://gnoyx2.github.io/Intragram/ (배포 직후, Chromium 151 두 컨텍스트, `tool/live_web_smoke_test.mjs`) | 랜딩 → `/web/` → `/web/app/`, 초대·응답 코드, 확인 번호, 텍스트 양방향, 파일 양방향 SHA-256 일치, 새로고침, github.io 밖 요청 0, 콘솔 오류 0, 4xx·5xx 0. 배포된 `main.dart.js`는 로컬 빌드와 바이트 동일 | PASS |
-| macOS Safari 27.0.1(`safaridriver` WebDriver) ↔ Chromium 151, 2026-11-16 (`tool/safari_webdriver_smoke_test.mjs`) | 로컬 미리보기와 공개 주소(https://gnoyx2.github.io/Intragram/web/app/) 각각에서 Safari 초대·Chromium 응답과 그 반대, 양쪽 같은 확인 번호, 한글·이모지 텍스트 양방향, 파일 양방향(수락·기기에 저장) SHA-256 일치(Safari 쪽 저장은 다운로드 창 대신 저장 버튼이 넘긴 Blob으로 확인), 페이지 출처 밖 요청 0, ICE 서버 0, mDNS host 후보만 수집, 콘솔 오류 0 | PASS (Safari 27.0.1 macOS, safaridriver WebDriver ↔ Chromium 151, 로컬 및 공개 주소). iOS Safari 실기기 결과가 아님 |
+| 패키지 | `/web/` → `/web/app/`, `/Lanbird/web/app/` | PASS |
+| 공개 주소 https://gnoyx2.github.io/Lanbird/ (배포 직후, Chromium 151 두 컨텍스트, `tool/live_web_smoke_test.mjs`) | 랜딩 → `/web/` → `/web/app/`, 초대·응답 코드, 확인 번호, 텍스트 양방향, 파일 양방향 SHA-256 일치, 새로고침, github.io 밖 요청 0, 콘솔 오류 0, 4xx·5xx 0. 배포된 `main.dart.js`는 로컬 빌드와 바이트 동일 | PASS |
+| macOS Safari 27.0.1(`safaridriver` WebDriver) ↔ Chromium 151, 2026-11-16 (`tool/safari_webdriver_smoke_test.mjs`) | 로컬 미리보기와 공개 주소(https://gnoyx2.github.io/Lanbird/web/app/) 각각에서 Safari 초대·Chromium 응답과 그 반대, 양쪽 같은 확인 번호, 한글·이모지 텍스트 양방향, 파일 양방향(수락·기기에 저장) SHA-256 일치(Safari 쪽 저장은 다운로드 창 대신 저장 버튼이 넘긴 Blob으로 확인), 페이지 출처 밖 요청 0, ICE 서버 0, mDNS host 후보만 수집, 콘솔 오류 0 | PASS (Safari 27.0.1 macOS, safaridriver WebDriver ↔ Chromium 151, 로컬 및 공개 주소). iOS Safari 실기기 결과가 아님 |
 | iOS Safari·Android Chrome(휴대폰 브라우저), Edge(미설치), iPhone·iPad·Android·Windows·Linux 실기기, 서로 다른 두 기기 Wi-Fi, 실제 스크린 리더 | — | NOT RUN |
 
 Safari 자동 검사에서 본 점: 접근성 트리(semantics)를 켠 Safari에서 입력칸에 포커스가 남은 채 WebDriver로 처음 누른 버튼은 포커스만 옮기고 동작하지 않았다(두 번째 클릭과 click 이벤트만 보내는 활성화는 동작). 테스트는 버튼을 누르기 전에 입력칸 포커스를 푼다. 실제 마우스와 VoiceOver에서도 그런지는 6절 접근성 실기기 점검에서 함께 본다.
@@ -684,7 +684,7 @@ Safari 자동 검사에서 본 점: 접근성 트리(semantics)를 켠 Safari에
 | 일반 macOS 앱 두 인스턴스 + 브라우저(자동 초대) | 같은 Mac의 mDNS로 v7 연결, 확인 전 자동 초대 거절, v7 보안 코드 확인 뒤 코드 입력 없이 WebRTC 방 참가, 3자 텍스트, 새 링크의 별도 보안 코드, 호스트 경유 파일 양방향, 한 링크당 자동 참가 방 1개, 방 종료 뒤 새 방으로 옮기기 | PASS |
 | 일반 macOS 앱 두 인스턴스(앱↔앱 WebRTC) | 코드 교환, 텍스트 양방향, 같은 확인 번호, 파일 양방향 SHA-256 | PASS |
 | QA 전용 네이티브 harness ↔ Chromium | DTLS 1.3 `TLS_AES_128_GCM_SHA256`, 변조 지문 거부, 빈 파일·거절·취소·종료, 세션 결합 영수증, 증적 상호 검증, 평문 HTTP 파일 경로 없음 | PASS |
-| 패키지 `/web/` → `/web/app/`, `/Intragram/web/app/` | 진입 이동, 선호값 화이트리스트, 비밀값 제거, 새로고침, 로딩 화면 제거, 로컬 자원·404·외부 요청 없음 | PASS |
+| 패키지 `/web/` → `/web/app/`, `/Lanbird/web/app/` | 진입 이동, 선호값 화이트리스트, 비밀값 제거, 새로고침, 로딩 화면 제거, 로컬 자원·404·외부 요청 없음 | PASS |
 | Safari(원격 자동화 허용 필요), Edge(미설치), iPhone·iPad·Android·Windows·Linux 실기기, 서로 다른 두 기기 Wi-Fi, 실제 스크린 리더 | — | NOT RUN |
 
 남은 차이는 [웹 안내](docs/WEB.md#differences-that-remain)와 같다. 자동 탐색 대신 코드를

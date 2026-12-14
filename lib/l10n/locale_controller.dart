@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/app_providers.dart';
+import 'package:lanbird/app_providers.dart';
 import 'strings.dart';
 
 // VaultSettings.langOverride에서 시드. null이면 OS 로케일을 따름

@@ -4,7 +4,7 @@ import 'platform_files.dart';
 import 'package:flutter/services.dart' show MissingPluginException;
 import 'package:path/path.dart' as p;
 
-import 'package:intragram/core/private_dir.dart';
+import 'package:lanbird/core/private_dir.dart';
 
 // 기기 이름 저장(identity.json). 대화 내용이 아니라 vault와 따로 켜고 끔. 사용자가 저장을 골라야만 파일이 생김
 class IdentityStore {

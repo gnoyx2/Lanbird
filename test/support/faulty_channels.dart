@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
 
 // 링크 한쪽 채널을 감싸 실패를 결정적으로 만드는 테스트 채널: 송신이 던지게 하거나, 종료(sink.close())를 붙잡거나,
 // 쓰인 프레임마다 훅을 검. 아무것도 안 켜면 그대로 통과

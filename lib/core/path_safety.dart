@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:path/path.dart' as p;
 
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/core/path_safety_names.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/core/path_safety_names.dart';
 
 // 상대가 정한 파일 이름이라 못 믿음. safeBasename(이름 정제)과 resolveWithin(폴더 안인지 증명)이 각자 막음.
 // lexical 검사라 그 사이 심링크를 바꿔치는 TOCTOU는 못 막음

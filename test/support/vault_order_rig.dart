@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/store/vault.dart';
 
 import 'vault_snapshot.dart';
 
@@ -17,7 +17,7 @@ class VaultOrderRig {
   late File file;
 
   void setUp() {
-    dir = Directory.systemTemp.createTempSync('intragram_vault_order_');
+    dir = Directory.systemTemp.createTempSync('lanbird_vault_order_');
     file = File('${dir.path}/vault.json');
   }
 

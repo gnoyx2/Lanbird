@@ -1,20 +1,20 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/features/chat/message_bubble.dart';
-import 'package:intragram/features/chat/widgets/typing_dots.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/motion.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/empty_state.dart';
-import 'package:intragram/widgets/empty_state_art.dart';
-import 'package:intragram/widgets/press_scale.dart';
-import 'package:intragram/widgets/readable_list.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/features/chat/message_bubble.dart';
+import 'package:lanbird/features/chat/widgets/typing_dots.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/motion.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/empty_state.dart';
+import 'package:lanbird/widgets/empty_state_art.dart';
+import 'package:lanbird/widgets/press_scale.dart';
+import 'package:lanbird/widgets/readable_list.dart';
 
 part 'message_list/entries.dart';
 part 'message_list/entry_builder.dart';

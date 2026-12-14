@@ -6,12 +6,12 @@ import 'dart:typed_data';
 import 'package:cryptography/dart.dart' show DartSha256;
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/file_streamer.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/protocol.dart';
-import 'package:intragram/network/registry/outgoing_transfers.dart';
-import 'package:intragram/network/registry/transfer_gate.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/file_streamer.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/protocol.dart';
+import 'package:lanbird/network/registry/outgoing_transfers.dart';
+import 'package:lanbird/network/registry/transfer_gate.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/handshake_pair.dart';
 import 'support/transfer_rig.dart';
@@ -121,7 +121,7 @@ void main() {
     tearDown(() => server.close(force: true));
 
     test('a swapped file of the same length is deleted', () async {
-      final dir = Directory.systemTemp.createTempSync('intragram_digest');
+      final dir = Directory.systemTemp.createTempSync('lanbird_digest');
       addTearDown(() => dir.deleteSync(recursive: true));
       final path = '${dir.path}${Platform.pathSeparator}x.part';
       Future<int> pull() => FileStreamer.download(

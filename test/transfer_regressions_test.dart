@@ -2,22 +2,22 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/file_streamer.dart';
-import 'package:intragram/network/file_transfer_crypto.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/registry/incoming_transfers.dart';
-import 'package:intragram/network/registry/transfer_gate.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/file_streamer.dart';
+import 'package:lanbird/network/file_transfer_crypto.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/registry/incoming_transfers.dart';
+import 'package:lanbird/network/registry/transfer_gate.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 void main() {
   late Directory dir;
   late InMemoryStore store;
   late IncomingTransfers incoming;
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('intragram_transfer_');
+    dir = Directory.systemTemp.createTempSync('lanbird_transfer_');
     store = InMemoryStore();
     store.upsertConversation(
       Conversation(

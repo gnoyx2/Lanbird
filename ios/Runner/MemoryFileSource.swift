@@ -3,7 +3,7 @@ import UIKit
 import PhotosUI
 import UniformTypeIdentifiers
 
-// intragram/file_source 채널: 모바일 문서·사진 선택을 캐시 사본 없이 RAM으로 흘려 넘김.
+// lanbird/file_source 채널: 모바일 문서·사진 선택을 캐시 사본 없이 RAM으로 흘려 넘김.
 // UIDocumentPickerViewController를 asCopy: false로 열어서 앱 캐시로 안 복사하고, security-scoped URL은
 // RAM(딕셔너리)에만 들고 있다가 release에서 scope를 놓음. 사진은 PHPickerViewController(별도 프로세스라
 // 사진 보관함 권한 팝업이 없음)로 고른 것만 받아 바이트를 RAM에만 두고 release에서 버림
@@ -33,14 +33,14 @@ final class MemoryFileSource: NSObject, UIDocumentPickerDelegate, PHPickerViewCo
   private var generation = 0
   private var pendingPickGeneration = 0
   private let ioQueue = DispatchQueue(
-    label: "intragram.file_source.io",
+    label: "lanbird.file_source.io",
     qos: .userInitiated
   )
 
   init(messenger: FlutterBinaryMessenger) {
     super.init()
     let channel = FlutterMethodChannel(
-      name: "intragram/file_source",
+      name: "lanbird/file_source",
       binaryMessenger: messenger
     )
     channel.setMethodCallHandler { [weak self] call, result in

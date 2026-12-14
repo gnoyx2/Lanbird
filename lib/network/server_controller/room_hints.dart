@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/store/models.dart';
 import '../discovery_engine.dart';
 
 // mDNS room=1 조건: 내가 호스트(hostAlias == null)인 앱 그룹 방에 한 명 이상 붙어 있음 (웹 게스트 포털 방은 mDNS 피어가 합류하는 방이 아니라 제외)

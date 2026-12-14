@@ -14,7 +14,7 @@ export function parseTrustBundle(raw) {
   return raw;
 }
 export function orgPopBytes(c, binding, dialled, holder, verifier) {
-  return encode(['intragram/org-pop/v1', c.digest, c.policy, binding, dialled ? 'D' : 'L', holder, verifier]);
+  return encode(['lanbird/org-pop/v1', c.digest, c.policy, binding, dialled ? 'D' : 'L', holder, verifier]);
 }
 export async function presentOrganization(owner) {
   const c = owner.credential;

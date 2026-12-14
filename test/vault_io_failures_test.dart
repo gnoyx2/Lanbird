@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/store/vault.dart';
 
 import 'support/chmod_injection.dart';
 import 'support/vault_order_rig.dart';

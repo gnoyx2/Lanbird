@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/theme/app_theme.dart';
+import 'package:lanbird/theme/app_theme.dart';
 
 void _png(String path, int size, {bool opaque = false}) {
   final bytes = File(path).readAsBytesSync();
@@ -34,12 +34,12 @@ void main() {
       }
       // 알림 small icon은 24dp 흰 실루엣(알파 있음)
       _png(
-        'android/app/src/main/res/drawable-$density/ic_stat_intragram.png',
+        'android/app/src/main/res/drawable-$density/ic_stat_lanbird.png',
         (24 * factor).round(),
       );
     }
     for (final size in [16, 24, 32, 48, 64, 128, 256, 512]) {
-      _png('linux/icons/hicolor/${size}x$size/apps/intragram.png', size);
+      _png('linux/icons/hicolor/${size}x$size/apps/lanbird.png', size);
     }
   });
 

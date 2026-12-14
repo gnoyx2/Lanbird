@@ -17,7 +17,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const root = path.resolve(process.env.SHARED_WEB_BUILD_DIR || fileURLToPath(new URL('../build/web/', import.meta.url)));
-const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-hidden-tab-'));
+const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-hidden-tab-'));
 await mkdir(output, { recursive: true });
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
 const server = createServer(async (req, res) => {
@@ -40,7 +40,7 @@ const dump = async (page, name) => {
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const button = (page, name) => page.getByRole('button', { name: new RegExp(`^${esc(name)}(?: ${esc(name)})?$`) });
 const fill = async (page, field, value) => { await field.focus(); await page.waitForTimeout(150); await page.keyboard.press('ControlOrMeta+A'); await page.keyboard.insertText(value); await page.waitForTimeout(100); };
-const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('IGW1.')); return v; };
+const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('LBW1.')); return v; };
 const message = (page, text) => page.getByLabel(text, { exact: false });
 const composer = page => page.getByRole('textbox', { name: 'Message', exact: true });
 const send = async (page, text) => { await page.bringToFront(); await fill(page, composer(page), text); await page.keyboard.press('Enter'); };
@@ -54,7 +54,7 @@ async function start(page, name) {
   await page.goto(origin + '/?lang=en');
   await page.locator('flt-semantics-placeholder').waitFor();
   await page.locator('flt-semantics-placeholder').evaluate(el => el.click());
-  await page.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await page.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   await page.locator('#app-loading').waitFor({ state: 'detached' });
   return page;
 }
@@ -89,7 +89,7 @@ async function show(a) {
 const pin = 'hidden789';
 const secret = 'Visible secret 5512 숨긴 탭';
 try {
-  profile = await mkdtemp(path.join(tmpdir(), 'intragram-hidden-profile-'));
+  profile = await mkdtemp(path.join(tmpdir(), 'lanbird-hidden-profile-'));
   chrome = spawn(process.env.CHROME_PATH, [`--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run',
     '--no-default-browser-check', '--window-size=1280,900', '--lang=en-US', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const endpoint = await new Promise((resolve, reject) => {
@@ -183,7 +183,7 @@ try {
   await a.getByText('Wrong PIN', { exact: true }).waitFor();
   await fill(a, a.getByLabel('PIN', { exact: true }), pin);
   await button(a, 'Unlock').click();
-  await a.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await a.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   await button(a, 'Search messages').click();
   await fill(a, a.locator('[data-semantics-role="text-field"][aria-label="Search messages"]'), 'Visible secret 5512');
   await a.getByRole('button', { name: /Visible secret 5512/ }).waitFor();

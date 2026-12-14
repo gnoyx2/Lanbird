@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { entryTarget } from '../docs/web/entry.mjs';
 
-for (const base of ['https://example.test/Intragram/web/', 'http://localhost:8765/web/index.html']) {
+for (const base of ['https://example.test/Lanbird/web/', 'http://localhost:8765/web/index.html']) {
   const original = new URL(base);
   const target = entryTarget(base + '?lang=ko&theme=dark&mode=portal&code=SECRET&token=SECRET#t=SECRET');
   assert.equal(target.origin, original.origin);
@@ -52,13 +52,13 @@ for (const theme of ['light', 'dark', 'system', 'invalid']) {
     ? { remove() { ringRemoved = true; } }
     : { replaceChildren(...nodes) { shown.push(...nodes); } } };
   const document = { documentElement: { dataset: {} }, getElementById: () => loading, createElement: tag => ({ tag }) };
-  const window = { top: {}, self: {}, location: { search: '', href: 'https://example.test/Intragram/web/app/?lang=ko' },
+  const window = { top: {}, self: {}, location: { search: '', href: 'https://example.test/Lanbird/web/app/?lang=ko' },
     addEventListener() { assert.fail('no first-frame listener inside a frame'); } };
   vm.runInNewContext(bootstrap, { URLSearchParams, window, document, _flutter: { loader: { load() { loaded = true; } } } });
   assert.equal(loaded, false, 'never start the app inside a frame');
   assert.equal(ringRemoved, true);
   const link = shown.find(node => node?.tag === 'a');
-  assert.deepEqual([link?.href, link?.target, link?.rel], ['https://example.test/Intragram/web/app/?lang=ko', '_blank', 'noopener noreferrer']);
+  assert.deepEqual([link?.href, link?.target, link?.rel], ['https://example.test/Lanbird/web/app/?lang=ko', '_blank', 'noopener noreferrer']);
 }
 // 앱 글자는 캔버스에 그려서 브라우저 번역이 바꿀 수 없음. 첫 lang="ko"만 보고 영어 화면에 번역을 권하지 않게 함
 assert.match(readFileSync(new URL('../web/index.html', import.meta.url), 'utf8'), /<html lang="ko" translate="no">/);

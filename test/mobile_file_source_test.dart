@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/mobile_file_source.dart';
+import 'package:lanbird/core/mobile_file_source.dart';
 
 import 'support/fake_file_source_channel.dart';
 

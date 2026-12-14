@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import 'package:intragram/features/chat/audit_proof_sheet.dart';
-import 'package:intragram/features/portal/portal_sheet.dart';
-import 'package:intragram/features/settings/pin_gate_screen.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/widgets/scanner_frame.dart';
+import 'package:lanbird/features/chat/audit_proof_sheet.dart';
+import 'package:lanbird/features/portal/portal_sheet.dart';
+import 'package:lanbird/features/settings/pin_gate_screen.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/widgets/scanner_frame.dart';
 
 import '../support/test_identities.dart';
 import '_harness.dart';

@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/app_settings.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/core/app_settings.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 // 한참 찾아도 아무도 없을 때 펼쳐 보는 점검표. 원인 대부분(같은 Wi-Fi 아님, 게스트·회사 Wi-Fi의
 // 기기 간 차단, iOS·macOS 로컬 네트워크 권한, Windows 방화벽)을 사용자가 직접 확인하게 하고,

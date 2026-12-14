@@ -1,6 +1,9 @@
 import { t } from './i18n.mjs';
 
-const AAD = new TextEncoder().encode('Intragram Web vault v1');
+const AAD = new TextEncoder().encode('Lanbird Web vault v2');
+// 1.0.3까지 앱 이름이 Intragram이었음. 그때 봉인한 v1 기록과 DB를 열고 옮기는 데만 씀
+const LEGACY_AAD = new TextEncoder().encode('Intragram Web vault v1');
+const LEGACY_DB = 'intragram-web-vault';
 const encoder = new TextEncoder();
 const MAX_BYTES = 4 * 1024 * 1024;
 function b64(bytes) { return btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')); }
@@ -16,16 +19,17 @@ export async function sealVault(snapshot, password) {
   if (plain.length > MAX_BYTES) throw { code: 'vault-too-large' };
   try {
     const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: AAD }, await key(password, salt), plain);
-    return { v: 1, salt: b64(salt), iv: b64(iv), cipher: b64(new Uint8Array(cipher)) };
+    return { v: 2, salt: b64(salt), iv: b64(iv), cipher: b64(new Uint8Array(cipher)) };
   } finally { plain.fill(0); }
 }
 export async function openVault(record, password) {
-  if (!record || record.v !== 1) throw { code: 'vault-invalid' };
+  const aad = record?.v === 2 ? AAD : record?.v === 1 ? LEGACY_AAD : null;
+  if (!aad) throw { code: 'vault-invalid' };
   let plain;
   try {
     const salt = unb64(record.salt), iv = unb64(record.iv), cipher = unb64(record.cipher);
     if (salt.length !== 16 || iv.length !== 12 || cipher.length < 16 || cipher.length > MAX_BYTES + 16) throw new Error();
-    plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: AAD }, await key(password, salt), cipher));
+    plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: aad }, await key(password, salt), cipher));
     const snapshot = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(plain));
     const validChat = chat => chat?.version === 1 && Array.isArray(chat.messages) && chat.messages.length <= 500 && chat.messages.every(m => typeof m.text === 'string' && m.text.length <= 16384 && typeof m.mine === 'boolean' && Number.isFinite(m.ts));
     if (!(validChat(snapshot) || snapshot?.version === 2 && Array.isArray(snapshot.conversations) && snapshot.conversations.length <= 100 && snapshot.conversations.every(validChat))) throw new Error();
@@ -40,14 +44,41 @@ export function mergeArchive(archive, chats) {
   if (merged.size > 100) throw { code: 'vault-too-large' };
   return { version: 2, conversations: [...merged.values()] };
 }
-async function storage(action, value, expected, guard = () => {}) {
-  guard();
-  const db = await new Promise((resolve, reject) => {
-    const request = indexedDB.open('intragram-web-vault', 1);
+function openDb(name) {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(name, 1);
     request.onupgradeneeded = () => request.result.createObjectStore('vault');
     request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);
   });
+}
+// 옛 DB가 남아 있으면 새 DB에 기록이 없을 때만 옮기고 옛 DB는 지움 (다른 탭이 열고 있으면 닫힐 때 지워짐)
+async function adoptLegacy(db) {
+  if (!(await indexedDB.databases?.())?.some(info => info.name === LEGACY_DB)) return;
+  const legacy = await openDb(LEGACY_DB);
+  let old;
   try {
+    old = await new Promise((resolve, reject) => {
+      const request = legacy.transaction('vault').objectStore('vault').get('chat');
+      request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);
+    });
+  } finally { legacy.close(); }
+  if (old?.intragram === 'web-vault') {
+    const { intragram, ...rest } = old;
+    await new Promise((resolve, reject) => {
+      const transaction = db.transaction('vault', 'readwrite');
+      const store = transaction.objectStore('vault');
+      const current = store.get('chat');
+      current.onsuccess = () => { if (current.result === undefined) store.put({ lanbird: 'web-vault', ...rest }, 'chat'); };
+      transaction.oncomplete = resolve; transaction.onabort = () => reject(transaction.error); transaction.onerror = () => reject(transaction.error);
+    });
+  }
+  indexedDB.deleteDatabase(LEGACY_DB);
+}
+async function storage(action, value, expected, guard = () => {}) {
+  guard();
+  const db = await openDb('lanbird-web-vault');
+  try {
+    try { await adoptLegacy(db); } catch { /* 옛 기록을 못 옮겨도 새 저장소는 그대로 씀 */ }
     return await new Promise((resolve, reject) => {
       const transaction = db.transaction('vault', action === 'get' ? 'readonly' : 'readwrite');
       const store = transaction.objectStore('vault');
@@ -98,7 +129,7 @@ export class VaultExperience {
       const existing = await storage('get');
       const archive = existing ? mergeArchive(archiveOf(await openVault(existing.main, password)), imported.conversations) : imported;
       const decoy = existing?.decoy || data.decoy || await sealVault({ version: 2, conversations: [] }, b64(crypto.getRandomValues(new Uint8Array(32))));
-      const record = { intragram: 'web-vault', version: 1, main: await sealVault(archive, password), decoy };
+      const record = { lanbird: 'web-vault', version: 1, main: await sealVault(archive, password), decoy };
       await storage('put', record, existing, guard); guard(); this.show(archive); this.status.textContent = t('vaultImported');
     });
     this.eraseConfirmation = el('div'); this.eraseConfirmation.className = 'notice'; this.eraseConfirmation.hidden = true;
@@ -133,7 +164,7 @@ export class VaultExperience {
     const panicActions = el('div'); panicActions.className = 'actions'; panicActions.append(panicCancel, panicConfirm);
     this.panicDialog.append(panicTitle, panicBody, panicActions); document.body.append(this.panicDialog);
     if ('BroadcastChannel' in globalThis) {
-      this.channel = new BroadcastChannel('intragram-web-session');
+      this.channel = new BroadcastChannel('lanbird-web-session');
       this.channel.onmessage = event => { if (event.data?.type === 'panic') this.panicAll(false); };
     }
     document.addEventListener('visibilitychange', () => {
@@ -173,7 +204,7 @@ export class VaultExperience {
       decoy = await sealVault({ version: 2, conversations: [] }, duressPassword);
     }
     decoy ||= await sealVault({ version: 2, conversations: [] }, b64(crypto.getRandomValues(new Uint8Array(32))));
-    await storage('put', { intragram: 'web-vault', version: 1, main, decoy }, existing, guard); guard();
+    await storage('put', { lanbird: 'web-vault', version: 1, main, decoy }, existing, guard); guard();
     this.status.textContent = t('vaultSaved'); this.password.value = ''; this.duress.value = '';
   }
   async changePassword() {
@@ -197,7 +228,7 @@ export class VaultExperience {
     await storage('put', { ...existing, main: await sealVault(archive, password) }, existing, guard); guard(); this.show(archive); this.password.value = '';
   }
   async decrypt(record) {
-    if (record?.intragram !== 'web-vault' || record.version !== 1) throw { code: 'vault-invalid' };
+    if (record?.lanbird !== 'web-vault' || record.version !== 1) throw { code: 'vault-invalid' };
     try { return await openVault(record.main, this.password.value); }
     catch { if (record.decoy) return openVault(record.decoy, this.password.value); throw { code: 'vault-unlock-failed' }; }
   }
@@ -221,7 +252,7 @@ export class VaultExperience {
     const record = await storage('get'); if (!record) throw { code: 'vault-empty' };
     guard();
     const url = URL.createObjectURL(new Blob([JSON.stringify(record)], { type: 'application/json' }));
-    const link = el('a'); link.href = url; link.download = 'Intragram-encrypted-vault.json'; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+    const link = el('a'); link.href = url; link.download = 'Lanbird-encrypted-vault.json'; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
     this.status.textContent = t('vaultBackupDone');
   }
   lock() { this.epoch++; this.password.value = ''; this.duress.value = ''; this.newPassword.value = ''; this.view.replaceChildren(); this.savedList.replaceChildren(); this.savedList.hidden = true; this.opened = null; this.status.textContent = ''; this.eraseConfirmation.hidden = true; for (const b of this.actions.querySelectorAll('button')) b.disabled = false; }

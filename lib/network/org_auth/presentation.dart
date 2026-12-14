@@ -1,6 +1,6 @@
 part of '../org_auth.dart';
 
-const String kOrgPopDomain = 'intragram/org-pop/v1';
+const String kOrgPopDomain = 'lanbird/org-pop/v1';
 
 // 발급 시각이 기기 시계보다 조금 앞서도 받아 줌 (LAN 기기끼리 시계가 몇 분씩 어긋남)
 const Duration _kClockSkew = Duration(minutes: 5);

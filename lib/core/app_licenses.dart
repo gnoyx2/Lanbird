@@ -19,11 +19,11 @@ List<LicenseEntry> parseWebrtcNoticeEntries(String markdown) => [
 void registerAppLicenses() {
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(const [
-      'Intragram',
+      'Lanbird',
     ], await rootBundle.loadString('LICENSE'));
     // 이 파일에 LocalSend의 Apache 전문과 네이티브 빌드가 싣는 WebRTC의 BSD 전문이 들어 있음
     yield LicenseEntryWithLineBreaks(const [
-      'Intragram',
+      'Lanbird',
       'LocalSend',
       'WebRTC',
     ], await rootBundle.loadString('THIRD_PARTY_NOTICES.md'));

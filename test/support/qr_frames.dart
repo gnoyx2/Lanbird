@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:zxing2/qrcode.dart';
 
-import 'package:intragram/core/qr_decode.dart';
+import 'package:lanbird/core/qr_decode.dart';
 
 // 흰 바탕(밝기 235)에 검은 모듈(20) QR을 가운데 그린 카메라 Y 평면. 모듈 한 칸 = scale 픽셀,
 // 줄 끝은 padding 바이트 (실제 카메라처럼 rowStride가 width보다 큼)

@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/app.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/native_open.dart';
-import 'package:intragram/core/notifications.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/app.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/native_open.dart';
+import 'package:lanbird/core/notifications.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'ui/_harness.dart';
 
@@ -43,7 +43,7 @@ EphemeralMessage _incoming(String id, {bool file = false}) => EphemeralMessage(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const privacy = MethodChannel('intragram/privacy');
+  const privacy = MethodChannel('lanbird/privacy');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final calls = <MethodCall>[];
@@ -67,7 +67,7 @@ void main() {
     test('${platform.name} reveals unusual names unchanged through the native '
         'channel and never asks for missing folders', () async {
       debugDefaultTargetPlatformOverride = platform;
-      final dir = Directory.systemTemp.createTempSync('ig_reveal_');
+      final dir = Directory.systemTemp.createTempSync('lb_reveal_');
       addTearDown(() => dir.deleteSync(recursive: true));
       for (final name in [
         'a & b (한글).txt',
@@ -134,7 +134,7 @@ void main() {
       final service = NotificationService();
       await tester.pumpWidget(
         h.wrap(
-          const IntragramApp(),
+          const LanbirdApp(),
           overrides: [
             vaultAccessProvider.overrideWith(_LockedAccess.new),
             notificationServiceProvider.overrideWithValue(service),

@@ -3,8 +3,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/network/web_stream_io.dart';
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/network/web_stream_io.dart';
 
 import 'web_peer_fake.dart';
 

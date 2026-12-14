@@ -102,9 +102,9 @@ for case in cases:
         assert not (root / "dist/stale.aab").exists()
         if case in ("debug", "release"):
             suffix = "-debugsigned" if case == "debug" else ""
-            expected = {f"intragram-android{suffix}.apk", "SIGNING-android.txt"}
+            expected = {f"lanbird-android{suffix}.apk", "SIGNING-android.txt"}
             if case == "release":
-                expected.add("intragram-android.aab")
+                expected.add("lanbird-android.aab")
             assert {p.name for p in (root / "dist").iterdir()} == expected
             assert "old report" not in (root / "dist/SIGNING-android.txt").read_text()
 
@@ -112,17 +112,17 @@ with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     (root / "artifacts/android").mkdir(parents=True)
     public_builds = {
-        "intragram-android.apk",
-        "intragram-android.aab",
-        "intragram-macos.dmg",
-        "intragram-linux-x64.tar.gz",
-        "intragram-windows-x64-setup.exe",
-        "intragram-windows-x64-portable.zip",
+        "lanbird-android.apk",
+        "lanbird-android.aab",
+        "lanbird-macos.dmg",
+        "lanbird-linux-x64.tar.gz",
+        "lanbird-windows-x64-setup.exe",
+        "lanbird-windows-x64-portable.zip",
     }
     internal_files = {
-        "intragram-android-debugsigned.apk",
-        "intragram-ios-unsigned.ipa",
-        "intragram-macos.zip",
+        "lanbird-android-debugsigned.apk",
+        "lanbird-ios-unsigned.ipa",
+        "lanbird-macos.zip",
         "SIGNING-android.txt",
         "SHA256SUMS.txt",
         "THIRD_PARTY_NOTICES.md",

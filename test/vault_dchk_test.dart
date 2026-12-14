@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/store/vault.dart';
 
 import 'support/vault_snapshot.dart';
 
@@ -40,7 +40,7 @@ void main() {
   }
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('intragram_dchk');
+    dir = Directory.systemTemp.createTempSync('lanbird_dchk');
     file = File('${dir.path}/vault.json');
   });
 

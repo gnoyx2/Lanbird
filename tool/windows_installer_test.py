@@ -7,7 +7,7 @@ import struct
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTALLER = ROOT / "windows/installer"
-SCRIPT = (INSTALLER / "intragram.iss").read_text(encoding="utf-8")
+SCRIPT = (INSTALLER / "lanbird.iss").read_text(encoding="utf-8")
 WORKFLOW = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
 
 
@@ -27,9 +27,9 @@ def png_size(path: Path) -> tuple[int, int]:
 assert setting("AppId") == "{{2EA84494-9B4A-48D2-93CC-3A08EED7E51A}"
 # per-user install: no admin rights or UAC prompt, removable from Settings > Apps
 assert setting("PrivilegesRequired") == "lowest"
-assert setting("DefaultDirName") == r"{autopf}\Intragram"
-assert setting("OutputBaseFilename") == "intragram-windows-x64-setup"
-assert setting("UninstallDisplayIcon") == r"{app}\intragram.exe"
+assert setting("DefaultDirName") == r"{autopf}\Lanbird"
+assert setting("OutputBaseFilename") == "lanbird-windows-x64-setup"
+assert setting("UninstallDisplayIcon") == r"{app}\lanbird.exe"
 assert setting("LanguageDetectionMethod") == "uilanguage"
 assert setting("DisableWelcomePage") == "no"
 assert (
@@ -42,7 +42,10 @@ assert (
 )
 assert 'MessagesFile: "compiler:Languages\\Korean.isl"' in SCRIPT
 assert re.search(r'^Source: "\{#SourceDir\}\\\*";.*\brecursesubdirs\b', SCRIPT, re.MULTILINE)
-assert 'Name: "{autoprograms}\\Intragram"; Filename: "{app}\\intragram.exe"' in SCRIPT
+assert 'Name: "{autoprograms}\\Lanbird"; Filename: "{app}\\lanbird.exe"' in SCRIPT
+# 이름을 바꾸기 전 바로 가기는 업그레이드 때 지움
+assert 'Type: files; Name: "{autoprograms}\\Intragram.lnk"' in SCRIPT
+assert 'Type: files; Name: "{app}\\intragram.exe"' in SCRIPT
 
 # branded wizard PNGs for Welcome, Tasks header, Installing card and Finish (100/150/200% DPI)
 EXPECTED_PNGS = {
@@ -75,13 +78,13 @@ for name in (
 # launches and removes the installer on the runner before uploading it
 for needle in (
     "python3 tool/windows_installer_test.py",
-    "dist/intragram-windows-x64-portable.zip",
-    "windows\\installer\\intragram.iss",
-    "dist\\intragram-windows-x64-setup.exe",
+    "dist/lanbird-windows-x64-portable.zip",
+    "windows\\installer\\lanbird.iss",
+    "dist\\lanbird-windows-x64-setup.exe",
     "/VERYSILENT",
     "unins000.exe",
 ):
     assert needle in WORKFLOW, f"release.yml lacks {needle}"
-assert "dist/intragram-windows-x64.zip" not in WORKFLOW
+assert "dist/lanbird-windows-x64.zip" not in WORKFLOW
 
 print("Windows installer: settings, artwork and release steps pinned.")

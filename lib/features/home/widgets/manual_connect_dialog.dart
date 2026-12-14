@@ -3,12 +3,12 @@ import 'dart:io' show InternetAddress;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
 
 // 입력 오류는 여기서 안내하고, 피어 주소의 최종 허용 여부는 다이얼 직전에 다시 검사함
 class ManualConnectDialog extends StatefulWidget {

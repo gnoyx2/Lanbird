@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/portal_guest.dart';
 
@@ -17,7 +17,7 @@ void main() {
 
   setUp(() {
     store = InMemoryStore();
-    saveDir = Directory.systemTemp.createTempSync('intragram_guest_accept');
+    saveDir = Directory.systemTemp.createTempSync('lanbird_guest_accept');
     registry = LinkRegistry(
       store: store,
       crypto: CryptoEngine(),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/chat/widgets/message_list.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/features/chat/widgets/message_list.dart';
+import 'package:lanbird/store/models.dart';
 
 import '_harness.dart';
 

@@ -5,11 +5,11 @@ import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/network/protocol.dart' show wirePlatform;
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/network/protocol.dart' show wirePlatform;
+import 'package:lanbird/store/models.dart';
 
 part 'discovery_engine/broadcast.dart';
 part 'discovery_engine/scan.dart';

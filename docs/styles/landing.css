@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Intragram Landing Page — Layout & Component Styles
+   Lanbird Landing Page — Layout & Component Styles
    ========================================================================== */
 
 *,
@@ -1254,7 +1254,7 @@ header.nav {
   color: var(--text-primary);
 }
 
-.compare-table .col-intragram {
+.compare-table .col-lanbird {
   background-color: var(--bg-surface);
   color: var(--text-primary);
   font-weight: var(--w-medium);
@@ -1777,7 +1777,7 @@ footer.closing > .wrap {
     line-height: 1.35;
   }
 
-  .compare-table tbody td.col-intragram {
+  .compare-table tbody td.col-lanbird {
     grid-column: 1 / -1;
     flex-direction: row;
     align-items: center;
@@ -1794,12 +1794,12 @@ footer.closing > .wrap {
     color: var(--text-secondary);
   }
 
-  .compare-table td.col-intragram .cmp-tool {
+  .compare-table td.col-lanbird .cmp-tool {
     color: var(--text-primary);
     flex-shrink: 0;
   }
 
-  .compare-table td.col-intragram .cmp-val {
+  .compare-table td.col-lanbird .cmp-val {
     text-align: right;
   }
 

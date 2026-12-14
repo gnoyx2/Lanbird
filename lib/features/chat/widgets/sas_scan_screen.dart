@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/core/sas_qr.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/scanner_view.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/core/sas_qr.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/scanner_view.dart';
 
 // 일치하면 true, 숫자가 다른 보안 코드면 false로 pop함 (호출부가 확인이나 불일치 경고로 이어감).
 // 보안 코드가 아닌 QR은 무시하고 계속 스캔함. 모바일 전용임 (데스크톱은 소리 내어 대조함)

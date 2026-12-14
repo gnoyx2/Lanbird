@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const flutterRoot = path.resolve(process.env.SHARED_WEB_BUILD_DIR || fileURLToPath(new URL('../build/web/', import.meta.url)));
 const liteRoot = fileURLToPath(new URL('../docs/', import.meta.url));
-const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-capacity-'));
+const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-capacity-'));
 await mkdir(output, { recursive: true });
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
 const serve = root => new Promise(resolve => {
@@ -39,7 +39,7 @@ const dump = async (page, name) => {
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const button = (page, name) => page.getByRole('button', { name: new RegExp(`^${esc(name)}(?: ${esc(name)})?$`) });
 const fill = async (page, field, value) => { await field.focus(); await page.waitForTimeout(150); await page.keyboard.press('ControlOrMeta+A'); await page.keyboard.insertText(value); await page.waitForTimeout(100); };
-const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('IGW1.')); return v; };
+const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('LBW1.')); return v; };
 const message = (page, text) => page.getByLabel(text, { exact: false });
 const composer = page => page.getByRole('textbox', { name: 'Message', exact: true });
 const send = async (page, text) => { await page.bringToFront(); await fill(page, composer(page), text); await page.keyboard.press('Enter'); };
@@ -57,7 +57,7 @@ async function openFlutter(name) {
   await page.goto(origin + '/?lang=en');
   await page.locator('flt-semantics-placeholder').waitFor();
   await page.locator('flt-semantics-placeholder').evaluate(el => el.click());
-  await page.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await page.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   await page.locator('#app-loading').waitFor({ state: 'detached' });
   return page;
 }
@@ -108,7 +108,7 @@ async function joinLite(host, guest) {
   await guest.locator('#mode-join').click();
   await guest.locator('#invite-code').fill(offer);
   await guest.locator('#accept-offer').click();
-  await guest.waitForFunction(() => document.querySelector('#local-code').value.startsWith('IGW1.'));
+  await guest.waitForFunction(() => document.querySelector('#local-code').value.startsWith('LBW1.'));
   const response = await guest.locator('#local-code').inputValue();
   await connect(host, response);
   await guest.locator('#chat:visible').waitFor();
@@ -171,7 +171,7 @@ try {
     await people(host, members);
     await invite(host, true);
     await host.getByRole('textbox', { name: 'Your connection code', exact: true }).waitFor();
-    assert.ok((await readCode(host)).startsWith('IGW1.'));
+    assert.ok((await readCode(host)).startsWith('LBW1.'));
     log(`after one member left the host shows ${members} people and can invite again`);
   }
 

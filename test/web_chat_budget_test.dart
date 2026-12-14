@@ -2,9 +2,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/web_chat_bridge.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/web_chat_bridge.dart';
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/store/models.dart';
 import 'support/web_chat_rig.dart';
 import 'web_peer_fake.dart';
 

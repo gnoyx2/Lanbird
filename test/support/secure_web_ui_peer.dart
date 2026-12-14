@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/network/web_peer_protocol.dart'
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/network/web_peer_protocol.dart'
     show webPeerMaxTextBytes;
-import 'package:intragram/network/web_stream_io.dart' show WebReceiveSink;
+import 'package:lanbird/network/web_stream_io.dart' show WebReceiveSink;
 
 class SecureWebUiPeer extends WebPeerSession {
   SecureWebUiPeer({
@@ -49,7 +49,7 @@ class SecureWebUiPeer extends WebPeerSession {
   Future<String> createOffer() async {
     state = 'waiting';
     onState?.call(state);
-    return 'IGW1.test-invitation';
+    return 'LBW1.test-invitation';
   }
 
   @override

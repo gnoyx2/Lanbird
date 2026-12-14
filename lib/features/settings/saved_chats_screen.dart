@@ -1,19 +1,19 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/features/chat/open_chat.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/store/vault.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
-import 'package:intragram/widgets/boxed_list.dart';
-import 'package:intragram/widgets/empty_state.dart';
-import 'package:intragram/widgets/empty_state_art.dart';
-import 'package:intragram/widgets/illustration.dart';
-import 'package:intragram/widgets/readable_list.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/features/chat/open_chat.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/store/vault.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/widgets/boxed_list.dart';
+import 'package:lanbird/widgets/empty_state.dart';
+import 'package:lanbird/widgets/empty_state_art.dart';
+import 'package:lanbird/widgets/illustration.dart';
+import 'package:lanbird/widgets/readable_list.dart';
 
 // 라이브 스토어를 안 거치고 디스크 스냅샷을 직접 읽어서 지금 파일에 뭐가 남았는지 보여 줌
 // (홈 목록은 라이브와 보관 대화가 섞여서 저장된 것만 보고 지우기가 안 됨). 탭하면 기존 ChatRoomScreen을 엶

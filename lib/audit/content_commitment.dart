@@ -4,8 +4,8 @@ import 'dart:typed_data';
 
 import 'package:cryptography/dart.dart' show DartSha256;
 
-import 'package:intragram/audit/signing.dart' show randomBytes;
-import 'package:intragram/core/secure_bytes.dart';
+import 'package:lanbird/audit/signing.dart' show randomBytes;
+import 'package:lanbird/core/secure_bytes.dart';
 
 String sha256B64(List<int> bytes) =>
     base64.encode(const DartSha256().hashSync(bytes).bytes);

@@ -4,13 +4,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/features/chat/chat_room_screen.dart';
-import 'package:intragram/features/chat/open_chat.dart';
-import 'package:intragram/features/home/home_screen.dart';
-import 'package:intragram/features/home/widgets/conversation_tile.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/adaptive_layout.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/features/chat/chat_room_screen.dart';
+import 'package:lanbird/features/chat/open_chat.dart';
+import 'package:lanbird/features/home/home_screen.dart';
+import 'package:lanbird/features/home/widgets/conversation_tile.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/adaptive_layout.dart';
 
 import '_harness.dart';
 

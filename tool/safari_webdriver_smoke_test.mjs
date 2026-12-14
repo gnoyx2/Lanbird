@@ -2,7 +2,7 @@
 // Safari invites and Chromium answers, then the reverse, the same security code on both sides,
 // text both ways and a file each way byte-exact, no request outside the page origin and no ICE
 // server. WEB_APP_URL is the app page, for example http://127.0.0.1:8765/web/app/ or
-// https://gnoyx2.github.io/Intragram/web/app/ . Safari needs Settings > Developer > Allow remote
+// https://gnoyx2.github.io/Lanbird/web/app/ . Safari needs Settings > Developer > Allow remote
 // automation. Safari runs in its own automation window; its saves are read from the Blob the save
 // button hands to the browser, because WebDriver cannot answer Safari's download prompt. Keep that
 // window in front during the run: covered or moved to the Stage Manager strip, Safari stops drawing.
@@ -19,7 +19,7 @@ const app = new URL(process.env.WEB_APP_URL || 'http://127.0.0.1:8765/web/app/')
 assert.ok(app.pathname.endsWith('/'), 'WEB_APP_URL must end with /');
 const page = new URL('?lang=en', app).href;
 const port = Number(process.env.SAFARIDRIVER_PORT || 4447);
-const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-safari-qa-'));
+const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-safari-qa-'));
 await mkdir(output, { recursive: true });
 const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 const errors = [], failures = [], foreign = [], evidence = [];
@@ -104,7 +104,7 @@ return el.value === text;`, el, text);
 async function sReadCode() {
   const el = await until('Safari code field', () => run(FIELD, 'Your connection code'));
   await run('arguments[0].focus();', el);
-  return until('Safari code value', () => run(`const v = document.activeElement?.value || ''; return v.startsWith('IGW1.') ? v : null;`));
+  return until('Safari code value', () => run(`const v = document.activeElement?.value || ''; return v.startsWith('LBW1.') ? v : null;`));
 }
 async function sSend(text) {
   await sFill('Message', text);
@@ -121,7 +121,7 @@ async function sShot(name) { await writeFile(path.join(output, name + '.png'), B
 async function sOpen() {
   await s('POST', '/url', { url: page });
   await until('Safari semantics', () => run(`const p = document.querySelector('flt-semantics-placeholder'); if (!p) return false; p.click(); return true;`), 60000);
-  await sHeading('^Intragram');
+  await sHeading('^Lanbird');
   await until('Safari loading screen gone', () => run(`return !document.getElementById('app-loading');`), 60000);
   await run(HOOKS);
 }
@@ -155,7 +155,7 @@ async function cOpen(name) {
   await p.goto(page);
   await p.locator('flt-semantics-placeholder').waitFor({ state: 'attached', timeout: 60000 });
   await p.locator('flt-semantics-placeholder').evaluate(el => el.click());
-  await p.getByRole('heading', { name: /^Intragram/ }).waitFor({ timeout: 60000 });
+  await p.getByRole('heading', { name: /^Lanbird/ }).waitFor({ timeout: 60000 });
   await p.locator('#app-loading').waitFor({ state: 'detached' });
   return p;
 }
@@ -163,7 +163,7 @@ async function cReadCode(p) {
   await field(p, 'Your connection code').focus();
   await p.waitForTimeout(300);
   const value = await p.evaluate(() => document.activeElement?.value ?? '');
-  assert.ok(value.startsWith('IGW1.'), 'Chromium connection code');
+  assert.ok(value.startsWith('LBW1.'), 'Chromium connection code');
   return value;
 }
 async function cSend(p, text) { await fill(p, field(p, 'Message'), text); await p.keyboard.press('Enter'); }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 class SearchMessagesIntent extends Intent {
   const SearchMessagesIntent();

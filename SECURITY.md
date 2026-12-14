@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report privately with the **Security › Report a vulnerability** form of
-[gnoyx2/Intragram](https://github.com/gnoyx2/Intragram/security/policy)
+[gnoyx2/Lanbird](https://github.com/gnoyx2/Lanbird/security/policy)
 (GitHub private vulnerability reporting, which needs a GitHub account). This is
 the only private route; there is no security e-mail address. If the form is
 ever unavailable, open an issue that says only that you have a security report
@@ -21,13 +21,13 @@ This is a release candidate: three-desktop real-hardware and cross-browser QA
 (macOS, Windows 11, Linux Mint) and simulator/emulator runs have passed with
 zero open failures, while physical phone and tablet real-device QA has not been
 completed yet. Platform support requires the checks in `DEVICE_QA.md`. The wire
-protocol is versioned (`v7` today), and a device speaking any other version is
+protocol is versioned (`v8` today), and a device speaking any other version is
 refused at the handshake. Peers must use the same wire protocol. Use the
 current build for available security fixes.
 
 ## Independent review
 
-Intragram has not had an independent security audit or a third-party
+Lanbird has not had an independent security audit or a third-party
 penetration test. Every fix has a regression test, but tests are not an audit.
 Do not rely on it where a failure would put someone in danger.
 
@@ -68,13 +68,13 @@ Do not rely on it where a failure would put someone in danger.
 
 ## Encrypted web connections (browser and native app)
 
-The primary browser entry runs `lib/main_web.dart` and the same `IntragramApp`,
+The primary browser entry runs `lib/main_web.dart` and the same `LanbirdApp`,
 store and chat/settings/PIN/audit components as the native app. Its WebRTC
-transport is separate from the native v7 wire protocol. `docs/web/lite.html` is
+transport is separate from the native v8 wire protocol. `docs/web/lite.html` is
 an auxiliary HTML client with its own UI, storage format and tests. The website
 host serves program files; messages, file chunks and controls use reliable
 ordered SCTP-over-DTLS between peers. ICE servers are empty. Users manually
-exchange `IGW1.` offer/answer codes and compare a six-digit value derived from
+exchange `LBW1.` offer/answer codes and compare a six-digit value derived from
 both DTLS certificate fingerprints. Code possession is not proof of identity.
 Codes are encoded, not encrypted, and reveal session credentials and metadata.
 
@@ -85,7 +85,7 @@ VPNs, local-network permissions, privacy settings and isolation can change
 availability. This mode does not establish an air gap or guarantee one physical
 LAN. SDP is data-only; voice notes use a separate recording permission flow.
 
-WebRTC text follows the receiver's **Large messages** setting like native v7:
+WebRTC text follows the receiver's **Large messages** setting like native v8:
 frames are at most 16 KiB, longer text and signed room frames are split into
 bounded parts and reassembled only up to the 64 MiB frame ceiling. Files of up to
 64 GiB stream in 64 KiB chunks under receiver-granted credit, up to three files
@@ -120,30 +120,30 @@ ChaCha20-Poly1305; a vault enabled without a PIN is unencrypted. The auxiliary
 HTML client's AES-GCM password vault is a different format. Clearing a session
 cannot erase clipboard history, saved downloads, OS swap or browser-owned copies.
 
-An app already linked over v7 can join a WebRTC room without anyone typing a
-code: the authenticated v7 link carries the IGW1 invitation and response. The
-receiving app applies the v7 room-invite rule (the host of a room it is in, or a
+An app already linked over v8 can join a WebRTC room without anyone typing a
+code: the authenticated v8 link carries the LBW1 invitation and response. The
+receiving app applies the v8 room-invite rule (the host of a room it is in, or a
 1:1 peer it dialled itself or mutually confirmed) and refuses otherwise. The new
-WebRTC link must then prove the same Ed25519 device identity as that v7 link
+WebRTC link must then prove the same Ed25519 device identity as that v8 link
 before the device counts as a room member or receives any room frame; a
 different device answering in its place is dropped. The new link's security code
-starts unconfirmed and is not inherited from the v7 chat. After an automatic
+starts unconfirmed and is not inherited from the v8 chat. After an automatic
 invitation that failed (it could not be joined, never connected within 30
 seconds, or its link failed before the room opened) the app refuses new
-automatic invitations on that v7 link for 60 seconds, so a peer cannot keep
+automatic invitations on that v8 link for 60 seconds, so a peer cannot keep
 making it open WebRTC connections by repeating failed invitations. The wait
-belongs to that v7 link and ends with it. A room that opened or was closed by
+belongs to that v8 link and ends with it. A room that opened or was closed by
 the user is not a failure: a peer can open and close rooms one after another,
 each costing a full WebRTC handshake, and only one automatically joined room per
 link is live at a time. Blocking is per device
-identity: it closes the v7 chat, any separate WebRTC chat and that device's link
-in every WebRTC room. A v7 room stays managed by its host: blocking does not
-remove that device from a v7 room you share. A peer's notice that it queued an
+identity: it closes the v8 chat, any separate WebRTC chat and that device's link
+in every WebRTC room. A v8 room stays managed by its host: blocking does not
+remove that device from a v8 room you share. A peer's notice that it queued an
 accepted file counts only while a transfer to that peer is in flight, so a peer
 cannot hold the sender's file budget by queueing offers it never accepts.
 
 The public web app is served by GitHub Pages at
-https://gnoyx2.github.io/Intragram/web/. Whoever controls that site or the
+https://gnoyx2.github.io/Lanbird/web/. Whoever controls that site or the
 repository's `main` branch controls the program the browser runs, as with any
 web app; the page loads no third-party scripts, fonts or analytics, and its
 Content Security Policy allows only same-origin program files. Static hosting
@@ -153,11 +153,11 @@ auxiliary client refuse to start inside another site's frame. No service worker
 is registered; a browser can reuse the previous files for up to ten minutes
 after a deployment.
 
-Native **Encrypted app–web connection** uses `flutter_webrtc` and the same IGW1
+Native **Encrypted app–web connection** uses `flutter_webrtc` and the same LBW1
 protocol. File bytes never use plaintext HTTP transfer routes. The primary and
-auxiliary web clients reject old `IGA1.`/HTTP invitations instead of downgrading.
+auxiliary web clients reject old `LBA1.`/HTTP invitations instead of downgrading.
 The marked legacy HTTP guest portal remains a separate plaintext feature;
-its tokens, origin restrictions and existing v7 transport behavior are unchanged.
+its tokens, origin restrictions and existing v8 transport behavior are unchanged.
 See [the web guide](docs/WEB.md) for feature gaps and reproducible checks.
 
 ## Signed evidence, organization credentials and app room integrity
@@ -266,8 +266,8 @@ See [the web guide](docs/WEB.md) for feature gaps and reproducible checks.
   while it still owns the clipboard; a clipboard manager may ignore the hint
   and keep a copy.
 - **Where the vault lives on Apple platforms.** `vault.json` and `identity.json`
-  live in the app's Application Support/IntraGram directory, separate from
-  received files in `Documents/IntraGram`. On iOS the app requests complete file
+  live in the app's Application Support/Lanbird directory, separate from
+  received files in `Documents/Lanbird`. On iOS the app requests complete file
   protection and backup exclusion for the private directory and files; these
   properties still need device verification. Received files may be backed up.
   On macOS, system backups may include the vault.

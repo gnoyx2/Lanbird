@@ -3,12 +3,12 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/protocol.dart';
-import 'package:intragram/network/registry/incoming_transfers.dart';
-import 'package:intragram/network/registry/transfer_gate.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/protocol.dart';
+import 'package:lanbird/network/registry/incoming_transfers.dart';
+import 'package:lanbird/network/registry/transfer_gate.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/handshake_pair.dart';
 import 'support/test_identities.dart';

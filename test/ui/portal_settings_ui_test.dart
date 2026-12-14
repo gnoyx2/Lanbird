@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/features/home/home_screen.dart';
-import 'package:intragram/features/portal/portal_sheet.dart';
-import 'package:intragram/features/settings/settings_screen.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/store/vault.dart';
-import 'package:intragram/theme/app_theme.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/features/home/home_screen.dart';
+import 'package:lanbird/features/portal/portal_sheet.dart';
+import 'package:lanbird/features/settings/settings_screen.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/store/vault.dart';
+import 'package:lanbird/theme/app_theme.dart';
 
 import '_harness.dart';
 
@@ -123,7 +123,7 @@ void main() {
   ) async {
     final h = Harness();
     addTearDown(h.dispose);
-    final dir = Directory.systemTemp.createTempSync('intragram_ui_vault');
+    final dir = Directory.systemTemp.createTempSync('lanbird_ui_vault');
     addTearDown(() => dir.deleteSync(recursive: true));
 
     await tester.pumpWidget(

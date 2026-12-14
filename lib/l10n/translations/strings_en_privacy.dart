@@ -6,7 +6,7 @@ const Map<String, String> kStringsEnPrivacy = {
   'privacy.title': "Privacy policy",
   'privacy.noServerTitle': "No server, no account",
   'privacy.noServerBody':
-      "Intragram automatically sends no data to the developer or to a cloud "
+      "Lanbird automatically sends no data to the developer or to a cloud "
       "service, and needs no sign-up, phone number or email address.",
   'privacy.onDeviceTitle': "What stays on this device",
   'privacy.onDeviceBody':
@@ -82,7 +82,7 @@ const Map<String, String> kStringsEnPrivacy = {
       "the app is in the background. Photos: only the ones you pick.",
   'privacy.thirdPartyTitle': "Third parties",
   'privacy.thirdPartyBody':
-      "Intragram sends no telemetry or automatic reports to third parties. Your "
+      "Lanbird sends no telemetry or automatic reports to third parties. Your "
       "connected peers and the recipients you choose for exported audit bundles "
       "receive the data described above. QR codes are read on the device by "
       "open-source code that has no network component.",
@@ -90,7 +90,7 @@ const Map<String, String> kStringsEnPrivacy = {
   'privacy.contactBody':
       "Open an issue on the project's GitHub page for general questions. "
       "Report a security problem privately with the Report a vulnerability "
-      "form linked from https://github.com/gnoyx2/Intragram/security/policy "
+      "form linked from https://github.com/gnoyx2/Lanbird/security/policy "
       "(a GitHub account is needed). Do not post vulnerability details in "
       "public issues.",
 };

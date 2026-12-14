@@ -1,5 +1,5 @@
-import 'package:intragram/widgets/field_name.dart';
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/widgets/field_name.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'dart:async';
 import 'dart:io' show Platform;
 
@@ -8,15 +8,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pasteboard/pasteboard.dart';
 
-import 'package:intragram/core/haptics.dart';
-import 'package:intragram/core/browser_clipboard.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/core/windows_clipboard.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/motion.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/press_scale.dart';
-import 'package:intragram/widgets/readable_list.dart';
+import 'package:lanbird/core/haptics.dart';
+import 'package:lanbird/core/browser_clipboard.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/core/windows_clipboard.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/motion.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/press_scale.dart';
+import 'package:lanbird/widgets/readable_list.dart';
 import 'voice_recorder.dart';
 
 part 'chat_input/clipboard.dart';

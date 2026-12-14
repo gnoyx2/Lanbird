@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_commands.dart';
-import 'package:intragram/features/settings/settings_screen.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/app_commands.dart';
+import 'package:lanbird/features/settings/settings_screen.dart';
+import 'package:lanbird/store/vault.dart';
 
 import 'ui/_harness.dart';
 

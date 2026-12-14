@@ -11,7 +11,7 @@ import 'voice_wav.dart';
 class ChannelVoiceClip extends PolledVoiceClip {
   ChannelVoiceClip._(this._id, super.duration);
 
-  static const MethodChannel _channel = MethodChannel('intragram/voice');
+  static const MethodChannel _channel = MethodChannel('lanbird/voice');
   static final Map<String, ChannelVoiceClip> _live = {};
   static var _nextId = 0;
   static var _listening = false;

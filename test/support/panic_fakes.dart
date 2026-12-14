@@ -3,18 +3,18 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart' show addTearDown;
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/foreground_service.dart';
-import 'package:intragram/core/identity_store.dart';
-import 'package:intragram/core/notifications.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/registry/incoming_session_files.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/foreground_service.dart';
+import 'package:lanbird/core/identity_store.dart';
+import 'package:lanbird/core/notifications.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/registry/incoming_session_files.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/store/vault.dart';
 
 void mockDirectorySettings() {
-  final dir = Directory.systemTemp.createTempSync('intragram_widget_settings_');
+  final dir = Directory.systemTemp.createTempSync('lanbird_widget_settings_');
   IncomingSessionFiles.settingsFileForTesting = File(
     '${dir.path}/download_directories.json',
   );

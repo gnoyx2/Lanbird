@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/network/crypto_engine.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/network/crypto_engine.dart';
 
 import 'support/admission_rig.dart';
 

@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:intragram/network/web_peer_protocol.dart';
+import 'package:lanbird/network/web_peer_protocol.dart';
 
 import 'web_peer_fake.dart';
 
@@ -12,21 +12,21 @@ void main() {
   final id = 'a' * 32;
   String frame(Map<String, dynamic> data) => jsonEncode({'id': id, ...data});
   test(
-    'IGW1 code uses exact browser-compatible UTF8 JSON and strict description',
+    'LBW1 code uses exact browser-compatible UTF8 JSON and strict description',
     () {
       final sdp = webPeerTestSdp('AA');
       final code = webPeerEncodeDescription(
         RTCSessionDescription(sdp, 'offer'),
       );
       final browserVector =
-          'IGW1.${base64UrlEncode(utf8.encode(jsonEncode({'v': 1, 'type': 'offer', 'sdp': sdp}))).replaceAll('=', '')}';
+          'LBW1.${base64UrlEncode(utf8.encode(jsonEncode({'v': 1, 'type': 'offer', 'sdp': sdp}))).replaceAll('=', '')}';
       expect(code, browserVector);
       expect(webPeerDecodeCode(code, 'offer').sdp, sdp);
       expect(() => webPeerDecodeCode(code, 'answer'), bad);
       for (final invalid in [
-        'IGA1.test',
-        'IGW1.!',
-        'IGW1.${'a' * 50000}',
+        'LBA1.test',
+        'LBW1.!',
+        'LBW1.${'a' * 50000}',
         'http://192.168.1.1',
       ]) {
         expect(() => webPeerDecodeCode(invalid), bad);

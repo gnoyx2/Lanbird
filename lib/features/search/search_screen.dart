@@ -1,17 +1,17 @@
-import 'package:intragram/widgets/field_name.dart';
+import 'package:lanbird/widgets/field_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/text_clip.dart';
-import 'package:intragram/features/chat/open_chat.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/empty_state.dart';
-import 'package:intragram/widgets/empty_state_art.dart';
-import 'package:intragram/widgets/readable_list.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/text_clip.dart';
+import 'package:lanbird/features/chat/open_chat.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/empty_state.dart';
+import 'package:lanbird/widgets/empty_state_art.dart';
+import 'package:lanbird/widgets/readable_list.dart';
 
 // RAM에 있는 텍스트 메시지만 찾음. 보관이 켜져 있으면 지난 세션 기록도 RAM에 올라와 있어서 같이 잡힘
 class SearchScreen extends ConsumerStatefulWidget {

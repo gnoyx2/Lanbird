@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/web_chat_bridge.dart';
-import 'package:intragram/network/web_peer_protocol.dart'
+import 'package:lanbird/network/web_chat_bridge.dart';
+import 'package:lanbird/network/web_peer_protocol.dart'
     show webPeerOutgoingName;
 
 import 'support/web_chat_rig.dart';

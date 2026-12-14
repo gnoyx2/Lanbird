@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/qr_decode.dart';
+import 'package:lanbird/core/qr_decode.dart';
 import 'scanner_frame.dart';
 import 'scanner_view.dart';
 import 'web_camera.dart';

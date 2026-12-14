@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 // 이 높이보다 낮게 보이는 창(키보드가 올라온 플로팅 창 등)은 대화상자 위아래 여백을 줄임
 const _kCompactDialogHeight = 480.0;

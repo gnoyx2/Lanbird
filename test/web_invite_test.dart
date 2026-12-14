@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/web_invite.dart';
-import 'package:intragram/network/server_controller.dart';
+import 'package:lanbird/core/web_invite.dart';
+import 'package:lanbird/network/server_controller.dart';
 
 void main() {
   test('web invitation round-trips the exact portal URL and padded token', () {
@@ -16,7 +16,7 @@ void main() {
     );
     final url = state.portalUrl!;
     final invite = encodeWebInvite(url);
-    expect(invite, startsWith('IGA1.'));
+    expect(invite, startsWith('LBA1.'));
     expect(invite.substring(5), matches(RegExp(r'^[A-Za-z0-9_-]+$')));
     final decoded = utf8.decode(base64Url.decode(invite.substring(5)));
     expect(decoded, url);

@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/web_chat_bridge.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/web_chat_bridge.dart';
+import 'package:lanbird/store/models.dart';
 import 'support/web_chat_rig.dart';
 import 'web_peer_fake.dart';
 
@@ -73,7 +73,7 @@ void main() {
     },
   );
 
-  // v7 방처럼 수신자별로 줄 섬: 답하지 않는 멤버 하나가 다른 멤버의 파일을 막지 않음
+  // v8 방처럼 수신자별로 줄 섬: 답하지 않는 멤버 하나가 다른 멤버의 파일을 막지 않음
   test('an unanswered offer to one member does not hold back others', () async {
     await host.bridge.offerPaths(host.room!, [paths[0]]);
     await webPeerUntil(

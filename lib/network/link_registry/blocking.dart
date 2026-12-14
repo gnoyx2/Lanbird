@@ -5,8 +5,8 @@ part of '../link_registry.dart';
 mixin _LinkRegistryBlocking on _LinkRegistryState {
   bool isBlocked(String peerId) => _blockedPeers.contains(peerId);
 
-  // 1:1 상대만 차단함 (v7 방은 호스트가 멤버를 관리함). 차단은 사람(신원) 단위라, 같은 사람과 따로 열린
-  // 1:1 대화(v7 대화와 WebRTC 대화)를 모두 차단으로 표시하고 그 사람과의 v7·WebRTC 링크를 전부 끊음
+  // 1:1 상대만 차단함 (v8 방은 호스트가 멤버를 관리함). 차단은 사람(신원) 단위라, 같은 사람과 따로 열린
+  // 1:1 대화(v8 대화와 WebRTC 대화)를 모두 차단으로 표시하고 그 사람과의 v8·WebRTC 링크를 전부 끊음
   Future<void> blockPeer(String conversationId) async {
     final conversation = store.conversation(conversationId);
     final peerId = conversation?.peerId;

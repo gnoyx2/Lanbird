@@ -4,13 +4,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/app.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/features/settings/pin_gate_screen.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/widgets/adaptive_dialog_action.dart';
+import 'package:lanbird/app.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/features/settings/pin_gate_screen.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/widgets/adaptive_dialog_action.dart';
 
 import '_harness.dart';
 
@@ -22,7 +22,7 @@ class _LockedAccess extends VaultAccessNotifier {
 Future<void> _event(String method, bool value) async {
   await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .handlePlatformMessage(
-        'intragram/privacy',
+        'lanbird/privacy',
         const StandardMethodCodec().encodeMethodCall(MethodCall(method, value)),
         (_) {},
       );
@@ -48,7 +48,7 @@ void main() {
         mockPrivacyChannel([]);
         await tester.pumpWidget(
           h.wrap(
-            const IntragramApp(),
+            const LanbirdApp(),
             overrides: [
               vaultAccessProvider.overrideWith(_LockedAccess.new),
               notificationBridgeProvider.overrideWith((ref) {}),
@@ -116,7 +116,7 @@ void main() {
         final h = Harness();
         addTearDown(h.dispose);
         addTearDown(_resetAccessibility);
-        const channel = MethodChannel('intragram/privacy');
+        const channel = MethodChannel('lanbird/privacy');
         final messenger =
             TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
         messenger.setMockMethodCallHandler(
@@ -126,7 +126,7 @@ void main() {
         addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
         await tester.pumpWidget(
           h.wrap(
-            const IntragramApp(),
+            const LanbirdApp(),
             overrides: [
               vaultAccessProvider.overrideWith(_LockedAccess.new),
               notificationBridgeProvider.overrideWith((ref) {}),
@@ -167,7 +167,7 @@ void main() {
     final pending = Completer<bool>();
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    const channel = MethodChannel('intragram/privacy');
+    const channel = MethodChannel('lanbird/privacy');
     messenger.setMockMethodCallHandler(channel, (_) => pending.future);
     addTearDown(() {
       messenger.setMockMethodCallHandler(channel, null);

@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/network/web_peer_evidence.dart';
-import 'package:intragram/store/in_memory_store.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/network/web_peer_evidence.dart';
+import 'package:lanbird/store/in_memory_store.dart';
 import 'web_peer_fake.dart';
 
 void main() {

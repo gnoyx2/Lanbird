@@ -28,7 +28,7 @@ Future<String?> pickQrImage() async {
 // Image-based QR reading is also available where camera frame streams are not.
 //
 // Screenshots and exported images rarely land on an integer number of pixels
-// per module. Dense codes (long IGW1 invitations reach version 30+) then drift
+// per module. Dense codes (long LBW1 invitations reach version 30+) then drift
 // off the sampling grid at the native size, so the same image is retried at a
 // few resampled widths and with a second binarizer before giving up.
 Future<String?> decodeQrImage(Uint8List encoded) async {

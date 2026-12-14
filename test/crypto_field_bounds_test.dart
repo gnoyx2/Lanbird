@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/audit/attestation.dart';
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/protocol.dart';
-import 'package:intragram/network/room_integrity/author_event.dart';
+import 'package:lanbird/audit/attestation.dart';
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/protocol.dart';
+import 'package:lanbird/network/room_integrity/author_event.dart';
 
 import 'support/handshake_pair.dart';
 import 'support/test_identities.dart';

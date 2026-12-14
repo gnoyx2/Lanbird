@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/file_kind.dart';
+import 'package:lanbird/core/file_kind.dart';
 
 import 'support/contrast.dart';
 

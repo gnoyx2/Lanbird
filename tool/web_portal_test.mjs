@@ -3,12 +3,12 @@ import { readFileSync } from 'node:fs';
 import { parsePortalUrl } from '../docs/web/portal.mjs';
 
 const token = Buffer.alloc(32, 7).toString('base64url') + '=';
-const wrap = url => 'IGA1.' + Buffer.from(url).toString('base64url');
+const wrap = url => 'LBA1.' + Buffer.from(url).toString('base64url');
 const rejects = input => assert.throws(() => parsePortalUrl(input), error => error.code === 'invalid-portal', String(input));
 for (const host of ['10.1.2.3', '172.16.0.1', '172.31.255.254', '192.168.1.5', '169.254.2.3', '[fd12:3456::1]']) {
   const raw = `http://${host}:7890#t=${token}`;
   assert.equal(parsePortalUrl(raw), new URL(raw).href);
-  assert.equal(parsePortalUrl(wrap(raw)), new URL(raw).href, 'native Dart IGA1 format interoperates');
+  assert.equal(parsePortalUrl(wrap(raw)), new URL(raw).href, 'native Dart LBA1 format interoperates');
   assert.equal(parsePortalUrl(` ${raw} `), new URL(raw).href);
   assert.equal(parsePortalUrl(raw + '&p=' + 'a'.repeat(32)), new URL(raw + '&p=' + 'a'.repeat(32)).href);
 }
@@ -18,7 +18,7 @@ for (const host of ['8.8.8.8', '127.0.0.1', '0.0.0.0', '172.15.0.1', '172.32.0.1
   rejects(`http://${host}:7890/#t=${token}`);
   rejects(wrap(`http://${host}:7890/#t=${token}`));
 }
-for (const raw of [null, {}, '', 'IGA1.', 'IGA1._w', 'IGW1.abc', 'IGA1.' + 'a'.repeat(2048),
+for (const raw of [null, {}, '', 'LBA1.', 'LBA1._w', 'LBW1.abc', 'LBA1.' + 'a'.repeat(2048),
   `https://192.168.1.2:7890/#t=${token}`, `javascript:alert(1)`,
   `http://192.168.1.2:7890/path#t=${token}`, `http://192.168.1.2:7890/?q=1#t=${token}`,
   `http://192.168.1.2:7890/#t=short`, `http://192.168.1.2:7890/#t=${token}&url=https://example.com`,
@@ -45,4 +45,4 @@ assert.match(html, /script-src 'self'/);
 assert.match(html, /href="\.\/theme.css"/);
 const portalSource = read('docs/web/portal.mjs');
 assert.doesNotMatch(portalSource, /\bfetch\(|\bWebSocket\(|\blocation\s*=/, 'parsing a native invite never requests or opens it');
-console.log('web portal: native IGA1 + strict LAN URL/QR validation, no token navigation, native light/dark token parity passed');
+console.log('web portal: native LBA1 + strict LAN URL/QR validation, no token navigation, native light/dark token parity passed');

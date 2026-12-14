@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/features/home/home_screen.dart';
-import 'package:intragram/l10n/strings.dart';
+import 'package:lanbird/features/home/home_screen.dart';
+import 'package:lanbird/l10n/strings.dart';
 
 void main() {
   testWidgets('home screen shows the brand and slogan', (tester) async {
@@ -11,7 +11,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Intragram'), findsOneWidget);
+    expect(find.text('Lanbird'), findsOneWidget);
     expect(find.textContaining('No cloud'), findsOneWidget);
     expect(find.text('Active chats'), findsOneWidget);
   });

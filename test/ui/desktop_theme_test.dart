@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 // 데스크톱 OS 관례: Windows는 Fluent(컨트롤 4·창 8), Linux는 libadwaita(6·12, 제목이 가운데인 헤더바),
 // 둘 다 물결 효과 없음. 다른 OS는 원래 모서리 그대로

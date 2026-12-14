@@ -4,13 +4,12 @@ import 'dart:typed_data';
 
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'room_integrity/author_event.dart';
-import 'package:intragram/audit/attestation.dart';
-import 'package:intragram/core/path_safety.dart' show safeBasename;
-import 'package:intragram/core/constants.dart'
+import 'package:lanbird/audit/attestation.dart';
+import 'package:lanbird/core/path_safety.dart' show safeBasename;
+import 'package:lanbird/core/constants.dart'
     show kFrameCeilingBytes, kMaxConcurrentTransfers, kMaxWebGuests;
-import 'package:intragram/network/org_auth.dart';
-import 'package:intragram/network/protocol.dart'
-    show wireBytes, wireId, wireInt;
+import 'package:lanbird/network/org_auth.dart';
+import 'package:lanbird/network/protocol.dart' show wireBytes, wireId, wireInt;
 
 part 'web_peer_frames.dart';
 part 'web_peer_native_room.dart';
@@ -27,7 +26,7 @@ const webPeerStreamChunkBytes = 64 * 1024;
 const webPeerMaxCodeChars = 48 * 1024;
 // 한 방향에 한꺼번에 걸어 둘 수 있는 파일 제안 수 (묶음 하나의 상한)
 const webPeerMaxWaitingOffers = 32;
-// 방향마다 동시에 바이트가 흐르는 파일 수 (v7 TransferConcurrencyGate와 같은 값). 상대가 capabilities로
+// 방향마다 동시에 바이트가 흐르는 파일 수 (v8 TransferConcurrencyGate와 같은 값). 상대가 capabilities로
 // 알린 값과 작은 쪽을 씀. 알리지 않은 상대(보조 HTML 클라이언트)는 1이라 예전처럼 한 파일씩 흐름.
 // lanes를 알린 상대는 file-queued(수락했지만 받는 쪽 자리가 없어 기다림)도 앎
 const webPeerLanes = kMaxConcurrentTransfers;
@@ -167,7 +166,7 @@ String webPeerEncodeDescription(RTCSessionDescription description) {
     'sdp': sdp,
   }, description.type ?? '');
   final code =
-      'IGW1.${base64UrlEncode(utf8.encode(jsonEncode({'v': 1, 'type': clean.type, 'sdp': clean.sdp}))).replaceAll('=', '')}';
+      'LBW1.${base64UrlEncode(utf8.encode(jsonEncode({'v': 1, 'type': clean.type, 'sdp': clean.sdp}))).replaceAll('=', '')}';
   if (code.length > webPeerMaxCodeChars) {
     throw const WebPeerProblem('invalid-code');
   }
@@ -179,7 +178,7 @@ RTCSessionDescription webPeerDecodeCode(String raw, [String? expectedType]) {
     throw const WebPeerProblem('invalid-code');
   }
   final code = raw.trim();
-  if (!RegExp(r'^IGW1\.[a-z\d_-]+$', caseSensitive: false).hasMatch(code)) {
+  if (!RegExp(r'^LBW1\.[a-z\d_-]+$', caseSensitive: false).hasMatch(code)) {
     throw const WebPeerProblem('invalid-code');
   }
   try {

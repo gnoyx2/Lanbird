@@ -39,7 +39,7 @@ export class WebPeerEvidence {
     this.binding = binding; this.dialled = dialled;
     await this.ready();
     if (generation !== this.generation) return;
-    const signature = await sign(this.keys.privateKey, encode(['intragram/web-identity/v1', binding, this.publicKey]));
+    const signature = await sign(this.keys.privateKey, encode(['lanbird/web-identity/v1', binding, this.publicKey]));
     if (generation !== this.generation) return;
     await this.sendControl({ k: 'identity', pk: this.publicKey, sg: b64(signature) });
   }
@@ -58,7 +58,7 @@ export class WebPeerEvidence {
     if (control.k === 'identity') {
       const key = bytes(control.pk, 32);
       if (b64(key) === this.publicKey) return;
-      if (!await verify(key, bytes(control.sg, 64), encode(['intragram/web-identity/v1', this.binding, control.pk]))) return;
+      if (!await verify(key, bytes(control.sg, 64), encode(['lanbird/web-identity/v1', this.binding, control.pk]))) return;
       const id = await peerId(key);
       if (generation !== this.generation || this.peerIdentity && this.peerIdentity.peerId !== id) return;
       this.peerIdentity = { peerId: id, publicKey: control.pk, key };
@@ -87,11 +87,11 @@ export class WebPeerEvidence {
     this.onChange?.();
   }
   async recordFile(id, value) { await this._issue('deliveryCommitted', id, b64(await hash(value)), 'delivery/web-ram', 'buffered'); }
-  async recordBurn(id, text) { await this._issue('burnTriggered', id, b64(await hash(new Uint8Array([...random(16), ...encode(['intragram/web-burn/v1', id, text])]))), 'burn/web-memory', 'triggered'); }
+  async recordBurn(id, text) { await this._issue('burnTriggered', id, b64(await hash(new Uint8Array([...random(16), ...encode(['lanbird/web-burn/v1', id, text])]))), 'burn/web-memory', 'triggered'); }
   async _issue(kind, id, commitment, policy, outcome) {
     if (!this.binding || !this.peerIdentity) return;
     const generation = this.generation;
-    const a = { domain: 'intragram/attestation/v1', k: kind, e: hex(random(12)), s: id,
+    const a = { domain: 'lanbird/attestation/v1', k: kind, e: hex(random(12)), s: id,
       a: this.binding.replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', ''), pk: this.publicKey,
       cp: this.peerIdentity.peerId, ck: this.peerIdentity.publicKey, c: commitment, p: policy, o: outcome, n: b64(random(16)), t: Date.now() };
     a.sg = b64(await sign(this.keys.privateKey, attestationBytes({ ...a, sg: b64(new Uint8Array(64)) })));

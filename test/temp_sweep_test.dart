@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/temp_sweep.dart';
+import 'package:lanbird/core/temp_sweep.dart';
 
 // 시작·패닉 때 플러그인 임시 사본을 지움: 앱 전용 임시 폴더만, 공용 임시 폴더는 안 건드림
 void main() {

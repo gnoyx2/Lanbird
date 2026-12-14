@@ -4,12 +4,12 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/registry/incoming_transfers.dart';
-import 'package:intragram/network/registry/transfer_gate.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/registry/incoming_transfers.dart';
+import 'package:lanbird/network/registry/transfer_gate.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/in_memory_store_fixtures.dart';
 import 'support/test_identities.dart';
@@ -34,9 +34,7 @@ void main() {
   test(
     'a commit racing secureWipe cannot issue a receipt afterwards',
     () async {
-      final dir = Directory.systemTemp.createTempSync(
-        'intragram_receipt_wipe_',
-      );
+      final dir = Directory.systemTemp.createTempSync('lanbird_receipt_wipe_');
       final store = _WipeAtCommitStore()..upsertConversation(conversation('c'));
       store.evidence.bindSigner(testIdentity('b'));
       final wire = StreamChannelController<dynamic>();

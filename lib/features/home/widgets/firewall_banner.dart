@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 // 서버는 떠 있지만 Windows 방화벽이 지금 망의 수신을 막을 때 (ServerState.inboundBlocked). 설정은 Windows 보안의 방화벽 화면을 엶
 class FirewallBanner extends StatelessWidget {

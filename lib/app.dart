@@ -35,14 +35,14 @@ import 'widgets/privacy_shield.dart';
 part 'app_accessibility.dart';
 part 'app_lock.dart';
 
-class IntragramApp extends ConsumerStatefulWidget {
-  const IntragramApp({super.key});
+class LanbirdApp extends ConsumerStatefulWidget {
+  const LanbirdApp({super.key});
 
   @override
-  ConsumerState<IntragramApp> createState() => _IntragramAppState();
+  ConsumerState<LanbirdApp> createState() => _LanbirdAppState();
 }
 
-class _IntragramAppState extends ConsumerState<IntragramApp>
+class _LanbirdAppState extends ConsumerState<LanbirdApp>
     with WidgetsBindingObserver, _AppAccessibility {
   late final ConversationOpener _opener;
   late final ProviderContainer _providers;

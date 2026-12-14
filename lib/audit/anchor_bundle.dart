@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:meta/meta.dart';
 
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/audit/merkle.dart';
-import 'package:intragram/network/protocol.dart' show wireBytes, wireInt;
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/audit/merkle.dart';
+import 'package:lanbird/network/protocol.dart' show wireBytes, wireInt;
 
-const String kAnchorBundleFormat = 'intragram-audit-anchor-bundle/v1';
+const String kAnchorBundleFormat = 'lanbird-audit-anchor-bundle/v1';
 
 // 붙여 넣은 문자열이 이보다 크면 파싱 전에 거절함 (단일 입력이 RAM을 과도하게 쓰지 못하게 막음)
 const int _kMaxBundleChars = 4 * 1024 * 1024;

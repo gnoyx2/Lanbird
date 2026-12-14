@@ -1,5 +1,5 @@
-import 'package:intragram/store/models.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/store/vault.dart';
 
 VaultSnapshot snap({VaultSettings? settings}) => VaultSnapshot(
   settings: settings ?? const VaultSettings(enabled: true),

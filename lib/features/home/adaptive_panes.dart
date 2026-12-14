@@ -3,7 +3,7 @@ import 'dart:ui' show DisplayFeature;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
-import 'package:intragram/theme/adaptive_layout.dart';
+import 'package:lanbird/theme/adaptive_layout.dart';
 
 // 이 폭부터 목록 옆에 대화를 띄움 (Material 확장 창 기준, iPad 가로·데스크톱 창)
 const kTwoPaneMinWidth = 840.0;

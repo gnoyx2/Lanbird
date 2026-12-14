@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/features/settings/privacy_screen.dart';
-import 'package:intragram/features/settings/settings_screen.dart';
-import 'package:intragram/l10n/strings.dart';
+import 'package:lanbird/features/settings/privacy_screen.dart';
+import 'package:lanbird/features/settings/settings_screen.dart';
+import 'package:lanbird/l10n/strings.dart';
 
 import '_harness.dart';
 

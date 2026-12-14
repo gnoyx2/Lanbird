@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import 'package:intragram/core/qr_image.dart';
+import 'package:lanbird/core/qr_image.dart';
 
 void main() {
   testWidgets(
@@ -11,8 +11,8 @@ void main() {
     (tester) async {
       await tester.runAsync(() async {
         for (final text in [
-          'intragram-sas:123456',
-          'IGW1.${List.generate(1800, (i) => 'aZ1_bQ2-k8'[i % 10]).join()}',
+          'lanbird-sas:123456',
+          'LBW1.${List.generate(1800, (i) => 'aZ1_bQ2-k8'[i % 10]).join()}',
         ]) {
           // Include the 300 px dialog minus its QR padding, plus exported images.
           for (final side in [280.0, 600.0, 800.0]) {

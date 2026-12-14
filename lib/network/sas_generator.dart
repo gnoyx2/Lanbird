@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/secure_bytes.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/secure_bytes.dart';
 
 // 공유 비밀에서 6자리 SAS를 뽑음 (세션 키와 다른 HKDF info라 어느 채널과도 키 안 겹침). salt는 정렬한 두 공개키라
 // 같은 핸드셰이크면 늘 같은 숫자고, 공유 비밀이 다른 중간자는 숫자가 달라서 걸림

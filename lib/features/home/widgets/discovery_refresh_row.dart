@@ -1,14 +1,14 @@
-import 'package:intragram/core/target_platform.dart';
+import 'package:lanbird/core/target_platform.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/network/discovery_engine.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/network/discovery_engine.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 // 자동 새로고침 카운트다운도 여기서 돎: 언제 다시 훑을지는 화면을 보는 사람 쪽 관심사라 UI에 둠 (DiscoveryController는 mDNS 상태만 듦)
 class DiscoveryRefreshRow extends ConsumerStatefulWidget {

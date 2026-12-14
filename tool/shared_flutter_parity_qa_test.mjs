@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const root = path.resolve(process.env.SHARED_WEB_BUILD_DIR || fileURLToPath(new URL('../build/web/', import.meta.url)));
-const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'intragram-parity-qa-'));
+const output = process.env.WEB_QA_OUTPUT_DIR || await mkdtemp(path.join(tmpdir(), 'lanbird-parity-qa-'));
 await mkdir(output, { recursive: true });
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
 const server = createServer(async (req, res) => {
@@ -36,7 +36,7 @@ const dump = async (page, name) => {
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const button = (page, name) => page.getByRole('button', { name: new RegExp(`^${esc(name)}(?: ${esc(name)})?$`) });
 const fill = async (page, field, value) => { await field.focus(); await page.waitForTimeout(150); await page.keyboard.press('ControlOrMeta+A'); await page.keyboard.insertText(value); await page.waitForTimeout(100); };
-const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('IGW1.')); return v; };
+const readCode = async page => { await button(page, 'Copy code').click(); const v = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(v.startsWith('LBW1.')); return v; };
 const message = (page, text) => page.getByLabel(text, { exact: false });
 const composer = page => page.getByRole('textbox', { name: 'Message', exact: true });
 const send = async (page, text) => { await page.bringToFront(); await fill(page, composer(page), text); await page.keyboard.press('Enter'); };
@@ -60,9 +60,9 @@ async function open(name, { notifications = false } = {}) {
   await context.addInitScript(() => {
     const Real = window.Notification;
     if (!Real) return;
-    window.__igNotes = [];
+    window.__lbNotes = [];
     class Logged extends Real {
-      constructor(title, options) { super(title, options); window.__igNotes.push({ title, body: options?.body ?? '' }); }
+      constructor(title, options) { super(title, options); window.__lbNotes.push({ title, body: options?.body ?? '' }); }
       static get permission() { return Real.permission; }
       static requestPermission(...args) { return Real.requestPermission(...args); }
     }
@@ -77,7 +77,7 @@ async function open(name, { notifications = false } = {}) {
   await page.goto(origin + '/?lang=en');
   await page.locator('flt-semantics-placeholder').waitFor();
   await page.locator('flt-semantics-placeholder').evaluate(el => el.click());
-  await page.getByRole('heading', { name: /^Intragram/ }).waitFor();
+  await page.getByRole('heading', { name: /^Lanbird/ }).waitFor();
   await page.locator('#app-loading').waitFor({ state: 'detached' });
   return page;
 }
@@ -224,14 +224,14 @@ try {
   await cover.bringToFront();
   await b.waitForFunction(() => !document.hasFocus());
   await send(a, 'Secret 7731 should not show in a notification');
-  await b.waitForFunction(() => window.__igNotes.length > 0, null, { timeout: 15000 });
-  const notes = await b.evaluate(() => window.__igNotes);
-  assert.deepEqual(notes.at(-1), { title: 'Intragram', body: 'New message' });
+  await b.waitForFunction(() => window.__lbNotes.length > 0, null, { timeout: 15000 });
+  const notes = await b.evaluate(() => window.__lbNotes);
+  assert.deepEqual(notes.at(-1), { title: 'Lanbird', body: 'New message' });
   assert.ok(notes.every(n => !JSON.stringify(n).includes('7731')), 'no message content in any notification');
   await b.bringToFront(); await cover.close();
   await focus.send('Emulation.setFocusEmulationEnabled', { enabled: true });
   await focus.detach();
-  log('background tab got a content-free notification ("Intragram" / "New message")');
+  log('background tab got a content-free notification ("Lanbird" / "New message")');
 
   // 5. Sanitized names and a decompression bomb from B.
   await attach(b, { name: 'invoice\u202Etxt.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('rlo') });

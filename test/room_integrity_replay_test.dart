@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/audit/merkle.dart';
-import 'package:intragram/network/peer_link.dart';
-import 'package:intragram/network/protocol.dart';
-import 'package:intragram/network/room_integrity.dart';
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/audit/merkle.dart';
+import 'package:lanbird/network/peer_link.dart';
+import 'package:lanbird/network/protocol.dart';
+import 'package:lanbird/network/room_integrity.dart';
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 import 'support/handshake_pair.dart' show conv;
 import 'support/member_room_rig.dart';
 import 'support/test_identities.dart';
@@ -138,7 +138,7 @@ void main() {
     final unsalted = base64.encode(
       sha256Bytes(
         utf8.encode(
-          jsonEncode(['intragram/room-payload/v1', 'm', 'yes', 5, 10, '']),
+          jsonEncode(['lanbird/room-payload/v1', 'm', 'yes', 5, 10, '']),
         ),
       ),
     );

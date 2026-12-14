@@ -71,7 +71,7 @@ extension LocalServerRoutes on LocalServer {
             request.headers,
           );
         }
-        return Response.notFound('Intragram: nothing here.');
+        return Response.notFound('Lanbird: nothing here.');
     }
   }
 

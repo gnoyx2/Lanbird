@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/registry/transfer_gate.dart';
+import 'package:lanbird/network/registry/transfer_gate.dart';
 
 void main() {
   test('lets up to maxConcurrent through immediately', () async {

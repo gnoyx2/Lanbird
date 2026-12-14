@@ -5,8 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/core/windows_clipboard.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/core/windows_clipboard.dart';
 
 // Windows 클립보드 모형. EmptyClipboard·SetClipboardData가 번호를 올리고, 바뀐 채로 닫으면
 // CloseClipboard가 CF_LOCALE 등을 합성하며 번호를 또 올림 (Wine dlls/user32/tests/clipboard.c가 실제
@@ -189,7 +189,7 @@ void main() {
   });
 
   test('panic cancels the pending expiry check', () {
-    const privacy = MethodChannel('intragram/privacy');
+    const privacy = MethodChannel('lanbird/privacy');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(privacy, (call) async => null);

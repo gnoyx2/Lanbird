@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/peer_auth.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/peer_auth.dart';
 
 import 'support/test_identities.dart';
 

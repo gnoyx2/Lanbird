@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/features/portal/web_connection_dialog.dart';
-import 'package:intragram/network/crypto_engine.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/web_peer.dart';
-import 'package:intragram/widgets/picker_feedback.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/features/portal/web_connection_dialog.dart';
+import 'package:lanbird/network/crypto_engine.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/web_peer.dart';
+import 'package:lanbird/widgets/picker_feedback.dart';
 
 import '_harness.dart';
 
@@ -23,7 +23,7 @@ void main() {
   for (final (code, expected) in [
     (
       'invalid-code',
-      'Enter a valid complete IGW1 invitation or response code.',
+      'Enter a valid complete LBW1 invitation or response code.',
     ),
     (
       'private-implementation-detail',

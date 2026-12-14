@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/theme/app_theme.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/theme/app_theme.dart';
+import 'package:lanbird/theme/tokens.dart';
 import 'empty_state_art.dart';
 import 'illustration.dart';
 

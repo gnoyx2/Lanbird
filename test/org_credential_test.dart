@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/network/org_auth.dart';
+import 'package:lanbird/network/org_auth.dart';
 
 import 'support/test_identities.dart';
 

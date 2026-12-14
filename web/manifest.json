@@ -1,11 +1,11 @@
 {
-  "name": "Intragram",
-  "short_name": "Intragram",
+  "name": "Lanbird",
+  "short_name": "Lanbird",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#F9FBFD",
   "theme_color": "#2563EB",
-  "description": "Local encrypted messaging with the same Intragram app interface.",
+  "description": "Local encrypted messaging with the same Lanbird app interface.",
   "orientation": "any",
   "prefer_related_applications": false,
   "icons": [

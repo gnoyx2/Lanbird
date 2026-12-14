@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/desktop_time_format.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/features/settings/pin_gate_screen.dart';
-import 'package:intragram/network/server_controller.dart';
+import 'package:lanbird/app.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/desktop_time_format.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/features/settings/pin_gate_screen.dart';
+import 'package:lanbird/network/server_controller.dart';
 
 import '_harness.dart';
 
@@ -25,7 +25,7 @@ void main() {
   setUp(() {
     calls.clear();
     osUses24h = true;
-    const channel = MethodChannel('intragram/privacy');
+    const channel = MethodChannel('lanbird/privacy');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (call) async {
@@ -41,7 +41,7 @@ void main() {
     addTearDown(h.dispose);
     await tester.pumpWidget(
       h.wrap(
-        const IntragramApp(),
+        const LanbirdApp(),
         overrides: [
           vaultAccessProvider.overrideWith(_LockedAccess.new),
           notificationBridgeProvider.overrideWith((ref) {}),

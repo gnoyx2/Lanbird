@@ -18,12 +18,17 @@ abstract final class BrowserPrivateFiles {
     _database?.close();
     _files.clear();
     _versions.clear();
-    final request = web.window.indexedDB.open('intragram-native-vault-v1', 1);
+    final request = web.window.indexedDB.open('lanbird-native-vault-v1', 1);
     request.onupgradeneeded = ((web.Event _) {
       final db = request.result as web.IDBDatabase;
       db.createObjectStore('files');
     }).toJS;
     _database = await _result(request) as web.IDBDatabase;
+    try {
+      await _adoptLegacy(_database!);
+    } on Object {
+      // 옛 데이터를 못 옮겨도 새 저장소는 그대로 씀
+    }
     final store = _database!.transaction('files'.toJS).objectStore('files');
     final keyRequest = _result(store.getAllKeys());
     final valueRequest = _result(store.getAll());
@@ -35,6 +40,54 @@ abstract final class BrowserPrivateFiles {
       if (record['data'] != null) _files[path] = record['data'] as String;
       _versions[path] = record['revision'] as int;
     }
+  }
+
+  // 1.0.3까지 앱 이름이 Intragram이라 DB와 경로 앞부분도 그 이름이었음. 옛 DB가 남아 있으면
+  // 새 DB에 없는 파일만 옮기고 옛 DB는 지움 (다른 탭이 열고 있으면 그 탭이 닫힐 때 지워짐)
+  static const _legacyDatabase = 'intragram-native-vault-v1';
+  static const _legacyPrefix = 'intragram-private/';
+
+  static Future<void> _adoptLegacy(web.IDBDatabase db) async {
+    final factory = web.window.indexedDB;
+    final known = (await factory.databases().toDart).toDart;
+    if (!known.any((info) => info.name == _legacyDatabase)) return;
+    final legacy =
+        await _result(factory.open(_legacyDatabase, 1)) as web.IDBDatabase;
+    final JSArray<JSAny?> keys;
+    final JSArray<JSAny?> values;
+    try {
+      if (!legacy.objectStoreNames.contains('files')) return;
+      final store = legacy.transaction('files'.toJS).objectStore('files');
+      final keyRequest = _result(store.getAllKeys());
+      final valueRequest = _result(store.getAll());
+      keys = await keyRequest as JSArray<JSAny?>;
+      values = await valueRequest as JSArray<JSAny?>;
+    } finally {
+      legacy.close();
+    }
+    final tx = db.transaction('files'.toJS, 'readwrite');
+    final done = Completer<void>();
+    tx.oncomplete = ((web.Event _) => done.complete()).toJS;
+    tx.onabort = ((web.Event _) => done.completeError(
+      const FileSystemException('Browser storage migration failed'),
+    )).toJS;
+    final store = tx.objectStore('files');
+    final existing = store.getAllKeys();
+    existing.onsuccess = ((web.Event _) {
+      final present = {
+        for (final key in (existing.result as JSArray<JSAny?>).toDart)
+          (key as JSString).toDart,
+      };
+      for (var i = 0; i < keys.length; i++) {
+        final old = (keys[i] as JSString).toDart;
+        final path = old.startsWith(_legacyPrefix)
+            ? 'lanbird-private/${old.substring(_legacyPrefix.length)}'
+            : old;
+        if (!present.contains(path)) store.put(values[i], path.toJS);
+      }
+    }).toJS;
+    await done.future;
+    factory.deleteDatabase(_legacyDatabase);
   }
 
   static Future<JSAny?> _result(web.IDBRequest request) {

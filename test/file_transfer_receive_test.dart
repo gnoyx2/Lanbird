@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/core/network_guard.dart';
-import 'package:intragram/core/path_safety.dart';
-import 'package:intragram/network/file_streamer.dart';
+import 'package:lanbird/core/network_guard.dart';
+import 'package:lanbird/core/path_safety.dart';
+import 'package:lanbird/network/file_streamer.dart';
 
 void main() {
   group('safeBasename', () {
@@ -35,7 +35,7 @@ void main() {
 
   group('resolveWithin', () {
     late Directory dir;
-    setUp(() => dir = Directory.systemTemp.createTempSync('intragram_rw'));
+    setUp(() => dir = Directory.systemTemp.createTempSync('lanbird_rw'));
     tearDown(() => dir.deleteSync(recursive: true));
 
     test('a benign name resolves inside the directory', () {
@@ -58,7 +58,7 @@ void main() {
 
   group('FileStreamer.receive size enforcement', () {
     late Directory dir;
-    setUp(() => dir = Directory.systemTemp.createTempSync('intragram_fs'));
+    setUp(() => dir = Directory.systemTemp.createTempSync('lanbird_fs'));
     tearDown(() => dir.deleteSync(recursive: true));
 
     Stream<List<int>> bytes(int total, {int chunk = 4096}) async* {

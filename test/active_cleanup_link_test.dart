@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/network/file_streamer.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/network/file_streamer.dart';
+import 'package:lanbird/store/models.dart';
 
 import 'support/chmod_injection.dart';
 import 'support/incoming_cleanup_rig.dart';

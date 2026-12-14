@@ -44,7 +44,7 @@ class _WebFileSource {
 }
 
 extension _WebChatSources on WebChatBridge {
-  // v7 방처럼 수신자별로 줄 섬: 답하지 않는 멤버의 제안이 다른 멤버에게 갈 파일을 막지 않음
+  // v8 방처럼 수신자별로 줄 섬: 답하지 않는 멤버의 제안이 다른 멤버에게 갈 파일을 막지 않음
   Future<void> _enqueueSource(
     _WebFileSource source, {
     _WebChatPeer? except,

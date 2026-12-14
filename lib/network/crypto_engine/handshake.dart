@@ -98,7 +98,7 @@ extension CryptoSessionHandshake on CryptoSession {
       // 정렬한 두 임시키를 묶은 세션 지문 (공개값이라 비밀 아님): 조직 자격 PoP가 이 세션에만 통하게 서명에 넣음
       _sessionBinding = Uint8List.fromList(
         const DartSha256().hashSync(<int>[
-          ...utf8.encode('intragram/session-binding/v1'),
+          ...utf8.encode('lanbird/session-binding/v1'),
           ...transcript,
         ]).bytes,
       ).asUnmodifiableView();

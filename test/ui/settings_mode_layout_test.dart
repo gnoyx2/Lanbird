@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/features/settings/settings_screen.dart';
-import 'package:intragram/store/models.dart';
-import 'package:intragram/store/vault.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/features/settings/settings_screen.dart';
+import 'package:lanbird/store/models.dart';
+import 'package:lanbird/store/vault.dart';
 
 import '_harness.dart';
 
@@ -23,7 +23,7 @@ void main() {
       addTearDown(tester.view.reset);
       final h = Harness();
       addTearDown(h.dispose);
-      final dir = Directory.systemTemp.createTempSync('intragram_mode_layout');
+      final dir = Directory.systemTemp.createTempSync('lanbird_mode_layout');
       addTearDown(() => dir.deleteSync(recursive: true));
       await tester.pumpWidget(
         h.wrap(

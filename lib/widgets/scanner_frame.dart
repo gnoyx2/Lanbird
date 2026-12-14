@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/theme/tokens.dart';
-import 'package:intragram/theme/adaptive_layout.dart';
+import 'package:lanbird/theme/tokens.dart';
+import 'package:lanbird/theme/adaptive_layout.dart';
 
 // 켜진 카메라 미리보기를 화면에 꽉 채우고 가운데 조준틀과 아래 안내를 얹음
 class ScannerFrame extends StatelessWidget {

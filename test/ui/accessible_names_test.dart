@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intragram/features/home/home_screen.dart';
-import 'package:intragram/widgets/field_name.dart';
+import 'package:lanbird/features/home/home_screen.dart';
+import 'package:lanbird/widgets/field_name.dart';
 
 import '_harness.dart';
 

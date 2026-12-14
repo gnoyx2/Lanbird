@@ -59,21 +59,21 @@ import UniformTypeIdentifiers
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-    let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "IntragramScreenshot")
+    let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "LanbirdScreenshot")
     if let messenger = registrar?.messenger() {
       screenshotChannel = FlutterMethodChannel(
-        name: "intragram/screenshot",
+        name: "lanbird/screenshot",
         binaryMessenger: messenger
       )
       memoryFileSource = MemoryFileSource(messenger: messenger)
       voicePlayer = VoicePlayer(messenger: messenger)
       fileProtectionChannel = FlutterMethodChannel(
-        name: "intragram/file_protection",
+        name: "lanbird/file_protection",
         binaryMessenger: messenger
       )
       fileProtectionChannel?.setMethodCallHandler(AppDelegate.protectFile)
       privacyChannel = FlutterMethodChannel(
-        name: "intragram/privacy",
+        name: "lanbird/privacy",
         binaryMessenger: messenger
       )
       privacyChannel?.setMethodCallHandler(AppDelegate.handlePrivacy)

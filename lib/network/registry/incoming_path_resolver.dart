@@ -6,16 +6,16 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import 'package:intragram/core/native_open.dart';
-import 'package:intragram/core/path_safety.dart';
-import 'package:intragram/core/path_safety_names.dart'
+import 'package:lanbird/core/native_open.dart';
+import 'package:lanbird/core/path_safety.dart';
+import 'package:lanbird/core/path_safety_names.dart'
     show kMaxBasenameBytes, truncateUtf8;
-import 'package:intragram/core/secure_bytes.dart' show generateSecureToken;
-import 'package:intragram/network/file_streamer.dart'
+import 'package:lanbird/core/secure_bytes.dart' show generateSecureToken;
+import 'package:lanbird/network/file_streamer.dart'
     show TransferCleanupException;
-import 'package:intragram/network/registry/incoming_session_files.dart';
+import 'package:lanbird/network/registry/incoming_session_files.dart';
 
-// WebRTC 수신이 이번 실행 동안 같이 쓰는 저장 폴더 기억 (v7 링크처럼 한 번만 물음, 브리지 정리 때 비움)
+// WebRTC 수신이 이번 실행 동안 같이 쓰는 저장 폴더 기억 (v8 링크처럼 한 번만 물음, 브리지 정리 때 비움)
 final webReceivePaths = IncomingPathResolver();
 
 // 받은 파일의 디스크 목적지: 폴더 고르기(이번 실행 동안 기억)와 이름 충돌 처리. 경로 탈출 방어는 core/path_safety.dart
@@ -42,7 +42,7 @@ class IncomingPathResolver {
     _sessionSaveDir = null;
   }
 
-  // 데스크톱은 폴더 선택 창을 띄우고, 모바일은 기존 앱 문서 디렉터리 내 IntraGram/을 사용함. 음성 수동 저장 기능에서도 호출함
+  // 데스크톱은 폴더 선택 창을 띄우고, 모바일은 앱 문서 디렉터리 안 Lanbird/를 사용함. 음성 수동 저장 기능에서도 호출함
   static Future<String?> defaultChooseDirectory(String suggestedName) async {
     final mobileDir = await mobileSaveDir();
     if (mobileDir != null) return mobileDir;
@@ -57,11 +57,21 @@ class IncomingPathResolver {
     return picked;
   }
 
-  // 기존에 받은 파일의 위치를 유지함. 모바일 고정 저장 폴더 (데스크톱은 null)
+  // 모바일 고정 저장 폴더 (데스크톱은 null). 1.0.3까지 쓰던 IntraGram 폴더는 새 폴더가 없을 때 이름만 바꿔서
+  // 받은 파일을 그대로 넘겨받음 (iOS 파일 앱에 옛 이름 폴더가 남지 않게)
   static Future<String?> mobileSaveDir() async {
     if (!(Platform.isIOS || Platform.isAndroid)) return null;
     final docs = await getApplicationDocumentsDirectory();
-    return p.join(docs.path, 'IntraGram');
+    final dir = p.join(docs.path, 'Lanbird');
+    final legacy = Directory(p.join(docs.path, 'IntraGram'));
+    if (legacy.existsSync() && !Directory(dir).existsSync()) {
+      try {
+        await legacy.rename(dir);
+      } on FileSystemException {
+        // 못 옮기면 옛 폴더는 두고 새 폴더에 받음
+      }
+    }
+    return dir;
   }
 
   // 이번 시도 전용 .part 파일을 배타적 생성(exclusive create)으로 예약함. 동일한 이름을 동시에 수신하는 다른 시도와 섞이지 않도록 attempt를 포함하고,
@@ -86,10 +96,7 @@ class IncomingPathResolver {
       '',
     );
     final partial = File(
-      p.join(
-        canonicalDirectory,
-        '.intragram-$boundedAttempt-$localSuffix.part',
-      ),
+      p.join(canonicalDirectory, '.lanbird-$boundedAttempt-$localSuffix.part'),
     );
     await partial.create(exclusive: true);
     IncomingSessionFiles.recordDirectory(canonicalDirectory);

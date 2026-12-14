@@ -4,13 +4,13 @@ import 'dart:typed_data';
 
 import 'package:stream_channel/stream_channel.dart';
 
-import 'package:intragram/audit/attestation.dart' show canonicalAttestationWire;
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/path_safety.dart' show safeBasename;
-import 'package:intragram/core/secure_bytes.dart' show constantTimeEquals;
-import 'package:intragram/store/in_memory_store.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/audit/attestation.dart' show canonicalAttestationWire;
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/path_safety.dart' show safeBasename;
+import 'package:lanbird/core/secure_bytes.dart' show constantTimeEquals;
+import 'package:lanbird/store/in_memory_store.dart';
+import 'package:lanbird/store/models.dart';
 import 'crypto_engine.dart';
 import 'peer_auth.dart';
 import 'protocol.dart';

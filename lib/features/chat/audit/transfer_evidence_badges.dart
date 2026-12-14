@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:intragram/audit/evidence_store.dart';
-import 'package:intragram/l10n/strings.dart';
-import 'package:intragram/theme/tokens.dart';
+import 'package:lanbird/audit/evidence_store.dart';
+import 'package:lanbird/l10n/strings.dart';
+import 'package:lanbird/theme/tokens.dart';
 
 class TransferEvidenceBadges extends StatelessWidget {
   const TransferEvidenceBadges({

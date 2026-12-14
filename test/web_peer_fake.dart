@@ -27,7 +27,7 @@ class WebPeerFakeChannel extends RTCDataChannel {
   final sent = <RTCDataChannelMessage>[];
   int buffer = 0;
   @override
-  String get label => 'intragram-web-v1';
+  String get label => 'lanbird-web-v1';
   @override
   RTCDataChannelState state = RTCDataChannelState.RTCDataChannelConnecting;
   @override

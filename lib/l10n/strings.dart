@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/store/models.dart';
 import 'translations/strings_en_core.dart';
 import 'translations/strings_en_chat.dart';
 import 'translations/strings_en_secure_web.dart';

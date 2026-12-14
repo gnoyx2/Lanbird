@@ -1,6 +1,6 @@
-# Intragram Web
+# Lanbird Web
 
-The primary web app runs `lib/main_web.dart` → the same `IntragramApp` as
+The primary web app runs `lib/main_web.dart` → the same `LanbirdApp` as
 `lib/main.dart`: HomeScreen, ChatRoomScreen, MessageBubble, ChatInput,
 TransferTile, search, settings, PIN/vault, audit and organization screens.
 `WebChatBridge` connects WebRTC peers to the existing store and LinkRegistry,
@@ -11,9 +11,9 @@ the installed app. This is a Flutter build, not the separate HTML client.
 | --- | --- | --- |
 | `/web/` → `/web/app/` | Primary shared Flutter app, built with `tool/build_web_app.sh` | Native vault codec in browser IndexedDB; PIN optional |
 | `/web/lite.html` | Auxiliary HTML client, separate UI and tests | Separate password-encrypted AES-GCM vault/backup format |
-| Host app's HTTP guest URL / `IGA1.` | Legacy plaintext portal | Old guest behavior; never a fallback for the encrypted app |
+| Host app's HTTP guest URL / `LBA1.` | Legacy plaintext portal | Old guest behavior; never a fallback for the encrypted app |
 
-The public address is **https://gnoyx2.github.io/Intragram/web/**. It is a
+The public address is **https://gnoyx2.github.io/Lanbird/web/**. It is a
 **preview (beta)**: the checks so far are automated runs in Chromium 151,
 Edge 157, Firefox 160 and Safari 27 on one Mac, and phone runs in iPhone- and
 Android-emulated Chromium, in Chrome and Firefox on the Android 17 Emulator and
@@ -39,7 +39,7 @@ cannot use it; apps built from the current source can.
 2. Open **Encrypted app–web connection**: in the installed app under **Guest portal**
    (QR icon on Home), in the web app from the link button or the card on Home.
 3. Choose **Create a connection** → **Create invitation code** and give the
-   `IGW1.` code (text, or **Show QR code**) to the intended participant.
+   `LBW1.` code (text, or **Show QR code**) to the intended participant.
 4. They choose **Join with a code**, paste it into **Their invitation code** or
    use **Read a QR image**, choose **Create response code** and return it.
 5. Paste the response into **Their response code** and choose **Connect**.
@@ -79,7 +79,7 @@ Files need recipient acceptance. Files picked together are offered as one batch
 of up to 32, so the receiver sees every offer and can use **Accept all** or
 **Decline all**, as in the app. Larger selections are offered in groups of 32.
 Up to three files flow at once in each direction of a link, the same limit as
-the app's v7 transfers, in the order the receiver accepts. Further accepted files
+the app's v8 transfers, in the order the receiver accepts. Further accepted files
 wait for a free slot and show as accepted on the sender while earlier files are
 still flowing, so they are not mistaken for unanswered offers. A peer that
 queues offers and then accepts none of them is treated as not having answered. A peer that does not announce this ability (the
@@ -101,7 +101,7 @@ File receipt hashes and signatures are bound to the live DTLS session.
 
 WebRTC rooms hold up to 32 members (host plus 31 links). The host relays text,
 controls and files over each member's encrypted link, so a room is encrypted hop
-by hop and the host can read it, as with native v7 rooms. Each member compares a
+by hop and the host can read it, as with native v8 rooms. Each member compares a
 security code with the host. Signed author events and checkpoints use the common
 RoomIntegrityBook: once a member's signature has been observed in the room, the
 host cannot alter or invent that member's messages without the room showing a
@@ -115,14 +115,14 @@ OS physical erasure or real-world identity.
 
 ### Bringing nearby apps into a room without codes
 
-A browser cannot join a v7 chat, so the path runs the other way. In a v7 chat or
-v7 room, **Add people › Encrypted app–web connection** opens a new WebRTC room
+A browser cannot join a v8 chat, so the path runs the other way. In a v8 chat or
+v8 room, **Add people › Encrypted app–web connection** opens a new WebRTC room
 for the browser (codes are exchanged by hand as usual) and then invites the apps
 of that chat into the new room automatically. In a WebRTC room the host can also
 tick a nearby app under **Add people**. No one types a code for those apps: the
 already authenticated app link carries the invitation and response codes.
 
-- An app takes an automatic invite only under the rule for v7 room invites: from
+- An app takes an automatic invite only under the rule for v8 room invites: from
   the host of a room it is already in, or in a 1:1 chat from a device it dialled
   itself or after both sides confirmed that chat's security code. Otherwise it
   refuses and the host is told why.
@@ -130,7 +130,7 @@ already authenticated app link carries the invitation and response codes.
   carried the codes. A device that answers in someone else's place is dropped
   before it receives anything from the room.
 - The new link has its own security code, which starts unconfirmed. Confirming
-  the v7 chat does not confirm the room.
+  the v8 chat does not confirm the room.
 - One app link keeps one live automatically joined room. A room that never
   connects is removed after 30 seconds, and the host is told the invite failed.
 - After an automatic invite that failed (the code could not be joined, the room
@@ -140,13 +140,13 @@ already authenticated app link carries the invitation and response codes.
   connections. A room that opened and ended later, a room closed by the user
   before it opened, or an invite refused because a room is still live starts no
   wait. The wait belongs to the app link and ends when that link closes.
-- The earlier v7 chat and its history stay where they are. Apps that predate
+- The earlier v8 chat and its history stay where they are. Apps that predate
   this feature ignore the invite; connect them with a code instead.
 
-Blocking is per device identity. Blocking someone in any 1:1 chat closes the v7
+Blocking is per device identity. Blocking someone in any 1:1 chat closes the v8
 chat, a separate WebRTC chat with the same device and their link in any WebRTC
-room, and unblocking clears all of them. A v7 room stays managed by its host as
-before: blocking does not remove that device from a v7 room you both are in.
+room, and unblocking clears all of them. A v8 room stays managed by its host as
+before: blocking does not remove that device from a v8 room you both are in.
 
 ## Phone browsers
 
@@ -197,12 +197,12 @@ counterpart:
 ## Differences that remain
 
 - **Discovery.** Browsers cannot open raw TCP sockets or browse mDNS, so there is
-  no automatic nearby-device list and no v7 wire protocol in the browser. Every
-  WebRTC chat with a browser starts with the manual code exchange. Native v7
-  chats and WebRTC chats are separate conversations: an existing v7 room cannot
+  no automatic nearby-device list and no v8 wire protocol in the browser. Every
+  WebRTC chat with a browser starts with the manual code exchange. Native v8
+  chats and WebRTC chats are separate conversations: an existing v8 room cannot
   take a browser in. Its apps are brought into a new WebRTC room instead (see
   *Bringing nearby apps into a room without codes*), and an installed app keeps
-  its v7 discovery for app↔app chats.
+  its v8 discovery for app↔app chats.
 - **The auxiliary HTML client** (`/web/lite.html`) keeps its own smaller limits
   (16 KiB text frames, 100 MiB in-memory files, one offer at a time). Peers fall
   back to single offers when it is in the chat.
@@ -311,11 +311,11 @@ may be a QA harness:
 
 ```sh
 flutter build macos --debug --no-pub --target lib/main.dart
-open build/macos/Build/Products/Debug/Intragram.app
+open build/macos/Build/Products/Debug/Lanbird.app
 ```
 
 For GitHub Pages project paths, build with
-`BUILD_OUTPUT_DIR=build/web-pages tool/build_web_app.sh /Intragram/web/app/`.
+`BUILD_OUTPUT_DIR=build/web-pages tool/build_web_app.sh /Lanbird/web/app/`.
 The script always stages `docs/web/app/`, so run base-path builds sequentially
 and restore `/web/app/` for the local preview afterward. Serve the entire `docs/`
 folder with JavaScript MIME types for `.mjs`. The `pages` workflow compiles
@@ -387,9 +387,9 @@ local Playwright module and Chromium:
   build (`--output build/browser-qa`) for vault/download/voice adapters; it does
   not establish production UI parity.
 - `tool/web_package_browser_test.mjs` checks the packaged `/web/` entry; set
-  `WEB_PACKAGE_PREFIX=/Intragram` for a Pages-path build.
+  `WEB_PACKAGE_PREFIX=/Lanbird` for a Pages-path build.
 - `tool/live_web_smoke_test.mjs` checks a deployed site without changing it: set
-  `WEB_BASE_URL` (for example `https://gnoyx2.github.io/Intragram/`); two
+  `WEB_BASE_URL` (for example `https://gnoyx2.github.io/Lanbird/`); two
   browser contexts connect through the public page, exchange text and a file
   each way, and every request must stay on that origin.
 - `tool/web_browser_test.mjs` and `tool/web_experience_browser_test.mjs`
@@ -397,7 +397,7 @@ local Playwright module and Chromium:
 
 `tool/web_peer_harness.dart` is QA-only, never imported by production. Run it
 with loopback and a random `QA_SECRET` of at least 16 characters; use its logged
-`INTRAGRAM_QA_PORT` with `tool/native_web_browser_test.mjs`. This checks real
+`LANBIRD_QA_PORT` with `tool/native_web_browser_test.mjs`. This checks real
 native WebRTC/Chromium DTLS, file bytes, receipts and fingerprint tampering,
 using `/web/lite.html`. It cannot substitute for normal app UI testing. If its
 build overwrote the app bundle, rebuild `lib/main.dart` afterward.

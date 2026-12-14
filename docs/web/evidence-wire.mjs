@@ -32,7 +32,7 @@ export async function verify(key, signature, message) {
 }
 export const sign = async (key, message) => new Uint8Array(await crypto.subtle.sign('Ed25519', key, message));
 export function attestation(value) {
-  if (!value || value.domain !== 'intragram/attestation/v1' ||
+  if (!value || value.domain !== 'lanbird/attestation/v1' ||
       !['deliveryCommitted', 'burnTriggered', 'cleanupCompleted', 'cleanupFailed'].includes(value.k) ||
       !id(value.e) || !id(value.s) || value.a != null && !id(value.a) || value.cp != null && !id(value.cp) ||
       !label(value.p) || !label(value.o) || !integer(value.t)) fail();
@@ -60,7 +60,7 @@ export function credential(c) {
 }
 export function credentialBytes(c) {
   credential(c);
-  return encode(['intragram/org-credential/v1', c.id, c.iss, c.ik, c.sk, c.org, c.dept, c.role, c.pol, c.iat, c.exp, c.snap]);
+  return encode(['lanbird/org-credential/v1', c.id, c.iss, c.ik, c.sk, c.org, c.dept, c.role, c.pol, c.iat, c.exp, c.snap]);
 }
 export async function credentialDigest(c) {
   return b64(await hash(new Uint8Array([...credentialBytes(c), ...bytes(c.sg, 64)])));

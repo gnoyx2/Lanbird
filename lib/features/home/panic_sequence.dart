@@ -1,20 +1,20 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/core/constants.dart';
-import 'package:intragram/core/foreground_service.dart';
-import 'package:intragram/core/identity_store.dart';
-import 'package:intragram/core/mobile_file_source.dart';
-import 'package:intragram/core/notifications.dart';
-import 'package:intragram/core/os_privacy.dart';
-import 'package:intragram/core/temp_sweep.dart';
-import 'package:intragram/core/voice_producer_registry.dart';
-import 'package:intragram/network/link_registry.dart';
-import 'package:intragram/network/registry/incoming_session_files.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/store/in_memory_store.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/core/constants.dart';
+import 'package:lanbird/core/foreground_service.dart';
+import 'package:lanbird/core/identity_store.dart';
+import 'package:lanbird/core/mobile_file_source.dart';
+import 'package:lanbird/core/notifications.dart';
+import 'package:lanbird/core/os_privacy.dart';
+import 'package:lanbird/core/temp_sweep.dart';
+import 'package:lanbird/core/voice_producer_registry.dart';
+import 'package:lanbird/network/link_registry.dart';
+import 'package:lanbird/network/registry/incoming_session_files.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/store/in_memory_store.dart';
 
 final class PanicStepFailure {
   const PanicStepFailure(this.step, {required this.timedOut, this.error});

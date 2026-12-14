@@ -5,11 +5,11 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/app_providers.dart';
-import 'package:intragram/core/app_identity.dart';
-import 'package:intragram/network/discovery_engine.dart';
-import 'package:intragram/network/server_controller.dart';
-import 'package:intragram/store/models.dart';
+import 'package:lanbird/app_providers.dart';
+import 'package:lanbird/core/app_identity.dart';
+import 'package:lanbird/network/discovery_engine.dart';
+import 'package:lanbird/network/server_controller.dart';
+import 'package:lanbird/store/models.dart';
 
 Conversation _room({
   String? hostAlias,

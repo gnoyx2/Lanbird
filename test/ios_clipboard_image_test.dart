@@ -3,13 +3,13 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:intragram/core/os_privacy.dart';
+import 'package:lanbird/core/os_privacy.dart';
 
 // iOS 클립보드 이미지는 네이티브에서 비동기로 받음: pasteboard 플러그인은 메인 스레드에서 UIPasteboard.image를
 // 읽어서, 원본 앱(Universal Clipboard면 Mac)이 늦거나 응답하지 않으면 앱이 멈췄음 (iPhone 시뮬레이터에서 재현)
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('intragram/privacy');
+  const channel = MethodChannel('lanbird/privacy');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));

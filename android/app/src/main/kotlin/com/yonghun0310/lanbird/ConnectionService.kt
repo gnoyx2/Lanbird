@@ -1,4 +1,4 @@
-package com.yonghun0310.intragram
+package com.yonghun0310.lanbird
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -13,7 +13,7 @@ import android.os.IBinder
 
 // 앱이 백그라운드에 있는 동안 서버와 피어 링크를 살려 두는 포그라운드 서비스 (낮은 우선순위 지속 알림 하나).
 // 소켓은 Dart 엔진이 쥐고 있고 이 서비스는 OS가 그 프로세스를 안 죽이게 붙잡기만 함.
-// MainActivity가 intragram/foreground 채널로 켜고 끔 (설정에서 옵트인, 기본 꺼짐)
+// MainActivity가 lanbird/foreground 채널로 켜고 끔 (설정에서 옵트인, 기본 꺼짐)
 class ConnectionService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -46,7 +46,7 @@ class ConnectionService : Service() {
                 .setContentTitle(getString(R.string.connection_title))
                 .setContentText(getString(R.string.connection_text))
                 // 상태 표시줄은 알파만 써서 흰색으로 칠함. 컬러 런처 아이콘은 흰 네모·덩어리로 보임
-                .setSmallIcon(R.drawable.ic_stat_intragram)
+                .setSmallIcon(R.drawable.ic_stat_lanbird)
                 .setContentIntent(openApp)
                 .setOngoing(true)
                 .build()

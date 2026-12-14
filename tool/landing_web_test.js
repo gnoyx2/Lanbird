@@ -1,4 +1,4 @@
-// Run the real landing script against a small DOM to check the deployed /Intragram/ path.
+// Run the real landing script against a small DOM to check the deployed /Lanbird/ path.
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -18,8 +18,8 @@ assert.match(html, /App messages and files also use encrypted WebRTC/);
 assert.match(html, /100 MiB/);
 assert.match(html, /href="#install"/);
 const macosCard = html.match(/<article\b[^>]*\bdata-os="macos"[\s\S]*?<\/article>/)?.[0] ?? '';
-assert.match(macosCard, /https:\/\/apps\.apple\.com\/kr\/app\/intragram\/id6814277170/, 'macOS card must link to the Mac App Store');
-assert.match(macosCard, /intragram-macos\.dmg/, 'macOS card must retain the downloadable DMG');
+assert.match(macosCard, /https:\/\/apps\.apple\.com\/kr\/app\/lanbird\/id6814277170/, 'macOS card must link to the Mac App Store');
+assert.match(macosCard, /releases\/download\/v\d+\.\d+\.\d+\/\w+-macos\.dmg/, 'macOS card must retain the downloadable DMG');
 
 // Landing and lightweight-client assets must ship together without a CDN.
 for (const relative of ['index.html', 'web/lite.html']) {
@@ -51,7 +51,7 @@ function element(attributes = {}) {
   };
 }
 
-for (const base of ['https://gnoyx2.github.io/Intragram/', 'http://localhost:8000/']) {
+for (const base of ['https://gnoyx2.github.io/Lanbird/', 'http://localhost:8000/']) {
   const root = element({ 'data-theme': 'dark' });
   root.lang = 'en';
   const languageButtons = ['ko', 'en'].map(lang => element({ 'data-set-lang': lang }));
