@@ -17,7 +17,7 @@ No server, no account. Chats stay in memory unless you choose to keep them.
 [![ci](https://github.com/gnoyx2/Lanbird/actions/workflows/ci.yml/badge.svg)](https://github.com/gnoyx2/Lanbird/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**[Website / 공식 페이지](https://gnoyx2.github.io/Lanbird/)** · **[App Store](https://apps.apple.com/app/id6814277170)** · **[Web / 웹](https://gnoyx2.github.io/Lanbird/web/)** · **[Downloads / 다운로드](https://github.com/gnoyx2/Lanbird/releases)** · [Install](#install) · [설치 안내](#설치)
+**[Website / 공식 페이지](https://gnoyx2.github.io/Lanbird/)** · **[Web / 웹](https://gnoyx2.github.io/Lanbird/web/)** · **[Downloads / 다운로드](https://github.com/gnoyx2/Lanbird/releases)**
 
 [English](#english) · [한국어](#한국어)
 
@@ -31,7 +31,7 @@ Lanbird is a messenger for phones, tablets and computers on the same Wi-Fi or LA
 
 The name is *LAN* plus *bird*, and the mascot is a carrier pigeon: messages go straight from one device to another on the local network without passing through an outside server.
 
-[Status](#status) · [Features](#features) · [Why Lanbird](#why-lanbird) · [Install](#install) · [Web](#use-in-a-browser) · [Troubleshooting](#troubleshooting) · [Build from source](#build-from-source) · [How it works](#how-it-works) · [Project structure](#project-structure) · [Development and CI](#development-and-ci) · [Security model](#security-model) · [Contributing](#contributing) · [Credits](#credits) · [License](#license)
+[Status / 현재 상태](#status) · [Features / 기능](#features) · [Why Lanbird / 왜 만들었나](#why-lanbird) · [Install / 설치](#install) · [Web / 웹](#use-in-a-browser) · [Troubleshooting / 문제 해결](#troubleshooting) · [Build from source / 소스에서 빌드](#build-from-source) · [How it works / 동작 방식](#how-it-works) · [Project structure / 프로젝트 구조](#project-structure) · [Development and CI / 개발과 CI](#development-and-ci) · [Security model / 보안 모델](#security-model) · [Contributing / 기여](#contributing) · [Credits / 감사의 말](#credits) · [License / 라이선스](#license)
 
 ### Status
 
@@ -419,7 +419,7 @@ Lanbird는 같은 Wi-Fi나 LAN에 있는 폰, 태블릿, 컴퓨터끼리 쓰는 
 
 이름은 *LAN*과 *bird*를 합친 것이고, 마스코트는 전서구입니다. 외부 서버를 거치지 않고 같은 네트워크 안의 기기끼리 직접 소식을 전한다는 뜻을 담았습니다.
 
-[현재 상태](#현재-상태) · [기능](#기능) · [왜 만들었나](#왜-만들었나) · [설치](#설치) · [웹](#웹에서-사용하기) · [문제 해결](#문제-해결) · [소스에서 빌드](#소스에서-빌드) · [동작 방식](#동작-방식) · [프로젝트 구조](#프로젝트-구조) · [개발과 CI](#개발과-ci) · [보안 모델](#보안-모델) · [기여](#기여) · [감사의 말](#감사의-말) · [라이선스](#라이선스)
+[Status / 현재 상태](#현재-상태) · [Features / 기능](#기능) · [Why Lanbird / 왜 만들었나](#왜-만들었나) · [Install / 설치](#설치) · [Web / 웹](#웹에서-사용하기) · [Troubleshooting / 문제 해결](#문제-해결) · [Build from source / 소스에서 빌드](#소스에서-빌드) · [How it works / 동작 방식](#동작-방식) · [Project structure / 프로젝트 구조](#프로젝트-구조) · [Development and CI / 개발과 CI](#개발과-ci) · [Security model / 보안 모델](#보안-모델) · [Contributing / 기여](#기여) · [Credits / 감사의 말](#감사의-말) · [License / 라이선스](#라이선스)
 
 ### 현재 상태
 
