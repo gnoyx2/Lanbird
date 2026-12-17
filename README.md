@@ -39,7 +39,7 @@ The name is *LAN* plus *bird*, and the mascot is a carrier pigeon: messages go s
   <img src="docs/readme/01-status.png" alt="Carrier pigeon holding a release checklist clipboard" width="139" height="144">
 </p>
 
-**iPhone, iPad and Mac: [Lanbird is on the App Store](https://apps.apple.com/kr/app/lanbird/id6814277170)** (iPhone and iPad since 2026-11-20; Mac on the Mac App Store and as a direct [DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg)). Android is in Google Play closed testing.
+**iPhone, iPad and Mac: [Lanbird is on the App Store](https://apps.apple.com/kr/app/lanbird/id6814277170)** (iPhone and iPad since 2026-11-20; Mac on the Mac App Store and as a direct [DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg)). Android: [Google Play](https://play.google.com/store/apps/details?id=com.yonghun0310.intragram) or the APK below.
 
 Lanbird is a release candidate (app 1.0.4, wire protocol 8). Three-desktop real-hardware and cross-browser runs (macOS, Windows 11, Linux Mint, browser guest portal, and the web app in Chromium and Edge) and single-Mac simulator/emulator runs (iPhone and iPad simulators, Android 17 emulator, Firefox and Safari) passed with zero open failures (see [DEVICE_QA.md](DEVICE_QA.md)). Physical phone/tablet real-hardware QA has not been completed yet, and the code has not had an independent security audit. Don't rely on it where a failure could put someone at risk.
 
@@ -119,13 +119,13 @@ It fits places where the internet is blocked, slow or unwanted: an internal netw
   <img src="docs/readme/04-install.png" alt="Carrier pigeon hugging an app download parcel box" width="151" height="160">
 </p>
 
-**[Open Downloads (GitHub Releases)](https://github.com/gnoyx2/Lanbird/releases)**, select a version and expand **Assets**. [v1.0.4](https://github.com/gnoyx2/Lanbird/releases/tag/v1.0.4) is the current **testing pre-release** (v1.0.3, v1.0.2, v1.0.1, v1.0.0-rc.4 and v1.0.0-rc.1, released under the old name Intragram, stay listed). Automated tests, three-desktop real-hardware QA and artifact verification passed, while **real mobile-device QA is still pending**. On iPhone, iPad and Mac, you can install from the [App Store](https://apps.apple.com/kr/app/lanbird/id6814277170) (macOS also provides a direct DMG in Assets); the Google Play link will be added when it is live.
+**[Open Downloads (GitHub Releases)](https://github.com/gnoyx2/Lanbird/releases)**, select a version and expand **Assets**. [v1.0.4](https://github.com/gnoyx2/Lanbird/releases/tag/v1.0.4) is the current **testing pre-release** (v1.0.3, v1.0.2, v1.0.1, v1.0.0-rc.4 and v1.0.0-rc.1, released under the old name Intragram, stay listed). Automated tests, three-desktop real-hardware QA and artifact verification passed, while **real mobile-device QA is still pending**. On iPhone, iPad and Mac, you can install from the [App Store](https://apps.apple.com/kr/app/lanbird/id6814277170) (macOS also provides a direct DMG in Assets); Android is on [Google Play](https://play.google.com/store/apps/details?id=com.yonghun0310.intragram).
 
 v1.0.4 renames the app from Intragram to Lanbird and moves to wire protocol 8, so it does not connect to v1.0.3 or earlier apps: update every device and reload open browser tabs. The web app on the website also speaks protocol 8 and connects only to v1.0.4 apps; store apps connect once they are updated to 1.0.4. Apart from the rename, which also moves local data to the new name on first start, v1.0.4 has the same features and fixes as v1.0.3, which includes all desktop and web real-device QA fixes verified through 2026-11-29 (see [CHANGELOG.md](CHANGELOG.md)).
 
 | Device | File to download from Assets | Installation |
 | :--- | :--- | :--- |
-| Android | [lanbird-android.apk](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-android.apk) | One APK for supported ARM and x64 devices. Open it on the phone and allow installation from that browser or file manager if prompted. |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.yonghun0310.intragram) or [lanbird-android.apk](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-android.apk) | Install from Google Play, or use the APK: one APK for supported ARM and x64 devices. Open it on the phone and allow installation from that browser or file manager if prompted. |
 | iPhone, iPad | [App Store](https://apps.apple.com/app/id6814277170) | Install it from the App Store. |
 | macOS | [Mac App Store](https://apps.apple.com/kr/app/lanbird/id6814277170) (or [lanbird-macos.dmg](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg)) | Install it from the Mac App Store, or open the disk image and drag Lanbird to Applications. |
 | Windows x64 | [lanbird-windows-x64-setup.exe](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-windows-x64-setup.exe) (or [lanbird-windows-x64-portable.zip](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-windows-x64-portable.zip)) | Run the installer: it installs for your account without admin rights, adds a Start menu entry and is removed in *Settings › Apps*. For the ZIP, extract the entire folder, then run `lanbird.exe`; keep its DLLs and `data` folder together. |
@@ -427,7 +427,7 @@ Lanbird는 같은 Wi-Fi나 LAN에 있는 폰, 태블릿, 컴퓨터끼리 쓰는 
   <img src="docs/readme/01-status.png" alt="릴리스 점검표 클립보드를 안고 있는 전서구" width="139" height="144">
 </p>
 
-**iPhone·iPad·Mac: [Lanbird가 App Store에 나왔습니다](https://apps.apple.com/kr/app/lanbird/id6814277170)**(iPhone·iPad 2026-11-20 출시, Mac은 Mac App Store와 직접 내려받는 [DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg) 모두 제공). Android는 Google Play 비공개 테스트 중입니다.
+**iPhone·iPad·Mac: [Lanbird가 App Store에 나왔습니다](https://apps.apple.com/kr/app/lanbird/id6814277170)**(iPhone·iPad 2026-11-20 출시, Mac은 Mac App Store와 직접 내려받는 [DMG](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg) 모두 제공). Android는 [Google Play](https://play.google.com/store/apps/details?id=com.yonghun0310.intragram)에서 받거나 아래 APK로 설치할 수 있습니다.
 
 릴리스 후보 단계입니다(앱 1.0.4, 와이어 프로토콜 8). 데스크톱 실기기 3대(macOS, Windows 11, Linux Mint)와 교차 브라우저(게스트 포털, Chromium·Edge 웹 앱) 현장 검증 및 단일 Mac의 시뮬레이터·에뮬레이터(iPhone·iPad 시뮬레이터, Android 17 에뮬레이터, Firefox·Safari) 검증을 열린 실패 없이 통과했습니다([DEVICE_QA.md](DEVICE_QA.md)). 다만 실제 휴대폰·태블릿 실기기 점검은 아직 남아 있고 외부 보안 감사도 받지 않았습니다. 문제가 생겼을 때 누군가 위험해질 수 있는 곳에서는 쓰지 마세요.
 
@@ -507,13 +507,13 @@ CI는 push마다 테스트와 Android 디버그 빌드를 돌리고, 네이티�
   <img src="docs/readme/04-install.png" alt="설치 패키지 상자를 안고 있는 전서구" width="151" height="160">
 </p>
 
-**[다운로드 페이지(GitHub Releases)](https://github.com/gnoyx2/Lanbird/releases)**에서 버전을 고른 뒤 **Assets**를 펼치세요. [v1.0.4](https://github.com/gnoyx2/Lanbird/releases/tag/v1.0.4)를 현재 **테스트용 프리릴리스**로 제공합니다(예전 이름 Intragram으로 낸 v1.0.3, v1.0.2, v1.0.1, v1.0.0-rc.4, v1.0.0-rc.1도 목록에 남아 있습니다). 자동 테스트, 데스크톱 3대 실기기 교차 검증과 빌드 파일 검증은 통과했으며 **모바일 실기기 현장 QA는 진행 예정**입니다. iPhone·iPad·Mac은 [App Store](https://apps.apple.com/kr/app/lanbird/id6814277170)에서 받을 수 있으며(macOS는 Assets의 DMG로도 직접 설치 가능), Google Play 링크는 공개되면 추가합니다.
+**[다운로드 페이지(GitHub Releases)](https://github.com/gnoyx2/Lanbird/releases)**에서 버전을 고른 뒤 **Assets**를 펼치세요. [v1.0.4](https://github.com/gnoyx2/Lanbird/releases/tag/v1.0.4)를 현재 **테스트용 프리릴리스**로 제공합니다(예전 이름 Intragram으로 낸 v1.0.3, v1.0.2, v1.0.1, v1.0.0-rc.4, v1.0.0-rc.1도 목록에 남아 있습니다). 자동 테스트, 데스크톱 3대 실기기 교차 검증과 빌드 파일 검증은 통과했으며 **모바일 실기기 현장 QA는 진행 예정**입니다. iPhone·iPad·Mac은 [App Store](https://apps.apple.com/kr/app/lanbird/id6814277170)에서 받을 수 있으며(macOS는 Assets의 DMG로도 직접 설치 가능), Android는 [Google Play](https://play.google.com/store/apps/details?id=com.yonghun0310.intragram)에서 받을 수 있습니다.
 
 v1.0.4는 앱 이름을 Intragram에서 Lanbird로 바꾸고 통신 프로토콜을 8로 올렸습니다. 그래서 v1.0.3 이하 앱과는 연결되지 않으니 모든 기기를 업데이트하고 열려 있는 브라우저 탭은 새로고침하세요. 웹사이트의 웹 앱도 프로토콜 8을 쓰므로 v1.0.4 앱과만 연결되며, 스토어 앱은 1.0.4로 업데이트된 뒤 연결됩니다. 이름 변경(첫 실행 때 로컬 데이터를 새 이름으로 옮기는 작업 포함) 외에는 v1.0.3과 기능·수정 사항이 같고, v1.0.3에는 2026-11-29까지 실기기에서 검증된 데스크톱·웹 수정이 모두 들어 있습니다([CHANGELOG.md](CHANGELOG.md)).
 
 | 기기 | Assets에서 받을 파일 | 설치 방법 |
 | :--- | :--- | :--- |
-| Android | [lanbird-android.apk](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-android.apk) | 지원하는 ARM·x64 기기용 통합 APK입니다. 폰에서 파일을 열고, 요청이 뜨면 해당 브라우저나 파일 관리자의 앱 설치를 허용하세요. |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.yonghun0310.intragram) 또는 [lanbird-android.apk](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-android.apk) | Google Play에서 설치하거나 APK를 쓰세요. 지원하는 ARM·x64 기기용 통합 APK입니다. 폰에서 파일을 열고, 요청이 뜨면 해당 브라우저나 파일 관리자의 앱 설치를 허용하세요. |
 | iPhone, iPad | [App Store](https://apps.apple.com/app/id6814277170) | App Store에서 설치하세요. |
 | macOS | [Mac App Store](https://apps.apple.com/kr/app/lanbird/id6814277170) (또는 [lanbird-macos.dmg](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-macos.dmg)) | Mac App Store에서 설치하거나, 디스크 이미지를 열고 Lanbird를 Applications 폴더로 끌어다 놓으세요. |
 | Windows x64 | [lanbird-windows-x64-setup.exe](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-windows-x64-setup.exe) (또는 [lanbird-windows-x64-portable.zip](https://github.com/gnoyx2/Lanbird/releases/download/v1.0.4/lanbird-windows-x64-portable.zip)) | 설치 파일을 실행하면 관리자 권한 없이 내 계정에 설치되고 시작 메뉴에 등록됩니다. 제거는 *설정 › 앱*에서 합니다. ZIP은 폴더 전체의 압축을 풀고 `lanbird.exe`를 실행하세요. DLL과 `data` 폴더를 함께 유지해야 합니다. |
