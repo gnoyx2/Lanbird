@@ -235,7 +235,6 @@ img {
 /* --- Screen-Aligned Sections --- */
 main > section {
   position: relative;
-  height: calc(var(--h, 1) * 100svh);
   padding-top: var(--padt);
   padding-bottom: var(--padb);
   background-color: var(--bg-canvas);
@@ -254,7 +253,7 @@ main > section > .wrap {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: var(--s-6);
+  gap: var(--s-5);
 }
 
 main > section.hero > .wrap {
@@ -262,24 +261,6 @@ main > section.hero > .wrap {
   gap: 0;
 }
 
-@media (min-width: 40rem) and (max-width: 79.99rem) {
-  main > section {
-    height: calc(var(--ht, var(--h, 1)) * 100svh);
-  }
-}
-
-@media (max-width: 39.99rem) {
-  main > section {
-    height: calc(var(--hm, 1) * 100svh);
-  }
-}
-
-@media (max-height: 44rem) {
-  main > section {
-    height: auto;
-    min-height: 100svh;
-  }
-}
 
 .section-head {
   display: flex;
@@ -1029,12 +1010,6 @@ header.nav {
   gap: var(--s-4);
 }
 
-@media (min-width: 80rem) {
-  .cards-2x2 {
-    row-gap: 15rem;
-  }
-}
-
 .panel--sky {
   background: var(--panel-sky);
 }
@@ -1418,8 +1393,7 @@ header.nav {
 footer.closing {
   background-color: var(--bg-surface);
   border-top: 1px solid var(--hairline);
-  min-height: 100svh;
-  padding-block: var(--padt) var(--padb);
+  padding-block: var(--s-8) var(--s-6);
   display: flex;
   flex-direction: column;
 }
@@ -1429,7 +1403,7 @@ footer.closing > .wrap {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--s-7);
+  gap: var(--s-6);
 }
 
 .closing-call {
@@ -1865,8 +1839,7 @@ footer.closing > .wrap {
   }
 
   footer.closing {
-    min-height: 100svh;
-    padding-block: var(--s-6) var(--s-5);
+    padding-block: var(--s-5) var(--s-4);
   }
 
   footer.closing > .wrap {

@@ -103,8 +103,8 @@
 
   /* --- Layout & Grid Tokens --- */
   --nav: 4.5rem;        /* 72px header */
-  --padt: 6.5rem;       /* 104px section top padding */
-  --padb: 3.5rem;       /* 56px section bottom padding */
+  --padt: 4.5rem;       /* 104px section top padding */
+  --padb: 1.5rem;       /* 56px section bottom padding */
   --gut: 5rem;          /* 80px side margin at >= 1280px */
   --gutter: 24px;       /* 12-column grid gutter */
   --wrap-max: 80rem;    /* 1280px */
@@ -142,8 +142,8 @@
 @media (max-width: 39.99rem) {
   :root {
     --nav: 3.5rem;      /* 56px mobile header */
-    --padt: 5rem;       /* 80px mobile section top padding */
-    --padb: 2rem;       /* 32px mobile section bottom padding */
+    --padt: 3rem;       /* 80px mobile section top padding */
+    --padb: 1rem;       /* 32px mobile section bottom padding */
     --gut: 1.5rem;      /* 24px mobile gutter */
     --gutter: 12px;     /* 12px mobile grid gap */
     --t-h1: 1.875rem;   /* 30px */
